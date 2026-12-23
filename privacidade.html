@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09110D" media="(prefers-color-scheme: dark)">
+<title>Privacidade e termos de uso | Goals</title>
+<meta name="description" content="Como o Goals cuida dos seus dados e as regras de uso do app, em linguagem simples.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230F3D2E'/%3E%3Crect x='88' y='88' width='92' height='92' rx='24' fill='%23F5C542'/%3E%3Crect x='202' y='202' width='92' height='92' rx='24' fill='%23F5C542'/%3E%3Crect x='316' y='316' width='92' height='92' rx='24' fill='%23F5C542'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Unbounded:wght@600..800&amp;display=swap">
+<script>
+  // Usa o mesmo tema escolhido nos Ajustes do app (automático, claro ou escuro), se houver.
+  try {
+    var t = localStorage.getItem('goals-tema');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) { /* segue no automático */ }
+</script>
+<style>
+:root {
+  --bg: #F2F5F3;
+  --card: #FFFFFF;
+  --text: #0F241B;
+  --muted: #5D6D65;
+  --line: #E0E7E3;
+  --hero: #0F3D2E;
+  --hero-text: #FFFFFF;
+  --hero-muted: rgba(255, 255, 255, 0.74);
+  --accent: #F5C542;
+  --accent-ink: #2B2200;
+  --accent-soft: #FFF3C9;
+  --done: #15803D;
+  --tile: #F3F6F4;
+  --bad: #B42318;
+  --shadow: 0 1px 2px rgba(15, 36, 27, 0.05), 0 8px 24px rgba(15, 36, 27, 0.07);
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #09110D; --card: #111B16; --text: #E8F2EC; --muted: #9AAEA4; --line: #1F2D26;
+    --hero: #123D2D; --hero-text: #FFFFFF; --hero-muted: rgba(255, 255, 255, 0.72);
+    --accent-soft: #3A3214; --done: #2BB673; --tile: #17231D; --bad: #FDA29B; --shadow: none;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #09110D; --card: #111B16; --text: #E8F2EC; --muted: #9AAEA4; --line: #1F2D26;
+  --hero: #123D2D; --hero-text: #FFFFFF; --hero-muted: rgba(255, 255, 255, 0.72);
+  --accent-soft: #3A3214; --done: #2BB673; --tile: #17231D; --bad: #FDA29B; --shadow: none;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; border-radius: 4px; }
+a { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.page {
+  max-width: 680px; margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(56px + env(safe-area-inset-bottom, 0px));
+}
+.skip { position: absolute; left: -9999px; top: 8px; padding: 8px 12px; border-radius: 10px; background: var(--card); }
+.skip:focus { left: 12px; z-index: 5; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+.brand svg { display: block; width: 32px; height: 32px; border-radius: 9px; }
+.wordmark { font-family: "Unbounded", "Manrope", system-ui, sans-serif; font-size: 25px; font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+.back {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px;
+  border: 1.5px solid var(--line); border-radius: 999px; background: var(--card);
+  color: var(--text); font-size: 14.5px; font-weight: 750; text-decoration: none; white-space: nowrap;
+}
+.hero {
+  margin: 20px 0 0; padding: 22px 20px 20px; border-radius: 24px;
+  background: var(--hero); color: var(--hero-text); box-shadow: var(--shadow);
+}
+h1 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+.updated { margin: 8px 0 0; color: var(--hero-muted); font-size: 14.5px; font-weight: 650; }
+.summary { margin: 16px 0 0; padding: 0; list-style: none; }
+.summary li { position: relative; margin: 0 0 8px; padding: 0 0 0 26px; font-size: 15.5px; font-weight: 600; }
+.summary li::before {
+  content: ""; position: absolute; left: 0; top: 5px; width: 14px; height: 14px;
+  border-radius: 4px; background: var(--accent);
+}
+.toc { margin: 14px 0 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+.toc p { margin: 0 0 6px; color: var(--muted); font-size: 14px; font-weight: 700; }
+.toc ol { margin: 0; padding: 0 0 0 20px; }
+.toc li { margin: 2px 0; }
+.toc a { font-weight: 650; }
+.part { margin: 30px 4px 10px; font-size: 22px; font-weight: 800; letter-spacing: -0.015em; }
+section.card { margin: 12px 0 0; padding: 18px 18px 8px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+section.card p, section.card li { color: var(--text); font-size: 15.5px; }
+section.card p { margin: 0 0 12px; }
+section.card ul, section.card ol { margin: 0 0 12px; padding: 0 0 0 22px; }
+section.card li { margin: 0 0 6px; }
+.muted { color: var(--muted) !important; }
+dl { margin: 0 0 12px; }
+dt { margin: 12px 0 2px; font-weight: 800; }
+dt:first-child { margin-top: 0; }
+dd { margin: 0; color: var(--muted); font-size: 15px; }
+.note { margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; background: var(--accent-soft); color: var(--text); font-size: 15px; }
+.steps { counter-reset: s; list-style: none; padding: 0 !important; }
+.steps li { counter-increment: s; position: relative; padding: 2px 0 2px 38px; }
+.steps li::before {
+  content: counter(s); position: absolute; left: 0; top: 1px;
+  display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+  border-radius: 8px; background: var(--done); color: var(--bg); font-size: 14px; font-weight: 800;
+}
+.foot { margin: 28px 4px 0; color: var(--muted); font-size: 14px; text-align: center; }
+.foot a { color: var(--muted); }
+@media (min-width: 520px) {
+  .page { padding-left: 24px; padding-right: 24px; }
+  h1 { font-size: 32px; }
+}
+@media print {
+  body { background: #fff; color: #000; }
+  .back, .skip, .toc { display: none; }
+  .hero { background: none; color: #000; border: 1px solid #ccc; }
+  .updated { color: #333; }
+  section.card { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Goals: abrir o app">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#0F3D2E"/><rect x="88" y="88" width="92" height="92" rx="24" fill="#F5C542"/><rect x="202" y="88" width="92" height="92" rx="24" fill="rgba(255,255,255,0.18)"/><rect x="316" y="88" width="92" height="92" rx="24" fill="rgba(255,255,255,0.18)"/><rect x="88" y="202" width="92" height="92" rx="24" fill="rgba(255,255,255,0.18)"/><rect x="202" y="202" width="92" height="92" rx="24" fill="#F5C542"/><rect x="316" y="202" width="92" height="92" rx="24" fill="rgba(255,255,255,0.18)"/><rect x="88" y="316" width="92" height="92" rx="24" fill="rgba(255,255,255,0.18)"/><rect x="202" y="316" width="92" height="92" rx="24" fill="rgba(255,255,255,0.18)"/><rect x="316" y="316" width="92" height="92" rx="24" fill="#F5C542"/></svg>
+      <span class="wordmark" aria-hidden="true">Goals</span>
+    </a>
+    <a class="back" href="./">Voltar para o app</a>
+  </header>
+
+  <main id="conteudo">
+    <div class="hero">
+      <h1>Privacidade e termos de uso</h1>
+      <p class="updated">Atualizado em 23 de dezembro de 2026</p>
+      <ul class="summary" aria-label="Resumo">
+        <li>O Goals guarda só o necessário: seu nome, seu e-mail, suas metas e as marcações.</li>
+        <li>Seus dados servem só para o app funcionar. Nada de anúncios, e nada é vendido.</li>
+        <li>Quem vê uma meta é só quem participa dela.</li>
+        <li>O Goals não é banco: não guarda nem movimenta dinheiro.</li>
+        <li>Você pode excluir sua conta quando quiser, em Ajustes, e tudo é apagado.</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-labelledby="toc-title">
+      <p id="toc-title">Nesta página</p>
+      <ol>
+        <li><a href="#quem">Quem cuida dos seus dados</a></li>
+        <li><a href="#o-que">O que o app guarda</a></li>
+        <li><a href="#para-que">Para que os dados são usados</a></li>
+        <li><a href="#onde">Onde os dados ficam</a></li>
+        <li><a href="#quem-ve">Quem vê os seus dados</a></li>
+        <li><a href="#tempo">Por quanto tempo</a></li>
+        <li><a href="#direitos">Seus direitos</a></li>
+        <li><a href="#excluir">Como excluir sua conta</a></li>
+        <li><a href="#seguranca">Segurança</a></li>
+        <li><a href="#termos">Termos de uso</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ol>
+    </nav>
+
+    <h2 class="part">Política de privacidade</h2>
+
+    <section class="card" id="quem" aria-labelledby="quem-t">
+      <h3 id="quem-t">1. Quem cuida dos seus dados</h3>
+      <p>O Goals é um app gratuito de metas de economia, mantido por Everton Dourado. É quem decide como os seus dados são usados, ou seja, o “controlador”, como diz a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+      <p>Para falar sobre os seus dados, escreva para <strong><a href="mailto:dourado.helpdesk@gmail.com">dourado.helpdesk@gmail.com</a></strong>.</p>
+    </section>
+
+    <section class="card" id="o-que" aria-labelledby="o-que-t">
+      <h3 id="o-que-t">2. O que o app guarda</h3>
+      <dl>
+        <dt>Sua conta</dt>
+        <dd>Seu e-mail, sua senha e se o e-mail já foi confirmado. A senha fica protegida pelo Firebase: nem quem cuida do app consegue vê-la. O Firebase também registra quando a conta foi criada e quando foi usada pela última vez.</dd>
+        <dt>Seu perfil</dt>
+        <dd>O nome que você escolheu para aparecer no app e se você já viu as telas de boas-vindas.</dd>
+        <dt>Suas metas</dt>
+        <dd>Nome, valor, datas, frequência e dia do depósito, os quadradinhos, quem participa, quem criou e, se houver, o que cada pessoa pode fazer, as cotas e os depósitos avulsos com as observações que você escrever.</dd>
+        <dt>As marcações</dt>
+        <dd>Quais quadradinhos foram marcados, em que dia e hora, e quem marcou.</dd>
+        <dt>Os convites</dt>
+        <dd>O código do convite, a meta, o seu nome e a validade.</dd>
+        <dt>No seu aparelho</dt>
+        <dd>Uma cópia das metas, para o app abrir sem internet, e as suas preferências, como o tema e a ordem das metas.</dd>
+      </dl>
+      <p class="note">O Goals <strong>não</strong> pede nem guarda dados bancários, saldo, CPF, endereço, localização ou contatos do seu celular. Os valores dos quadradinhos são só anotações suas.</p>
+    </section>
+
+    <section class="card" id="para-que" aria-labelledby="para-que-t">
+      <h3 id="para-que-t">3. Para que os dados são usados</h3>
+      <p>Só para o app funcionar:</p>
+      <ul>
+        <li>entrar na sua conta e manter você conectado;</li>
+        <li>guardar as metas e as marcações, e levá-las para os seus outros aparelhos;</li>
+        <li>mostrar a meta para quem participa dela, com o nome de quem marcou cada depósito;</li>
+        <li>enviar os e-mails de confirmação da conta e de troca de senha.</li>
+      </ul>
+      <p>O Goals não mostra anúncios, não vende dados, não usa seus dados para fazer perfil de consumo e não usa ferramentas de rastreamento.</p>
+      <p class="muted">Pela LGPD, o uso dos dados se apoia na execução do serviço que você pediu ao criar a conta (art. 7º, inciso V).</p>
+    </section>
+
+    <section class="card" id="onde" aria-labelledby="onde-t">
+      <h3 id="onde-t">4. Onde os dados ficam</h3>
+      <p>A conta e as metas ficam no <strong>Firebase</strong>, um serviço do Google (Google Cloud): o Firebase Authentication guarda a conta, e o Cloud Firestore guarda as metas, os perfis e os convites. Os servidores podem ficar fora do Brasil, e o Google se compromete a proteger os dados segundo as próprias regras de privacidade e segurança.</p>
+      <p>O site é publicado pelo <strong>GitHub Pages</strong>, e as letras (fontes) vêm do <strong>Google Fonts</strong>. Como em qualquer site, esses serviços recebem dados técnicos da conexão, como o endereço IP e o tipo de navegador, para entregar as páginas.</p>
+      <p class="muted">No modo “só neste aparelho”, sem conta, as metas ficam apenas no navegador do seu aparelho e não vão para o Firebase.</p>
+    </section>
+
+    <section class="card" id="quem-ve" aria-labelledby="quem-ve-t">
+      <h3 id="quem-ve-t">5. Quem vê os seus dados</h3>
+      <ul>
+        <li><strong>Suas metas:</strong> só você.</li>
+        <li><strong>Metas compartilhadas:</strong> quem participa da meta vê a meta inteira, os nomes de quem participa e quem marcou cada depósito. Ninguém vê o seu e-mail.</li>
+        <li><strong>Convites:</strong> quem recebe o link vê o nome da meta e o seu nome antes de aceitar.</li>
+        <li><strong>Quem cuida do app:</strong> só acessa dados quando for preciso para manter o app funcionando ou resolver um problema que você pediu.</li>
+        <li><strong>Autoridades:</strong> só quando a lei obrigar.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="tempo" aria-labelledby="tempo-t">
+      <h3 id="tempo-t">6. Por quanto tempo</h3>
+      <ul>
+        <li>Os dados ficam guardados enquanto a sua conta existir.</li>
+        <li>Quando você exclui a conta, tudo é apagado na hora. As cópias de segurança internas do Google somem depois, nos prazos do próprio Google.</li>
+        <li>Uma meta excluída vai para a lixeira e é apagada de vez depois de 30 dias.</li>
+        <li>Os convites vencem em até 7 dias.</li>
+        <li>Quando você sai de uma meta compartilhada (ou exclui a conta), as marcações que você fez continuam nela, porque fazem parte da meta das outras pessoas. O seu nome no app é apagado junto com a conta.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="direitos" aria-labelledby="direitos-t">
+      <h3 id="direitos-t">7. Seus direitos</h3>
+      <p>A LGPD garante a você, entre outros direitos (art. 18):</p>
+      <ul>
+        <li><strong>ver e levar seus dados:</strong> em Ajustes, use “Baixar cópia de segurança” ou “Exportar planilha”;</li>
+        <li><strong>corrigir:</strong> mude o seu nome em Ajustes e o nome das metas em “Ajustes da meta”;</li>
+        <li><strong>apagar:</strong> exclua uma meta ou a conta inteira;</li>
+        <li><strong>saber com quem os dados são compartilhados:</strong> está nesta página;</li>
+        <li><strong>pedir qualquer outra coisa</strong> sobre os seus dados, pelo e-mail <a href="mailto:dourado.helpdesk@gmail.com">dourado.helpdesk@gmail.com</a>.</li>
+      </ul>
+      <p>Se achar que seus dados não foram bem cuidados, você também pode reclamar na Autoridade Nacional de Proteção de Dados (ANPD), em <a href="https://www.gov.br/anpd" rel="noopener">gov.br/anpd</a>.</p>
+    </section>
+
+    <section class="card" id="excluir" aria-labelledby="excluir-t">
+      <h3 id="excluir-t">8. Como excluir sua conta</h3>
+      <ol class="steps">
+        <li>No app, toque no botão de Ajustes, no canto de cima.</li>
+        <li>No grupo “Conta”, toque em “Excluir conta”.</li>
+        <li>Digite sua senha e toque em “Excluir minha conta”.</li>
+      </ol>
+      <p>O que acontece:</p>
+      <ul>
+        <li>as metas que só você usa são apagadas;</li>
+        <li>nas metas compartilhadas que você criou, a meta passa para a pessoa que entrou primeiro, e você sai;</li>
+        <li>nas metas de outras pessoas, você sai;</li>
+        <li>seus convites, seu perfil e sua conta são apagados, e os dados do app neste aparelho também.</li>
+      </ul>
+      <p class="note">Não dá para desfazer. Se quiser guardar suas metas, baixe antes uma cópia de segurança.</p>
+      <p class="muted">Sem conta, no modo “só neste aparelho”, basta excluir as metas ou apagar os dados do navegador.</p>
+    </section>
+
+    <section class="card" id="seguranca" aria-labelledby="seguranca-t">
+      <h3 id="seguranca-t">9. Segurança</h3>
+      <p>A conexão com o app é protegida (HTTPS), e as regras do Firebase só deixam cada pessoa ler as próprias metas e as metas de que participa. Nenhum sistema é perfeito: se acontecer algum problema de segurança que possa afetar você, você será avisado, como manda a lei.</p>
+      <p>Você também ajuda: use uma senha que não use em outros lugares e não a passe para ninguém.</p>
+      <p class="muted">O Goals não é feito para crianças. Crianças e adolescentes devem usar o app junto com um responsável.</p>
+    </section>
+
+    <h2 class="part" id="termos">Termos de uso</h2>
+
+    <section class="card" aria-labelledby="t1">
+      <h3 id="t1">1. O que é o Goals</h3>
+      <p>O Goals é uma ferramenta gratuita para organizar metas de economia, com quadradinhos que você marca quando faz um depósito. <strong>O Goals não é banco nem investimento:</strong> não guarda, não recebe e não movimenta dinheiro. O dinheiro continua onde você o colocar.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t2">
+      <h3 id="t2">2. Sua conta</h3>
+      <ul>
+        <li>Use um e-mail que seja seu e mantenha a senha só com você.</li>
+        <li>O que for feito com a sua conta é responsabilidade sua.</li>
+        <li>Você pode parar de usar o app e excluir a conta quando quiser.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="t3">
+      <h3 id="t3">3. Metas compartilhadas</h3>
+      <ul>
+        <li>Convide só pessoas que você conhece. Quem entra por convite vê a meta inteira e, se puder marcar, marca e desmarca depósitos.</li>
+        <li>Quem criou a meta pode remover pessoas e excluir a meta para todos.</li>
+        <li>Trate bem as outras pessoas: nada de nomes ou observações ofensivas.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="t4">
+      <h3 id="t4">4. O que não é permitido</h3>
+      <ul>
+        <li>usar o app para algo ilegal ou para enganar outras pessoas;</li>
+        <li>tentar entrar na conta ou nas metas de outra pessoa;</li>
+        <li>tentar derrubar, sobrecarregar ou quebrar a segurança do app.</li>
+      </ul>
+      <p>Contas que fizerem isso podem ser suspensas ou excluídas.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t5">
+      <h3 id="t5">5. Limites do serviço</h3>
+      <p>O Goals é oferecido de graça e do jeito que está. Ele pode ficar fora do ar de vez em quando, mudar ou ter erros, e é cuidado com atenção para que isso aconteça o mínimo possível. Por isso, baixe de vez em quando uma cópia de segurança das suas metas. As decisões sobre o seu dinheiro são suas: o app só ajuda a organizar.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t6">
+      <h3 id="t6">6. Mudanças e lei aplicável</h3>
+      <p>Estes termos e a política de privacidade podem mudar. Quando mudarem, a data no alto desta página é atualizada, e mudanças importantes são avisadas no app.</p>
+      <p>Valem as leis do Brasil, incluindo o Código de Defesa do Consumidor e a LGPD. Qualquer questão pode ser levada à Justiça da cidade onde você mora.</p>
+    </section>
+
+    <section class="card" id="contato" aria-labelledby="contato-t">
+      <h3 id="contato-t">Contato</h3>
+      <p>Dúvidas, pedidos sobre os seus dados ou sugestões: <strong><a href="mailto:dourado.helpdesk@gmail.com">dourado.helpdesk@gmail.com</a></strong>.</p>
+    </section>
+  </main>
+
+  <footer class="foot"><a href="./">Voltar para o Goals</a></footer>
+</div>
+</body>
+</html>

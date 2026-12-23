@@ -1,0 +1,8 @@
+# Coisas que ficam só no computador e não vão para o GitHub.
+node_modules/
+.firebase/
+*-debug.log
+firebase-debug.*.log
+# Rascunho antigo da 3.3 (25/11), guardado só no computador.
+_rascunho-3.3/
+testes/

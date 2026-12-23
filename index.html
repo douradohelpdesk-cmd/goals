@@ -878,12 +878,320 @@ h1 { overflow-wrap: anywhere; }
 }
 .field select:focus { outline: none; border-color: var(--done); }
 .np-day-hint { margin: 0 2px 4px; }
+
+/* Faixa do modo de teste (só em localhost) */
+.emu-bar { position: sticky; top: 0; z-index: 60; margin: 0; padding: 6px 12px; background: #F5C542; color: #0F3D2E; font-size: 13px; font-weight: 800; text-align: center; }
+
+/* ===== FRENTE 1: SEGURANÇA (início) ===== */
+.inv-verify { margin: 0 0 10px; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.notice .inv-verify p { margin: 0 0 6px; }
+.notice .inv-verify .inv-verify-hint { margin: 0 0 12px; color: var(--muted); font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+/* ===== FRENTE 1: SEGURANÇA (fim) ===== */
+
+/* ----- separador ----- */
+
+/* ===== FRENTE 2: CONTA E PRIMEIROS PASSOS (início) ===== */
+/* Acessibilidade: bordas dos campos visíveis, texto de exemplo legível e anel de foco nos campos. */
+.field input, .field select, .invite-link { border-color: var(--field-line, #7F8E86); }
+:root[data-theme="dark"] { --field-line: #5E7469; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --field-line: #5E7469; } }
+.field input::placeholder, .invite-link::placeholder { color: var(--muted); opacity: 1; }
+.field input:focus-visible, .field select:focus-visible { box-shadow: 0 0 0 1.5px var(--done); }
+.name-form .field input { border-color: rgba(255, 255, 255, 0.45); }
+.name-form .field input::placeholder { color: var(--hero-muted); }
+.name-form .field input:focus-visible { box-shadow: 0 0 0 1.5px var(--accent); }
+.tile:focus-visible { z-index: 2; outline-offset: 1px; }
+.pcard:focus-visible, .tile-btn:focus-visible, .srow:focus-visible { outline-offset: -3px; }
+a:focus-visible { border-radius: 4px; }
+
+/* Links de privacidade */
+.legal-link { margin: 16px 0 0; text-align: center; }
+.legal-link a, .sheet-legal a { color: var(--muted); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.legal-link a:hover, .sheet-legal a:hover { color: var(--text); }
+.sheet-legal { margin: 14px 0 0; text-align: center; }
+
+/* Modelos prontos */
+.tpl-box .field-label { margin-top: 0; }
+.tpl-box .chips {
+  flex-wrap: nowrap; margin: 0 -18px 4px; padding: 4px 18px 8px;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.tpl-box .chips::-webkit-scrollbar { display: none; }
+.tpl-box .chip { flex: none; white-space: nowrap; }
+.tpl-box + .field { margin-top: 16px; }
+.chip.tpl-chip { display: inline-flex; align-items: center; gap: 7px; }
+.chip.tpl-chip svg { color: var(--done); }
+.chip.tpl-chip[aria-pressed="true"] svg { color: var(--accent); }
+.first-goal { margin: 18px 0 0; padding: 18px 16px 16px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); box-shadow: var(--shadow); }
+.first-goal h2 { margin: 0 0 4px; font-size: 19px; }
+.first-goal h2:focus { outline: none; }
+.first-text { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.tpl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tpl-grid .tile-btn { min-height: 96px; }
+.tpl-grid .tile-btn span { overflow-wrap: anywhere; line-height: 1.25; }
+.first-note { margin: 12px 2px 0; color: var(--muted); font-size: 13.5px; }
+
+/* Boas-vindas */
+.wl {
+  position: fixed; inset: 0; z-index: 45;
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto; background: var(--bg);
+}
+.wl-card { width: 100%; max-width: 420px; text-align: center; }
+.wl-art {
+  display: flex; align-items: center; justify-content: center;
+  height: 210px; margin: 0 0 22px; border-radius: 28px;
+  background: var(--hero); color: var(--hero-text); overflow: hidden;
+}
+.wl-tiles { display: grid; grid-template-columns: repeat(4, 46px); gap: 7px; }
+.wl-t {
+  display: flex; align-items: center; justify-content: center; position: relative;
+  height: 46px; border-radius: 12px; background: rgba(255, 255, 255, 0.12);
+  color: var(--hero-text); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.wl-t.gold { background: var(--accent); color: var(--accent-ink); }
+.wl-t.on { background: #2BB673; color: #04150C; }
+.wl-t.on::after {
+  content: ""; position: absolute; top: 4px; right: 6px; width: 3px; height: 7px;
+  border: solid currentColor; border-width: 0 1.75px 1.75px 0; transform: rotate(45deg);
+}
+.wl-t.tap { box-shadow: 0 0 0 2px var(--accent); animation: wl-tap 1.6s ease-in-out infinite; }
+@keyframes wl-tap { 0%, 100% { box-shadow: 0 0 0 2px var(--accent); } 50% { box-shadow: 0 0 0 6px var(--accent); } }
+.wl-people { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.wl-avatars { display: flex; }
+.wl-av {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 54px; height: 54px; margin: 0 -6px; border: 3px solid var(--hero); border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); font-size: 21px; font-weight: 800;
+}
+.wl-av + .wl-av { background: #2BB673; color: #04150C; }
+.wl-av + .wl-av + .wl-av { background: rgba(255, 255, 255, 0.2); color: var(--hero-text); }
+.wl-step { margin: 0 0 6px; color: var(--muted); font-size: 13.5px; font-weight: 800; letter-spacing: 0.02em; }
+.wl h2 { margin: 0 0 10px; font-size: 25px; line-height: 1.2; letter-spacing: -0.02em; }
+.wl h2:focus { outline: none; }
+.wl-text { margin: 0 auto; max-width: 360px; color: var(--muted); font-size: 16px; }
+.wl-dots { display: flex; justify-content: center; gap: 7px; margin: 22px 0; }
+.wl-dots i { width: 8px; height: 8px; border-radius: 999px; background: var(--line); transition: width .2s ease, background-color .2s ease; }
+.wl-dots i.on { width: 24px; background: var(--done); }
+.wl-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wl-actions .link { margin: 0; padding: 10px 6px; color: var(--muted); }
+.wl-actions .btn-solid { flex: 0 1 200px; }
+@media (prefers-reduced-motion: reduce) { .wl-t.tap { animation: none; } .wl-dots i { transition: none; } }
+
+/* Excluir conta */
+.del-box .confirm-text { color: var(--text); }
+.del-list { margin: 0 0 12px; padding: 0 0 0 20px; color: var(--text); font-size: 14.5px; }
+.del-list li { margin: 0 0 6px; }
+.del-tip { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.del-box .field { margin: 0 0 12px; }
+.del-box .form-msg { margin: 0 0 12px; }
+.del-steps { margin: 0 0 14px; padding: 0; list-style: none; font-size: 14.5px; }
+.del-steps li { display: flex; align-items: center; gap: 10px; padding: 5px 0; color: var(--muted); font-weight: 650; }
+.del-steps li::before {
+  content: ""; flex: none; width: 18px; height: 18px; box-sizing: border-box;
+  border: 2px solid var(--line); border-radius: 50%;
+}
+.del-steps li[data-s="doing"] { color: var(--text); }
+.del-steps li[data-s="doing"]::before { border-color: var(--line); border-top-color: var(--done); animation: del-spin .8s linear infinite; }
+.del-steps li[data-s="done"] { color: var(--text); }
+.del-steps li[data-s="done"]::before {
+  border-color: var(--done);
+  background: var(--done) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.del-steps li[data-s="fail"] { color: var(--bad); }
+.del-steps li[data-s="fail"]::before { border-color: var(--bad); background: var(--bad-soft); }
+@keyframes del-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .del-steps li[data-s="doing"]::before { animation: none; border-color: var(--done); } }
+/* ===== FRENTE 2: CONTA E PRIMEIROS PASSOS (fim) ===== */
+
+/* ----- separador ----- */
+
+/* ===== FRENTE 3: CONTROLE DA META (início) ===== */
+.f3-hero-right { display: inline-flex; align-items: center; gap: 8px; }
+.f3-badge {
+  display: inline-flex; flex: none; align-items: center; gap: 4px;
+  padding: 3px 10px 3px 8px; border-radius: 999px;
+  background: var(--done); color: var(--done-ink);
+  font-size: 12.5px; font-weight: 800; line-height: 1.4; white-space: nowrap;
+}
+.hero .f3-badge { background: var(--accent); color: var(--accent-ink); }
+.pcard-top .f3-badge { margin-left: auto; }
+.pcard.f3-is-done .pcard-track span { background: var(--accent); }
+.f3-archived { margin-bottom: 4px; }
+.f3-done-card { margin: 14px 0 0; padding: 16px; border-radius: 18px; background: var(--accent-soft); color: var(--text); }
+.f3-done-title { margin: 0; font-size: 18px; font-weight: 800; }
+.f3-done-text { margin: 4px 0 12px; font-size: 15px; }
+.f3-done-card .btn-ghost { background: var(--card); }
+.f3-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 0; }
+.f3-actions .btn-ghost { justify-content: center; gap: 6px; padding: 10px 8px; background: var(--card); white-space: nowrap; }
+.f3-actions .btn-ghost svg, .f3-tools .btn-ghost svg { color: var(--done); }
+.f3-actions .btn-ghost:disabled, .f3-tools .btn-ghost:disabled { opacity: .5; cursor: not-allowed; }
+.f3-tools { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0 0 16px; }
+.f3-small { min-height: 40px; padding: 8px 14px; font-size: 14.5px; }
+.f3-home-panel { margin-top: 14px; }
+.f3-home-panel + .f3-home-panel { margin-top: 10px; }
+.f3-list { margin: 0; padding: 0; list-style: none; }
+.f3-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.f3-item:first-child { border-top: 0; padding-top: 0; }
+.f3-item-col { flex-direction: column; align-items: stretch; }
+.f3-item-main {
+  display: flex; flex: 1; flex-direction: column; min-width: 0;
+  margin: 0; padding: 4px 0; border: 0; background: none; color: var(--text); text-align: left;
+}
+button.f3-item-main { cursor: pointer; border-radius: 10px; }
+.f3-item-name { font-size: 15.5px; font-weight: 800; overflow-wrap: anywhere; }
+.f3-item-sub { color: var(--muted); font-size: 13.5px; }
+.f3-item-warn { margin: 6px 0 0; color: var(--bad); font-size: 14px; font-weight: 700; }
+.f3-a-label { margin-top: 6px; }
+.f3-a-preview.f3-a-bad { background: var(--bad-soft); color: var(--bad); font-weight: 650; }
+.f3-sheet .btn-solid:disabled { cursor: not-allowed; }
+.f3-h-filter { margin: 0 0 12px; }
+.f3-h-sum { margin: 0 2px 10px; }
+.f3-hist { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 18px; background: var(--card); overflow: hidden; }
+.f3-hist:empty { display: none; }
+.f3-h-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; }
+.f3-h-item + .f3-h-item { border-top: 1px solid var(--line); }
+.f3-h-ic {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 10px; background: var(--done); color: var(--done-ink);
+}
+.f3-h-extra .f3-h-ic { background: var(--accent); color: var(--accent-ink); }
+.f3-h-main { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.f3-h-top { display: flex; align-items: baseline; gap: 8px; }
+.f3-h-val { font-size: 16.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.f3-h-kind { color: var(--muted); font-size: 12.5px; font-weight: 700; }
+.f3-h-note { font-size: 14.5px; overflow-wrap: anywhere; }
+.f3-h-sub { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.f3-h-del { align-self: flex-start; margin: 2px 0 0; padding: 4px 0; color: var(--bad); font-size: 14px; }
+.f3-h-confirm { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 0; }
+.f3-h-warn { color: var(--bad); font-size: 14px; font-weight: 700; }
+.f3-party {
+  position: fixed; inset: 0; z-index: 45;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; overflow: hidden; background: rgba(6, 14, 10, 0.6);
+}
+.f3-party-card {
+  position: relative; z-index: 1; width: 100%; max-width: 380px;
+  padding: 28px 22px 14px; border-radius: 28px;
+  background: var(--hero); color: var(--hero-text); text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  animation: f3-rise .55s cubic-bezier(.2, .9, .3, 1.25) both;
+}
+.f3-party-card h2 { margin: 18px 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+.f3-party-card p { margin: 0 0 20px; color: var(--hero-muted); font-size: 15.5px; }
+.f3-party .btn-solid { background: var(--accent); color: var(--accent-ink); }
+.f3-party .link { color: var(--hero-text); }
+.f3-party :focus-visible { outline-color: var(--accent); }
+.f3-party-grid { display: grid; grid-template-columns: repeat(3, 26px); gap: 7px; justify-content: center; }
+.f3-party-grid i {
+  display: block; width: 26px; height: 26px; border-radius: 8px; background: var(--accent);
+  animation: lg-stamp .45s cubic-bezier(.2, .9, .3, 1.35) both; animation-delay: calc(var(--i) * 70ms + 150ms);
+}
+.f3-confetti span {
+  position: absolute; top: -16px; width: 9px; height: 9px; border-radius: 2.5px; opacity: .95;
+  animation: f3-fall var(--d) cubic-bezier(.3, .1, .6, 1) var(--w) forwards;
+}
+@keyframes f3-fall { to { transform: translate(var(--x), 110vh) rotate(var(--r)); opacity: .9; } }
+@keyframes f3-rise { from { opacity: 0; transform: translateY(24px) scale(.94); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .f3-party-card, .f3-party-grid i { animation: none; }
+  .f3-confetti { display: none; }
+}
+/* ===== FRENTE 3: CONTROLE DA META (fim) ===== */
+
+/* ----- separador ----- */
+
+/* ===== FRENTE 4: GRUPOS (início) ===== */
+/* Cores de cada pessoa: contraste de pelo menos 3:1 com o fundo do cartão, no claro e no escuro. */
+:root {
+  --g1: #15803D; --g2: #1D4ED8; --g3: #B45309; --g4: #A21CAF;
+  --g5: #0E7490; --g6: #BE123C; --g7: #4D7C0F; --g8: #6D28D9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --g1: #4ADE80; --g2: #60A5FA; --g3: #FBBF24; --g4: #E879F9;
+    --g5: #22D3EE; --g6: #FB7185; --g7: #A3E635; --g8: #A78BFA;
+  }
+}
+:root[data-theme="dark"] {
+  --g1: #4ADE80; --g2: #60A5FA; --g3: #FBBF24; --g4: #E879F9;
+  --g5: #22D3EE; --g6: #FB7185; --g7: #A3E635; --g8: #A78BFA;
+}
+.g-c0 { --gc: var(--muted); }
+.g-c1 { --gc: var(--g1); } .g-c2 { --gc: var(--g2); } .g-c3 { --gc: var(--g3); } .g-c4 { --gc: var(--g4); }
+.g-c5 { --gc: var(--g5); } .g-c6 { --gc: var(--g6); } .g-c7 { --gc: var(--g7); } .g-c8 { --gc: var(--g8); }
+.g-contrib { margin: 0 0 6px; }
+.g-contrib-total { margin: 0 0 8px; color: var(--muted); font-size: 14px; font-weight: 650; }
+.g-bar { display: flex; gap: 3px; height: 14px; overflow: hidden; border-radius: 999px; background: var(--tile); }
+.g-seg { flex: 0 0 auto; min-width: 6px; height: 100%; background: var(--gc); }
+.g-seg:first-child { border-radius: 999px 0 0 999px; }
+.g-seg:last-child { border-radius: 0 999px 999px 0; }
+.g-seg:only-child { border-radius: 999px; }
+.g-seg.g-c0 { background: repeating-linear-gradient(135deg, var(--muted) 0 3px, transparent 3px 6px); }
+.people-list .g-line { display: flex; align-items: flex-start; gap: 6px; margin: 2px 0 0; color: var(--text); font-size: 13.5px; font-weight: 650; }
+.g-dot { flex: none; width: 10px; height: 10px; margin-top: 4px; border-radius: 3px; background: var(--gc); }
+.g-dot.g-c0 { background: repeating-linear-gradient(135deg, var(--muted) 0 2px, transparent 2px 4px); border: 1px solid var(--muted); }
+.g-quota-line { display: block; color: var(--muted); font-size: 13px; font-weight: 600; }
+.g-quota-line.g-ok { color: var(--done); }
+.people-list li.g-others { padding-left: 50px; color: var(--muted); }
+.g-owner { margin: 6px 0 14px; }
+.panel-body .g-owner .opt-label, .panel-body .g-invites .opt-label { color: var(--text); }
+.people-list li.g-others .p-name > span:first-child { color: var(--muted); }
+.g-sec { padding: 14px 0 0; margin: 14px 0 0; border-top: 1px solid var(--line); }
+.g-owner .g-sec:first-child { margin-top: 4px; }
+.panel-body .g-help { margin: -4px 0 10px; color: var(--muted); font-size: 14px; }
+.g-role-row { margin: 0 0 10px; }
+.g-role-name { display: block; margin: 0 0 6px; font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere; }
+.g-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.g-switch-row .opt-label { margin: 0; }
+.g-switch {
+  position: relative; flex: none; width: 52px; height: 32px; padding: 0;
+  border: 1.5px solid var(--line); border-radius: 999px; background: var(--tile); cursor: pointer;
+}
+.g-switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 23px; height: 23px;
+  border-radius: 50%; background: var(--muted); transition: transform .15s ease;
+}
+.g-switch[aria-checked="true"] { border-color: var(--done); background: var(--done); }
+.g-switch[aria-checked="true"]::after { background: var(--done-ink); transform: translateX(20px); }
+.g-q-row { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 14.5px; font-weight: 700; }
+.g-q-row > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.g-q-row input {
+  flex: none; width: 130px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px;
+  background: var(--tile); color: var(--text); font: inherit; font-size: 16px; font-weight: 650; text-align: right;
+}
+.g-q-row input:focus { outline: none; border-color: var(--done); }
+.panel-body .g-warn { margin: 4px 0 6px; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); color: var(--text); font-size: 14px; font-weight: 650; }
+.panel-body .g-sum-ok { margin: 4px 0 6px; color: var(--done); font-size: 14px; font-weight: 650; }
+.g-transfer { margin: 12px 0 0; padding: 14px; border-radius: 16px; background: var(--bad-soft); }
+.g-transfer .field { margin-bottom: 10px; color: var(--text); }
+.panel-body .g-transfer .confirm-text { margin: 0 0 12px; color: var(--text); font-size: 14.5px; }
+.g-oneuse { display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.g-oneuse input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--done); }
+.g-oneuse small { display: block; color: var(--muted); font-size: 13.5px; font-weight: 600; }
+.g-invites { margin: 4px 0 12px; }
+.g-invites .opt-label { margin-bottom: 6px; }
+.g-inv-list { margin: 0; padding: 0; list-style: none; }
+.g-inv-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.g-inv-list li:first-child { border-top: 0; }
+.g-inv-txt { display: flex; flex: 1; flex-direction: column; min-width: 0; font-size: 14.5px; font-weight: 700; }
+.g-inv-txt span { color: var(--muted); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.g-inv-list .link { flex: none; margin: 0; color: var(--bad); font-size: 14px; }
+.panel-body .g-invites .g-empty { margin: 0; font-size: 14px; }
+.notice.g-mine p { margin: 0; font-weight: 600; }
+.notice.g-mine p + p { margin-top: 6px; }
+.notice.g-mine b { font-weight: 800; }
+.g-ro .tile { cursor: not-allowed; }
+.g-ro .tile:not(.on) { opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .g-switch::after { transition: none; } }
+/* ===== FRENTE 4: GRUPOS (fim) ===== */
 </style>
 </head>
 <body>
 <div id="app"></div>
 <!-- Configuração do Firebase do projeto desafio-2027. -->
-<script id="app-config" type="application/json">{"firebase":{"apiKey":"AIzaSyDSF0Y3RYqGIAfC6Yymb47MUK3-RMxNGpI","authDomain":"desafio-2027.firebaseapp.com","projectId":"desafio-2027","storageBucket":"desafio-2027.firebasestorage.app","messagingSenderId":"918280161097","appId":"1:918280161097:web:c718a91e20e7576f787c98"}}</script>
+<script id="app-config" type="application/json">{"firebase":{"apiKey":"AIzaSyDSF0Y3RYqGIAfC6Yymb47MUK3-RMxNGpI","authDomain":"desafio-2027.firebaseapp.com","projectId":"desafio-2027","storageBucket":"desafio-2027.firebasestorage.app","messagingSenderId":"918280161097","appId":"1:918280161097:web:c718a91e20e7576f787c98"},"appCheck":{"siteKey":""}}</script>
 <script id="app-state" type="application/json">{"v":2,"projects":{},"names":{},"updatedAt":0}</script>
 <script id="app-main">(function () {
   'use strict';
@@ -893,7 +1201,17 @@ h1 { overflow-wrap: anywhere; }
   var STYLE_SRC = styleNode ? styleNode.textContent : '';
   var APP_TITLE = 'Goals';
   var FONT_HREF = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@600..800&display=swap';
-  var SDK_BASE = 'https://www.gstatic.com/firebasejs/13.2.0/';
+  // Modo de testes: só em localhost com ?emu=1. Usa o Firebase Emulator e um SDK servido localmente.
+  // Em localhost o app sempre usa o Firebase Emulator (veja COMO-TESTAR.md). No site publicado isso nunca acontece.
+  var EMU = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || /\.localhost$/.test(location.hostname);
+  // ?emu=1: testes automáticos, com o SDK servido localmente em /__sdk/ e o projeto demo-goals.
+  var EMU_LOCAL_SDK = EMU && /[?&]emu=1(&|$)/.test(location.search);
+  function emuPort(name, def) {
+    var m = new RegExp('[?&]' + name + '=(\\d{2,5})').exec(location.search);
+    return m ? Number(m[1]) : def;
+  }
+  var SDK_BASE = EMU_LOCAL_SDK ? location.origin + '/__sdk/' : 'https://www.gstatic.com/firebasejs/13.2.0/';
+  var MAX_EXTRAS = 500;
   var COL = 'metas';
   var USERS = 'usuarios';
   var OLD_COL = 'desafios';
@@ -931,7 +1249,7 @@ h1 { overflow-wrap: anywhere; }
   var ICON_TABLE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
   var ICON_KEY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   var ICON_LOGOUT = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var APP_VERSION = '3.2';
+  var APP_VERSION = '3.7';
   var INVITE_COL = 'convites';
   var INVITE_KEY = 'goals-convite';
   var INVITE_DAYS = 7;
@@ -1133,6 +1451,35 @@ h1 { overflow-wrap: anywhere; }
     out.members = Array.isArray(p.members) ? p.members.filter(function (m) { return typeof m === 'string' && m; }).slice(0, 50) : [];
     out.fromV2 = p.fromV2 === true;
     out.payDay = out.freq === 'monthly' ? (clampDay(p.payDay) || (out.start ? defaultPayDay(parseYMD(out.start)) : 1)) : 0;
+    // 3.4: depósitos avulsos { id: { v, t, by, note } }
+    out.extras = {};
+    if (p.extras && typeof p.extras === 'object') {
+      Object.keys(p.extras).slice(0, MAX_EXTRAS).forEach(function (k) {
+        var x = p.extras[k];
+        var v = x && Number(x.v);
+        var xt = x && Number(x.t);
+        if (!/^[a-z0-9]{1,24}$/.test(k) || !(v > 0 && v <= 1000000) || !(xt > 0)) return;
+        out.extras[k] = { v: Math.round(v * 100) / 100, t: xt, by: typeof x.by === 'string' ? x.by.slice(0, 128) : '',
+          note: typeof x.note === 'string' ? x.note.trim().slice(0, 60) : '' };
+      });
+    }
+    // 3.6: papéis (só 'view' é guardado; quem não aparece pode marcar) e cotas por pessoa
+    out.roles = {};
+    if (p.roles && typeof p.roles === 'object') {
+      Object.keys(p.roles).forEach(function (u) { if (p.roles[u] === 'view' && u !== out.owner) out.roles[u] = 'view'; });
+    }
+    out.quotas = {};
+    if (p.quotas && typeof p.quotas === 'object') {
+      Object.keys(p.quotas).forEach(function (u) {
+        var q = Number(p.quotas[u]);
+        if (q > 0 && q <= 1000000) out.quotas[u] = Math.round(q * 100) / 100;
+      });
+    }
+    // 3.4: arquivada e lixeira (milissegundos; 0 = não)
+    var ar = Number(p.archivedAt);
+    out.archivedAt = isFinite(ar) && ar > 0 ? ar : 0;
+    var del = Number(p.deletedAt);
+    out.deletedAt = isFinite(del) && del > 0 ? del : 0;
     return out;
   }
   function cleanNames(src, dst) {
@@ -1163,7 +1510,9 @@ h1 { overflow-wrap: anywhere; }
   }
   function plainProject(p) {
     return { name: p.name, goal: p.goal, start: p.start, end: p.end, freq: p.freq, values: p.values.slice(), marks: JSON.parse(JSON.stringify(p.marks)), who: JSON.parse(JSON.stringify(p.who)), createdAt: p.createdAt,
-      owner: p.owner || '', members: (p.members || []).slice(), fromV2: !!p.fromV2, payDay: p.payDay || 0 };
+      owner: p.owner || '', members: (p.members || []).slice(), fromV2: !!p.fromV2, payDay: p.payDay || 0,
+      extras: JSON.parse(JSON.stringify(p.extras || {})), roles: JSON.parse(JSON.stringify(p.roles || {})),
+      quotas: JSON.parse(JSON.stringify(p.quotas || {})), archivedAt: p.archivedAt || 0, deletedAt: p.deletedAt || 0 };
   }
   function plainState(d) {
     var out = { v: 2, projects: {}, names: JSON.parse(JSON.stringify(d.names)), updatedAt: d.updatedAt || Date.now() };
@@ -1175,7 +1524,22 @@ h1 { overflow-wrap: anywhere; }
     Object.keys(p.marks).forEach(function (k) { marks[k] = { t: p.marks[k], by: p.who[k] || uid || '' }; });
     var d = { v: 3, name: p.name, goal: p.goal, start: p.start, end: p.end, freq: p.freq, values: p.values.slice(), marks: marks, createdAt: p.createdAt || Date.now() };
     if (p.freq === 'monthly') d.payDay = p.payDay || 1;
+    if (p.extras && Object.keys(p.extras).length) d.extras = JSON.parse(JSON.stringify(p.extras));
+    if (p.roles && Object.keys(p.roles).length) d.roles = JSON.parse(JSON.stringify(p.roles));
+    if (p.quotas && Object.keys(p.quotas).length) d.quotas = JSON.parse(JSON.stringify(p.quotas));
+    if (p.archivedAt) d.archivedAt = p.archivedAt;
     return d;
+  }
+  function extrasTotal(p) {
+    var t = 0;
+    Object.keys(p.extras || {}).forEach(function (k) { t += p.extras[k].v; });
+    return Math.round(t * 100) / 100;
+  }
+  // Quem pode marcar quadradinhos e lançar depósitos: sem Firebase, todos; com Firebase, quem participa e não é “só acompanha”.
+  function canMark(p) {
+    if (mode !== 'cloud') return true;
+    if (!me || !p || p.members.indexOf(me.uid) === -1) return false;
+    return !(p.roles && p.roles[me.uid] === 'view');
   }
   function isShared(p) { return mode === 'cloud' && p && p.members && p.members.length > 1; }
   function isOwner(p) { return mode !== 'cloud' || !p.owner || (me && p.owner === me.uid); }
@@ -1188,6 +1552,7 @@ h1 { overflow-wrap: anywhere; }
     var total = 0;
     var count = 0;
     Object.keys(p.marks).forEach(function (k) { total += p.values[k - 1] || 0; count++; });
+    total = Math.round((total + extrasTotal(p)) * 100) / 100;
     var s = parseYMD(p.start);
     var e = parseYMD(p.end);
     var t = today0();
@@ -1362,7 +1727,7 @@ h1 { overflow-wrap: anywhere; }
 
       '<section id="view-project" hidden>' +
         '<section class="hero" id="hero" aria-label="Progresso da meta">' +
-          '<div class="hero-top"><span class="lock">' + ICON_LOCK + '<span id="lock-label"></span></span><span class="pct" id="pct"></span></div>' +
+          '<div class="hero-top"><span class="lock"><span id="lock-label"></span></span><span class="pct" id="pct"></span></div>' +
           '<p class="hero-total" id="total"></p>' +
           '<p class="hero-sub" id="total-of"></p>' +
           '<div class="track" id="track" role="progressbar" aria-label="Parte da meta já guardada" aria-valuemin="0" aria-valuemax="100"><span id="fill"></span></div>' +
@@ -1463,7 +1828,7 @@ h1 { overflow-wrap: anywhere; }
         '</div>' +
       '</div>' +
       '<p class="sheet-note" id="save-where"></p>' +
-      '<p class="sheet-version">Goals ' + APP_VERSION + '</p>' +
+      '<p class="sheet-version">Goals ' + APP_VERSION + (EMU ? ' · modo de teste' : '') + '</p>' +
     '</section>' +
     '<div class="toast-wrap"><div class="toast" id="toast" role="status" aria-live="polite"></div></div>';
 
@@ -1589,7 +1954,7 @@ h1 { overflow-wrap: anywhere; }
   /* ---------- Desenho ---------- */
   function render() {
     var p = current();
-    if (view === 'project' && !p) { show('home'); return; }
+    if (view === 'project' && (!p || p.deletedAt)) { show('home'); return; } // FRENTE 3: meta na lixeira não abre
     var title = view === 'home' ? APP_TITLE : (view === 'new' ? 'Nova meta' : p.name);
     els.brand.hidden = view !== 'home';
     els.title.classList.toggle('sr-only', view === 'home');
@@ -1601,6 +1966,7 @@ h1 { overflow-wrap: anywhere; }
     if (view === 'project') renderProject(p);
     renderSettings();
     setStatus();
+    f3AfterRender(p); // FRENTE 3: controle da meta
   }
   function homeOrder(list) {
     if (orderPref === 'deadline') {
@@ -1618,7 +1984,7 @@ h1 { overflow-wrap: anywhere; }
     return list;
   }
   function renderHome() {
-    var list = homeOrder(sortedProjects(data));
+    var list = homeOrder(sortedProjects(data).filter(f3OnHome)); // FRENTE 3: sem arquivadas e sem lixeira
     var saved0 = 0;
     var goals = 0;
     var perDay = 0;
@@ -1701,7 +2067,7 @@ h1 { overflow-wrap: anywhere; }
     return v >= 1000 ? v.toLocaleString('pt-BR') : String(v);
   }
   function buildGrid(p) {
-    var key = p.id + ':' + p.values.length + ':' + p.values[0] + ':' + p.values[p.values.length - 1];
+    var key = p.id + ':' + p.values.join(','); // FRENTE 3: redesenha quando a meta é ajustada
     if (builtFor === key) return;
     builtFor = key;
     var html = '';
@@ -1733,7 +2099,7 @@ h1 { overflow-wrap: anywhere; }
       tiles[j].title = label;
     }
     var pt = pctText(st);
-    els.lockLabel.textContent = 'Meta fixada em ' + goalLabel(p.goal);
+    els.lockLabel.textContent = 'Meta de ' + goalLabel(p.goal);
     els.pct.textContent = pt;
     els.total.textContent = money(st.total);
     els.total.classList.toggle('long', els.total.textContent.length > 10);
@@ -1802,10 +2168,11 @@ h1 { overflow-wrap: anywhere; }
     var f = freqInfo(p.freq);
     var plan = 'Meta de ' + money(p.goal) + ', de ' + brDate(p.start) + ' a ' + brDate(p.end) + ', ' +
       (p.freq === 'seq' ? 'com quadradinhos em sequência' : 'com ' + f.each + (p.freq === 'monthly' ? ', todo dia ' + p.payDay : '')) + ': ' + st.n + ' quadradinhos, de ' +
-      money(p.values[0]) + ' a ' + money(p.values[p.values.length - 1]) + '. Para mudar o valor ou o prazo, crie uma meta nova.';
+      money(p.values[0]) + ' a ' + money(p.values[p.values.length - 1]) + '.'; // FRENTE 3: ajuste em “Ajustar valor e prazo”
     els.pPlan.textContent = plan;
     var owner = isOwner(p);
     renderPeople(p, owner);
+    renderGroups(p, owner); // FRENTE 4: contribuição, papéis, cotas e convites
     if (els.pDeleteConfirm.hidden) els.pDelete.hidden = !owner;
     els.pOwnerNote.hidden = owner;
     var how = [
@@ -2227,6 +2594,7 @@ h1 { overflow-wrap: anywhere; }
           msgs.push((joined.length === 1 ? next.names[joined[0]] + ' entrou' : joined.length + ' pessoas entraram') + ' em “' + b.name + '”.');
         }
       }
+      groupAnnounce(id, a, b, next, mine, msgs); // FRENTE 4: papéis, cotas e meta passada
       if (left.length && !mine('m:' + id)) msgs.push((left.length === 1 && next.names[left[0]] ? next.names[left[0]] + ' saiu' : (left.length === 1 ? 'Uma pessoa saiu' : left.length + ' pessoas saíram')) + ' de “' + b.name + '”.');
       var where = view === 'project' && id === currentId ? '' : ' em “' + b.name + '”';
       if (plus.length === 1 && !minus.length) {
@@ -2255,6 +2623,7 @@ h1 { overflow-wrap: anywhere; }
       if (!validId(d.id)) return;
       var p = normalizeProject(d.id, d.data());
       if (!p || p.legacy) return;
+      if (p.deletedAt && !isOwner(p)) return; // FRENTE 3: na lixeira, só quem criou vê
       next.projects[d.id] = p;
     });
     var added = firstSnap ? [] : announce(data, next);
@@ -2410,7 +2779,7 @@ h1 { overflow-wrap: anywhere; }
       var metaName = String(inv.metaName || 'uma meta').slice(0, 40);
       if (!(Number(inv.expiresAt) > Date.now())) { clearInvite(); toast('Este convite venceu. Peça um link novo para quem convidou.'); return; }
       if (data.projects[inv.metaId]) { clearInvite(); toast('Você já participa de “' + metaName + '”.'); go('p-' + inv.metaId); return; }
-      inviteData = { code: code, metaId: String(inv.metaId || ''), metaName: metaName, ownerName: String(inv.ownerName || '').slice(0, 30) };
+      inviteData = { code: code, metaId: String(inv.metaId || ''), metaName: metaName, ownerName: String(inv.ownerName || '').slice(0, 30), oneUse: inv.oneUse === true }; // FRENTE 4: oneUse
       els.inviteText.textContent = (inviteData.ownerName || 'Alguém') + ' convidou você para a meta “' + metaName + '”. Participando, você vê e marca os depósitos dela.';
       els.inviteCard.hidden = false;
     }, function () {
@@ -2499,13 +2868,16 @@ h1 { overflow-wrap: anywhere; }
     Promise.all([
       import(SDK_BASE + 'firebase-app.js'),
       import(SDK_BASE + 'firebase-auth.js'),
-      import(SDK_BASE + 'firebase-firestore.js')
+      import(SDK_BASE + 'firebase-firestore.js'),
+      appCheckKey() ? import(SDK_BASE + 'firebase-app-check.js').catch(function () { return null; }) : null // FRENTE 1: App Check
     ]).then(function (mods) {
       var appM = mods[0];
       var authM = mods[1];
       var fsM = mods[2];
-      var fbApp = appM.initializeApp(FB_CONFIG);
+      var fbApp = appM.initializeApp(EMU_LOCAL_SDK ? Object.assign({}, FB_CONFIG, { projectId: 'demo-goals' }) : FB_CONFIG);
+      if (mods[3]) startAppCheck(mods[3], fbApp); // FRENTE 1: App Check antes de usar Auth e Firestore
       var auth = authM.getAuth(fbApp);
+      if (EMU) authM.connectAuthEmulator(auth, 'http://' + (EMU_LOCAL_SDK ? '127.0.0.1' : location.hostname) + ':' + emuPort('auth', 9099), { disableWarnings: true });
       try { authM.useDeviceLanguage(auth); } catch (e) { /* segue no idioma padrão */ }
       var db;
       try {
@@ -2513,6 +2885,7 @@ h1 { overflow-wrap: anywhere; }
       } catch (e) {
         db = fsM.getFirestore(fbApp);
       }
+      if (EMU) fsM.connectFirestoreEmulator(db, EMU_LOCAL_SDK ? '127.0.0.1' : location.hostname, emuPort('fs', 8080));
       fb = { authM: authM, fsM: fsM, auth: auth, db: db };
       sdkLoading = false;
       showBanner('');
@@ -2634,6 +3007,7 @@ h1 { overflow-wrap: anywhere; }
     var p = current();
     if (!b || !p) return;
     if (!canEdit()) { toast(blockedMessage()); return; }
+    if (!canMark(p)) { toast('Você só acompanha esta meta. Para marcar, fale com a pessoa responsável por ela.'); return; } // FRENTE 4
     var pos = Number(b.getAttribute('data-n'));
     var on = !p.marks[pos];
     var val = money(p.values[pos - 1]);
@@ -2724,8 +3098,8 @@ h1 { overflow-wrap: anywhere; }
     var p = current();
     if (!p) return;
     if (!canEdit()) { toast(blockedMessage()); return; }
-    els.pDeleteText.textContent = 'Excluir “' + p.name + '”' + (isShared(p) ? ' para todos que participam dela' : '') +
-      '? As marcações dessa meta somem e não dá para desfazer.';
+    els.pDeleteText.textContent = 'Mandar “' + p.name + '” para a lixeira' + (isShared(p) ? '? Ela some para todos que participam dela' : '?') +
+      '. Você pode restaurar em até ' + F3_TRASH_DAYS + ' dias, na tela inicial.'; // FRENTE 3: lixeira
     els.pDeleteConfirm.hidden = false;
     els.pDelete.hidden = true;
   });
@@ -2738,15 +3112,7 @@ h1 { overflow-wrap: anywhere; }
     els.pDeleteConfirm.hidden = true;
     els.pDelete.hidden = false;
     if (!p || !canEdit()) return;
-    var name = p.name;
-    var pid = p.id;
-    recent['p:' + pid] = Date.now();
-    delete data.projects[pid];
-    currentId = null;
-    if (mode === 'local') saveLocal();
-    else cloudWrite(function (fs) { return fs.deleteDoc(docRef(pid)); });
-    go('');
-    saved('Meta “' + name + '” excluída.');
+    f3Trash(p); // FRENTE 3: vai para a lixeira (deletedAt) em vez de apagar
   });
 
   function closeNameForm() {
@@ -2948,6 +3314,7 @@ h1 { overflow-wrap: anywhere; }
         p.owner = me.uid;
         p.members = [me.uid];
         p.fromV2 = false;
+        p.roles = {}; p.quotas = {}; // FRENTE 1: as regras não aceitam papéis e cotas ao criar uma meta
         recent['p:' + id] = Date.now();
         data.projects[id] = p;
         cloudWrite(function (fs) {
@@ -3037,7 +3404,7 @@ h1 { overflow-wrap: anywhere; }
     recent['m:' + inv.metaId] = Date.now() + 15000;
     recent['p:' + inv.metaId] = Date.now() + 15000;
     var fs = fb.fsM;
-    fs.updateDoc(docRef(inv.metaId), 'members', fs.arrayUnion(me.uid), 'lastInvite', inv.code).then(function () {
+    (inv.oneUse ? gJoinOneUse(inv) : fs.updateDoc(docRef(inv.metaId), 'members', fs.arrayUnion(me.uid), 'lastInvite', inv.code)).then(function () { // FRENTE 4: uso único
       toast('Agora você participa de “' + inv.metaName + '”.');
       if (data.projects[inv.metaId]) go('p-' + inv.metaId); else awaitMeta = inv.metaId;
     }, function () {
@@ -3066,12 +3433,13 @@ h1 { overflow-wrap: anywhere; }
     var p = current();
     if (!p || !fb || !me || !isOwner(p)) return;
     if (!canEdit()) { toast(blockedMessage()); return; }
-    var c = inviteCache[p.id];
+    var ck = gInviteKey(p.id); // FRENTE 4: uso único tem link próprio
+    var c = inviteCache[ck];
     if (!c || c.exp - Date.now() < 86400000) {
-      c = inviteCache[p.id] = { code: newCode(24), exp: Date.now() + INVITE_DAYS * 86400000 };
+      c = inviteCache[ck] = { code: newCode(24), exp: Date.now() + INVITE_DAYS * 86400000, at: Date.now() };
       var fs = fb.fsM;
-      fs.setDoc(fs.doc(fb.db, INVITE_COL, c.code), { metaId: p.id, owner: me.uid, metaName: p.name, ownerName: myName(), createdAt: Date.now(), expiresAt: c.exp })
-        .catch(function () { delete inviteCache[p.id]; els.inviteBox.hidden = true; renderPeople(p, true); toast('Não foi possível criar o convite agora. Tente de novo em instantes.'); });
+      fs.setDoc(fs.doc(fb.db, INVITE_COL, c.code), gInviteDoc({ metaId: p.id, owner: me.uid, metaName: p.name, ownerName: myName(), createdAt: Date.now(), expiresAt: c.exp }))
+        .then(gLoadInvites, function () { delete inviteCache[ck]; els.inviteBox.hidden = true; render(); toast('Não foi possível criar o convite agora. Tente de novo em instantes.'); });
     }
     var url = inviteUrl(c.code);
     els.inviteLink.value = url;
@@ -3115,7 +3483,7 @@ h1 { overflow-wrap: anywhere; }
     recent['m:' + p.id] = Date.now() + 10000;
     p.members = p.members.filter(function (u) { return u !== uid; });
     render();
-    fb.fsM.updateDoc(docRef(p.id), 'members', fb.fsM.arrayRemove(uid)).then(function () {
+    fb.fsM.updateDoc.apply(null, [docRef(p.id)].concat(gLeavePairs(p, uid))).then(function () { // FRENTE 4: tira papel e cota
       toast(nm + ' saiu de “' + p.name + '”.');
     }, function () { toast('Não deu para remover agora. Tente de novo em instantes.'); });
   });
@@ -3137,7 +3505,7 @@ h1 { overflow-wrap: anywhere; }
     delete data.projects[pid];
     currentId = null;
     go('');
-    fb.fsM.updateDoc(docRef(pid), 'members', fb.fsM.arrayRemove(me.uid)).then(function () {
+    fb.fsM.updateDoc.apply(null, [docRef(pid)].concat(gLeavePairs(p, me.uid))).then(function () { // FRENTE 4: tira papel e cota
       toast('Você saiu de “' + name + '”.');
     }, function () { toast('Não deu para sair da meta agora. Tente de novo em instantes.'); });
   });
@@ -3265,7 +3633,7 @@ h1 { overflow-wrap: anywhere; }
     } catch (e) { /* sem barra fixa */ }
   }
 
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !EMU) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').catch(function () { /* segue sem modo offline */ });
     });
@@ -3274,6 +3642,2184 @@ h1 { overflow-wrap: anywhere; }
     if (isInstalled() && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
   } catch (e) { /* sem armazenamento persistente */ }
 
+  /* ===== FRENTE 1: SEGURANÇA (início) ===== */
+  // App Check: só com CONFIG.appCheckKey e fora do modo de testes. Chamado por loadSdk antes de Auth e Firestore.
+  function appCheckKey() {
+    var k = CONFIG.appCheck && typeof CONFIG.appCheck.siteKey === 'string' ? CONFIG.appCheck.siteKey : CONFIG.appCheckKey;
+    return !EMU && typeof k === 'string' && k.trim() ? k.trim() : '';
+  }
+  function startAppCheck(acM, fbApp) {
+    try {
+      acM.initializeAppCheck(fbApp, { provider: new acM.ReCaptchaV3Provider(appCheckKey()), isTokenAutoRefreshEnabled: true });
+    } catch (e) { /* segue sem App Check */ }
+  }
+
+  // Convite só com e-mail confirmado: as regras exigem email_verified para entrar numa meta.
+  (function () {
+    var card = els.inviteCard;
+    if (!card || !els.inviteText || !els.inviteAccept) return;
+    els.inviteText.insertAdjacentHTML('afterend',
+      '<div class="inv-verify" id="inv-verify" hidden>' +
+        '<p>Confirme seu e-mail para participar desta meta.</p>' +
+        '<p class="inv-verify-hint" id="inv-verify-hint"></p>' +
+        '<div class="row"><button type="button" class="btn-solid btn-small" id="inv-verify-resend">Reenviar confirmação</button>' +
+        '<button type="button" class="btn-ghost" id="inv-verify-check">Já confirmei</button></div></div>');
+    var box = byId('inv-verify');
+    var hint = byId('inv-verify-hint');
+    var resend = byId('inv-verify-resend');
+    var check = byId('inv-verify-check');
+    var checking = false;
+    function user() { return fb && fb.auth ? fb.auth.currentUser : null; }
+    function needsVerify() { var u = user(); return !!(u && !u.emailVerified); }
+    function refresh() {
+      var need = !card.hidden && needsVerify();
+      box.hidden = !need;
+      els.inviteAccept.hidden = need;
+      if (need) {
+        var u = user();
+        hint.textContent = 'Abra o link que enviamos para ' + (u.email || 'o seu e-mail') + ' e depois toque em “Já confirmei”. Confira também o spam.';
+      }
+    }
+    // Atualiza quando o cartão do convite aparece ou some.
+    if (window.MutationObserver) new MutationObserver(refresh).observe(card, { attributes: true, attributeFilter: ['hidden'] });
+    // Se o botão “Participar” for tocado sem a confirmação, mostra o aviso em vez de tentar entrar.
+    card.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('#invite-accept') : null;
+      if (b && needsVerify()) { e.preventDefault(); e.stopPropagation(); refresh(); toast('Confirme seu e-mail para participar desta meta.'); }
+    }, true);
+    resend.addEventListener('click', function () {
+      var u = user();
+      if (!u) return;
+      resend.disabled = true;
+      fb.authM.sendEmailVerification(u).then(function () {
+        toast('Enviamos um novo link de confirmação para ' + u.email + '.');
+      }, function (err) { toast(authMessage(err && err.code)); })
+        .then(function () { setTimeout(function () { resend.disabled = false; }, 5000); });
+    });
+    // Recarrega a conta; com o e-mail confirmado, renova o acesso para as regras enxergarem a confirmação.
+    function verifyNow() {
+      var u = user();
+      if (!u || checking) return Promise.resolve(null);
+      checking = true;
+      return u.reload().then(function () {
+        var cu = user();
+        if (!cu || !cu.emailVerified) return false;
+        if (me) me.verified = true;
+        return cu.getIdToken(true).then(function () { return true; }, function () { return true; });
+      }).then(function (ok) { checking = false; refresh(); return ok; },
+        function () { checking = false; refresh(); return null; });
+    }
+    check.addEventListener('click', function () {
+      check.disabled = true;
+      verifyNow().then(function (ok) {
+        check.disabled = false;
+        if (ok === null) { toast('Sem conexão agora. Tente de novo em instantes.'); return; }
+        if (!ok) { toast('Ainda não recebemos a confirmação. Abra o link do e-mail e toque de novo em “Já confirmei”.'); return; }
+        // tenta de novo: segue para a entrada na meta
+        if (!card.hidden && !els.inviteAccept.hidden) els.inviteAccept.click();
+      });
+    });
+    // Ao voltar para o app (depois de abrir o link do e-mail), confere de novo sem precisar tocar.
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'visible' || box.hidden) return;
+      verifyNow().then(function (ok) {
+        if (ok) { toast('E-mail confirmado. Agora você pode participar da meta.'); try { els.inviteAccept.focus(); } catch (e) { /* segue */ } }
+      });
+    });
+  })();
+  /* ===== FRENTE 1: SEGURANÇA (fim) ===== */
+
+  /* ----- separador ----- */
+
+  /* ===== FRENTE 2: CONTA E PRIMEIROS PASSOS (início) ===== */
+  // Esta área envolve algumas funções do app (renderHome, renderProject, resetNew, afterFirstServerSnapshot
+  // e startLocal): chama a original e depois acrescenta o que é desta frente.
+  var WELCOME_KEY = 'goals-boas-vindas';
+  var DELETED_FLAG = 'goals-conta-excluida';
+  var PRIVACY_URL = (/^https?:$/.test(location.protocol) ? '' : SITE_URL) + 'privacidade.html';
+  function svgIcon(d, size) {
+    size = size || 20;
+    return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  var ICON_TRASH = svgIcon('M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5', 18);
+  var TEMPLATES = [
+    { id: 'reserva', name: 'Reserva de emergência', goal: 10000, months: 12, freq: 'monthly',
+      icon: svgIcon('M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3zM9 12l2 2 4-4') },
+    { id: 'viagem', name: 'Viagem', goal: 5000, months: 6, freq: 'weekly',
+      icon: svgIcon('M3 13l7-1.5L15 4l2 .5-2.5 7.5 4.5-1 1.5 1.5-6 3.5-3 5.5-1.5-.5.5-4.5-5 1z') },
+    { id: 'presente', name: 'Presente', goal: 500, months: 3, freq: 'daily',
+      icon: svgIcon('M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z') },
+    { id: 'divida', name: 'Quitar dívida', goal: 3000, months: 6, freq: 'monthly',
+      icon: svgIcon('M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3') },
+    { id: 'carro', name: 'Carro', goal: 30000, months: 24, freq: 'monthly',
+      icon: svgIcon('M3 16v-3l2.5-5h13L21 13v3zM4 16v2.5h3V16M17 16v2.5h3V16M7 12.5h.01M17 12.5h.01') },
+    { id: 'casa', name: 'Entrada da casa', goal: 50000, months: 36, freq: 'monthly',
+      icon: svgIcon('M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5') }
+  ];
+  function tplById(id) {
+    for (var i = 0; i < TEMPLATES.length; i++) if (TEMPLATES[i].id === id) return TEMPLATES[i];
+    return null;
+  }
+  function monthsLabel(m) {
+    if (m % 12 === 0) return m === 12 ? '1 ano' : (m / 12) + ' anos';
+    return m + (m === 1 ? ' mês' : ' meses');
+  }
+  function tplSummary(t) {
+    return goalLabel(t.goal) + ' em ' + monthsLabel(t.months) + ', ' + freqInfo(t.freq).label.toLowerCase();
+  }
+  function f2Focus(el) {
+    if (!el) return;
+    try { el.focus({ preventScroll: false }); } catch (e) { /* sem foco */ }
+  }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* sem registro */ } }
+
+  /* ----- Links de privacidade e termos ----- */
+  els.login.querySelector('.welcome-card').insertAdjacentHTML('afterend',
+    '<p class="legal-link"><a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">Privacidade e termos de uso</a></p>');
+  els.sheet.querySelector('.sheet-version').insertAdjacentHTML('beforebegin',
+    '<p class="sheet-legal"><a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">Privacidade e termos de uso</a></p>');
+
+  /* ----- Modelos prontos na tela "Nova meta" ----- */
+  var npTplPressed = '';
+  var pendingTpl = '';
+  els.viewNew.querySelector('.form-card').insertAdjacentHTML('afterbegin',
+    '<div class="tpl-box"><p class="field-label" id="np-tpl-label">Comece por um modelo, se quiser</p>' +
+    '<div class="chips" id="np-tpls" role="group" aria-labelledby="np-tpl-label">' +
+    TEMPLATES.map(function (t) {
+      return '<button type="button" class="chip tpl-chip" data-tpl="' + t.id + '" aria-pressed="false" aria-label="' + t.name + ': ' + tplSummary(t) + '">' +
+        t.icon.replace(/width="20" height="20"/, 'width="16" height="16"') + '<span>' + t.name + '</span></button>';
+    }).join('') + '</div></div>');
+  var npTpls = byId('np-tpls');
+  function markTplChips() {
+    Array.prototype.forEach.call(npTpls.children, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-tpl') === npTplPressed ? 'true' : 'false');
+    });
+  }
+  function applyTemplate(t) {
+    var end = minusDay(addMonths(today0(), t.months));
+    els.npName.value = t.name;
+    np.end = ymd(end);
+    np.endPreset = '';
+    els.npEnd.value = np.end;
+    if (PRESETS.indexOf(t.goal) !== -1) {
+      np.custom = false;
+      np.goal = t.goal;
+      els.npCustom.value = '';
+    } else {
+      np.custom = true;
+      np.goal = 0;
+      els.npCustom.value = t.goal.toLocaleString('pt-BR');
+    }
+    np.freq = t.freq;
+    els.npMsg.hidden = true;
+    npTplPressed = t.id;
+    markTplChips();
+    renderPreview();
+  }
+  npTpls.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    var t = b && tplById(b.getAttribute('data-tpl'));
+    if (!t) return;
+    applyTemplate(t);
+    toast('Modelo “' + t.name + '” aplicado. Mude o que quiser antes de criar.');
+  });
+  var origResetNew = resetNew;
+  resetNew = function () {
+    origResetNew.apply(this, arguments);
+    npTplPressed = '';
+    markTplChips();
+    var t = pendingTpl && tplById(pendingTpl);
+    pendingTpl = '';
+    if (t) applyTemplate(t);
+  };
+
+  /* ----- Tela inicial vazia: sugestão de primeira meta ----- */
+  els.emptyHome.insertAdjacentHTML('afterend',
+    '<section class="first-goal" id="first-goal" aria-labelledby="first-goal-title" hidden>' +
+      '<h2 id="first-goal-title" tabindex="-1">Sua primeira meta</h2>' +
+      '<p class="first-text">Escolha um modelo para começar. Antes de criar, dá para mudar o nome, o valor e o prazo.</p>' +
+      '<div class="tpl-grid">' + TEMPLATES.map(function (t) {
+        return '<button type="button" class="tile-btn" data-tpl="' + t.id + '">' + t.icon + '<span>' + t.name + '</span><small>' + tplSummary(t) + '</small></button>';
+      }).join('') + '</div>' +
+      '<p class="first-note">Ou toque em “Nova meta” e monte do seu jeito.</p>' +
+    '</section>');
+  var firstGoal = byId('first-goal');
+  firstGoal.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-tpl]') : null;
+    if (!b) return;
+    if (!canEdit()) { toast(blockedMessage()); return; }
+    pendingTpl = b.getAttribute('data-tpl');
+    if (view === 'new') { var t = tplById(pendingTpl); pendingTpl = ''; if (t) applyTemplate(t); return; }
+    go('novo');
+  });
+  var origRenderHome = renderHome;
+  renderHome = function () {
+    origRenderHome.apply(this, arguments);
+    var empty = !els.emptyHome.hidden;
+    firstGoal.hidden = !empty;
+    if (empty) els.emptyHome.hidden = true;
+    // nome acessível dos cartões com a porcentagem
+    Array.prototype.forEach.call(els.projects.querySelectorAll('.pcard'), function (c) {
+      var pct = c.querySelector('.pcard-pct');
+      var lbl = c.getAttribute('aria-label') || '';
+      if (pct && lbl && lbl.indexOf(' da meta') === -1) c.setAttribute('aria-label', lbl + ', ' + pct.textContent + ' da meta');
+    });
+  };
+
+  /* ----- Acessibilidade ----- */
+  els.banner.setAttribute('role', 'alert');
+  els.inviteCard.setAttribute('aria-live', 'polite');
+  els.migrate.setAttribute('aria-live', 'polite');
+  els.back.setAttribute('aria-label', 'Voltar para as metas');
+  els.nameEdit.setAttribute('aria-label', 'Editar seu nome');
+  els.tabs.setAttribute('aria-label', 'Mostrar quadradinhos');
+  els.grid.setAttribute('role', 'group');
+  els.grid.setAttribute('aria-labelledby', 'board-title');
+  els.loginPass.setAttribute('aria-describedby', 'pass-hint');
+  els.npCustom.setAttribute('aria-describedby', 'np-msg');
+  els.inviteWa.setAttribute('aria-label', 'Enviar pelo WhatsApp (abre o WhatsApp)');
+  els.track.setAttribute('aria-label', 'Parte da meta já guardada');
+  // Marcos da página: o conteúdo principal fica em #page; a barra fixa do topo repete o resumo da meta
+  // (que já está na página, com o botão “Metas”), então fica fora da leitura e da ordem do teclado.
+  els.page.setAttribute('role', 'main');
+  var topHeader = els.page.querySelector('header.top');
+  if (topHeader) topHeader.setAttribute('role', 'none');
+  els.mini.setAttribute('aria-hidden', 'true');
+  els.miniBack.tabIndex = -1;
+  var loginWordmark = els.login.querySelector('.wordmark-xl');
+  if (loginWordmark) { loginWordmark.setAttribute('role', 'heading'); loginWordmark.setAttribute('aria-level', '1'); }
+  [['p-delete-yes', 'p-delete-text'], ['p-delete-no', 'p-delete-text'], ['leave-yes', 'leave-text'], ['leave-no', 'leave-text'],
+    ['remove-yes', 'remove-text'], ['remove-no', 'remove-text'], ['restore-yes', 'restore-text'], ['restore-no', 'restore-text'],
+    ['migrate-yes', 'migrate-text'], ['migrate-no', 'migrate-text'], ['invite-accept', 'invite-text'], ['invite-decline', 'invite-text']
+  ].forEach(function (pair) { var b = byId(pair[0]); if (b) b.setAttribute('aria-describedby', pair[1]); });
+  // Foco: quando um botão some e aparece uma confirmação, o foco vai para a opção segura (Cancelar).
+  els.pDelete.addEventListener('click', function () { if (!els.pDeleteConfirm.hidden) f2Focus(els.pDeleteNo); });
+  els.pDeleteNo.addEventListener('click', function () { f2Focus(els.pDelete); });
+  els.leaveBtn.addEventListener('click', function () { if (!els.leaveConfirm.hidden) f2Focus(els.leaveNo); });
+  els.leaveNo.addEventListener('click', function () { f2Focus(els.leaveBtn); });
+  els.pPeople.addEventListener('click', function () { if (!els.removeConfirm.hidden) f2Focus(els.removeNo); });
+  els.removeNo.addEventListener('click', function () { f2Focus(els.pName); });
+  els.inviteBtn.addEventListener('click', function () { if (!els.inviteBox.hidden) f2Focus(els.inviteLink); });
+  els.restoreNo.addEventListener('click', function () { f2Focus(els.restore); });
+  var origRenderProject = renderProject;
+  renderProject = function (p) {
+    origRenderProject.apply(this, arguments);
+    // Nome acessível de cada quadradinho: "R$ 50, marcado …" ou "R$ 50, não marcado".
+    var tiles = els.grid.children;
+    for (var j = 0; j < tiles.length; j++) {
+      var tl = tiles[j];
+      if (tl.getAttribute('aria-pressed') === 'true') continue;
+      var lb = money(p.values[j]) + ', não marcado' + (tl.classList.contains('pick') ? ', sorteado para hoje' : '');
+      if (tl.getAttribute('aria-label') !== lb) { tl.setAttribute('aria-label', lb); tl.title = lb; }
+    }
+    var st = stats(p);
+    els.track.setAttribute('aria-valuetext', pctText(st) + ', ' + money(st.total) + ' de ' + money(st.target));
+  };
+
+  /* ----- Boas-vindas (uma vez por conta; sem Firebase, uma vez por aparelho) ----- */
+  var WL_STEPS = [
+    { title: 'Cada meta vira uma cartela', text: 'Cada quadradinho é um depósito, no valor escrito nele. Somando todos, você chega exatamente ao valor da sua meta.' },
+    { title: 'Depositou? Marque', text: 'Toque no quadradinho quando fizer o depósito, na ordem que quiser. Tocou errado? Toque de novo. Na dúvida, o app sorteia um para você.' },
+    { title: 'Guarde junto, se quiser', text: 'Chame quem você quiser para uma meta com um link de convite. Cada pessoa marca o que depositou, e todos veem na hora.' }
+  ];
+  var WL_LOCAL_3 = { title: 'Seus dados, no seu aparelho', text: 'Neste modo, as metas ficam guardadas só neste aparelho. Use “Baixar cópia de segurança”, nos Ajustes, para não perder nada.' };
+  function wlArt(i) {
+    var vals = [10, 25, 40, 15, 30, 5, 20, 35];
+    if (i === 2) {
+      return '<div class="wl-people"><div class="wl-avatars"><span class="wl-av">A</span><span class="wl-av">B</span><span class="wl-av">+</span></div>' +
+        '<div class="wl-tiles"><span class="wl-t on">10</span><span class="wl-t on">25</span><span class="wl-t">40</span><span class="wl-t on">15</span></div></div>';
+    }
+    return '<div class="wl-tiles">' + vals.map(function (v, k) {
+      var cls = i === 0 ? (k === 1 || k === 4 || k === 6 ? ' gold' : '') : (k === 0 || k === 3 ? ' on' : (k === 5 ? ' tap' : ''));
+      return '<span class="wl-t' + cls + '">' + v + '</span>';
+    }).join('') + '</div>';
+  }
+  document.body.insertAdjacentHTML('beforeend',
+    '<div class="wl" id="wl" role="dialog" aria-modal="true" aria-labelledby="wl-title" aria-describedby="wl-text" hidden>' +
+      '<div class="wl-card">' +
+        '<div class="wl-art" id="wl-art" aria-hidden="true"></div>' +
+        '<p class="wl-step" id="wl-step"></p>' +
+        '<h2 id="wl-title" tabindex="-1"></h2>' +
+        '<p class="wl-text" id="wl-text"></p>' +
+        '<div class="wl-dots" id="wl-dots" aria-hidden="true"><i></i><i></i><i></i></div>' +
+        '<div class="wl-actions"><button type="button" class="link" id="wl-skip">Pular</button>' +
+        '<button type="button" class="btn-solid" id="wl-next">Próximo</button></div>' +
+      '</div>' +
+    '</div>');
+  var wl = { box: byId('wl'), art: byId('wl-art'), step: byId('wl-step'), title: byId('wl-title'), text: byId('wl-text'),
+    dots: byId('wl-dots'), skip: byId('wl-skip'), next: byId('wl-next'), i: 0, open: false, uid: '' };
+  function wlKey() { return WELCOME_KEY + (wl.uid ? '-' + wl.uid : ''); }
+  function wlRender() {
+    var s = mode === 'local' && wl.i === 2 ? WL_LOCAL_3 : WL_STEPS[wl.i];
+    wl.art.innerHTML = wlArt(wl.i);
+    wl.step.textContent = 'Passo ' + (wl.i + 1) + ' de 3';
+    wl.title.textContent = s.title;
+    wl.text.textContent = s.text;
+    Array.prototype.forEach.call(wl.dots.children, function (d, k) { d.className = k === wl.i ? 'on' : ''; });
+    wl.next.textContent = wl.i === 2 ? 'Começar' : 'Próximo';
+    wl.skip.hidden = wl.i === 2;
+  }
+  function openWelcome() {
+    if (wl.open) return;
+    wl.open = true;
+    wl.i = 0;
+    wlRender();
+    wl.box.hidden = false;
+    els.page.inert = true;
+    els.mini.inert = true;
+    document.documentElement.classList.add('sheet-lock');
+    setTimeout(function () { f2Focus(wl.title); }, 30);
+  }
+  function closeWelcome() {
+    if (!wl.open) return;
+    wl.open = false;
+    wl.box.hidden = true;
+    if (!sheetOpen) {
+      els.page.inert = false;
+      els.mini.inert = false;
+      document.documentElement.classList.remove('sheet-lock');
+    }
+    lsSet(wlKey(), '1');
+    if (mode === 'cloud' && fb && me && me.uid === wl.uid) {
+      var fs = fb.fsM;
+      var nm = (data.names[me.uid] || signupName || defaultName(me.email)).slice(0, 30);
+      // Grava direto (sem cloudWrite) para que uma recusa das regras não bloqueie o app.
+      fs.setDoc(userRef(me.uid), { name: nm, welcomeDone: true, updatedAt: fs.serverTimestamp() }, { merge: true })
+        .catch(function () { /* fica só o registro deste aparelho */ });
+    }
+    render();
+    if (view === 'home' && !firstGoal.hidden) f2Focus(byId('first-goal-title'));
+    else f2Focus(els.newBtn.offsetParent ? els.newBtn : els.settingsBtn);
+  }
+  wl.next.addEventListener('click', function () {
+    if (wl.i >= 2) { closeWelcome(); return; }
+    wl.i++;
+    wlRender();
+    f2Focus(wl.title);
+  });
+  wl.skip.addEventListener('click', closeWelcome);
+  wl.box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closeWelcome(); } });
+  var welcomeChecked = '';
+  function maybeWelcomeCloud() {
+    if (!fb || !me || welcomeChecked === me.uid) return;
+    var uid = me.uid;
+    welcomeChecked = uid;
+    wl.uid = uid;
+    if (lsGet(wlKey())) return;
+    var u = fb.auth.currentUser;
+    var created = u && u.metadata && u.metadata.creationTime ? Date.parse(u.metadata.creationTime) : 0;
+    var isNew = created > 0 && Date.now() - created < 2 * 86400000;
+    fb.fsM.getDoc(userRef(uid)).then(function (snap) {
+      if (!me || me.uid !== uid) return;
+      var d = snap.exists() ? snap.data() : {};
+      if (d && d.welcomeDone === true) { lsSet(wlKey(), '1'); return; }
+      // Contas novas (ou ainda sem metas) veem as boas-vindas; contas antigas com metas não.
+      if (isNew || !Object.keys(data.projects).length) openWelcome();
+      else lsSet(wlKey(), 'antiga');
+    }, function () { /* tenta na próxima vez */ welcomeChecked = ''; });
+  }
+  // Se a conta mudar (ou sair) com as boas-vindas abertas, fecha sem registrar nada.
+  var origOnUser = onUser;
+  onUser = function (user) {
+    if (wl.open && (!user || user.uid !== wl.uid)) {
+      wl.open = false;
+      wl.box.hidden = true;
+      if (!sheetOpen) { els.page.inert = false; els.mini.inert = false; document.documentElement.classList.remove('sheet-lock'); }
+    }
+    if (!user) welcomeChecked = '';
+    return origOnUser.apply(this, arguments);
+  };
+  var origAfterFirst = afterFirstServerSnapshot;
+  afterFirstServerSnapshot = function () {
+    origAfterFirst.apply(this, arguments);
+    maybeWelcomeCloud();
+  };
+  var origStartLocal = startLocal;
+  startLocal = function () {
+    origStartLocal.apply(this, arguments);
+    wl.uid = '';
+    if (!lsGet(wlKey()) && storageOK && !Object.keys(data.projects).length) openWelcome();
+  };
+
+  /* ----- Excluir conta ----- */
+  var accountGroup = els.account.querySelector('.group');
+  accountGroup.insertAdjacentHTML('beforeend',
+    '<button type="button" class="srow srow-danger" id="del-open" aria-expanded="false" aria-controls="del-box"><span class="srow-ic">' + ICON_TRASH + '</span>' +
+      '<span class="srow-txt"><span class="srow-label">Excluir conta</span><span class="srow-sub">Apaga sua conta e seus dados do Goals</span></span></button>' +
+    '<div class="group-confirm del-box" id="del-box" hidden>' +
+      '<p class="confirm-text" id="del-title">Excluir sua conta de vez?</p>' +
+      '<ul class="del-list" id="del-list">' +
+        '<li>As metas que só você usa são apagadas.</li>' +
+        '<li>Nas metas compartilhadas que você criou, a meta passa para a pessoa que entrou primeiro, e você sai.</li>' +
+        '<li>Nas metas de outras pessoas, você sai. As marcações que você fez continuam nelas.</li>' +
+        '<li>Seus convites, seu nome no app e sua conta são apagados.</li>' +
+      '</ul>' +
+      '<p class="del-tip">Não dá para desfazer. Se quiser guardar suas metas, use antes “Baixar cópia de segurança”.</p>' +
+      '<label class="field">Para confirmar, digite sua senha<input id="del-pass" type="password" autocomplete="current-password" aria-describedby="del-msg"></label>' +
+      '<p class="form-msg error" id="del-msg" role="alert" hidden></p>' +
+      '<ol class="del-steps" id="del-steps" aria-label="Andamento da exclusão" hidden></ol>' +
+      '<p class="sr-only" id="del-live" aria-live="polite"></p>' +
+      '<div class="row"><button type="button" class="btn-ghost btn-danger" id="del-yes">Excluir minha conta</button>' +
+      '<button type="button" class="btn-ghost" id="del-no">Cancelar</button></div>' +
+    '</div>');
+  var del = { open: byId('del-open'), box: byId('del-box'), pass: byId('del-pass'), msg: byId('del-msg'), steps: byId('del-steps'),
+    live: byId('del-live'), yes: byId('del-yes'), no: byId('del-no'), busy: false, list: [] };
+  function delMsg(t) { del.msg.textContent = t || ''; del.msg.hidden = !t; }
+  function delReset() {
+    if (del.busy) return;
+    del.box.hidden = true;
+    del.open.hidden = false;
+    del.open.setAttribute('aria-expanded', 'false');
+    del.pass.value = '';
+    delMsg('');
+    del.steps.hidden = true;
+    del.steps.textContent = '';
+    del.yes.textContent = 'Excluir minha conta';
+  }
+  function delSteps(list) {
+    del.list = list.map(function (label) { return { label: label, s: 'wait' }; });
+    del.steps.hidden = false;
+    delDraw();
+  }
+  function delDraw() {
+    del.steps.textContent = '';
+    del.list.forEach(function (it) {
+      var li = document.createElement('li');
+      li.setAttribute('data-s', it.s);
+      li.textContent = it.label;
+      var sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = it.s === 'done' ? ' (feito)' : (it.s === 'doing' ? ' (em andamento)' : (it.s === 'fail' ? ' (não deu certo)' : ''));
+      li.appendChild(sr);
+      del.steps.appendChild(li);
+    });
+  }
+  function delSet(i, s, label) {
+    if (!del.list[i]) return;
+    del.list[i].s = s;
+    if (label) del.list[i].label = label;
+    delDraw();
+    if (s === 'doing') del.live.textContent = del.list[i].label + '…';
+  }
+  function withTimeout(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject({ code: 'timeout' }); }, ms);
+      promise.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+  function delErrorText(code, started) {
+    code = String(code || '');
+    if (/wrong-password|invalid-credential|invalid-login-credentials|user-mismatch/.test(code)) return 'Senha incorreta. Confira e tente de novo. Nada foi apagado.';
+    if (/missing-password/.test(code)) return 'Digite sua senha para confirmar.';
+    if (/too-many-requests/.test(code)) return 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo. Nada foi apagado.';
+    var tail = started ? ' Parte da exclusão já foi feita, mas sua conta continua existindo. Toque em “Tentar de novo” para terminar.' : ' Nada foi apagado.';
+    if (/network-request-failed|unavailable|timeout|offline/.test(code)) return 'A conexão falhou no meio do caminho.' + tail;
+    if (/requires-recent-login/.test(code)) return 'Por segurança, digite sua senha de novo.' + tail;
+    if (/permission-denied/.test(code)) return 'O Firebase recusou uma das etapas (permission-denied).' + tail;
+    return 'Não foi possível concluir agora' + (code ? ' (' + code + ')' : '') + '.' + tail;
+  }
+  function wipeDevice() {
+    try {
+      var keys = [];
+      for (var i = 0; i < window.localStorage.length; i++) keys.push(window.localStorage.key(i));
+      keys.forEach(function (k) { if (/^(goals|desafio)/.test(k)) window.localStorage.removeItem(k); });
+    } catch (e) { /* nada a limpar */ }
+    var job = Promise.resolve();
+    try {
+      var fs = fb.fsM;
+      job = fs.terminate(fb.db).then(function () { return fs.clearIndexedDbPersistence(fb.db); });
+    } catch (e) { /* segue */ }
+    return withTimeout(job, 5000).catch(function () { /* outra aba aberta pode segurar a cópia: segue */ });
+  }
+  // Ordem pensada para não deixar a conta pela metade: confere a senha, lê tudo do servidor, apaga os dados
+  // e só no fim apaga a conta. Cada etapa pode ser repetida: em "Tentar de novo", o app lê de novo o que sobrou.
+  function runDelete() {
+    if (del.busy) return;
+    var user = fb && fb.auth.currentUser;
+    if (!user || !me) return;
+    var pass = del.pass.value;
+    if (!pass) { delMsg('Digite sua senha para confirmar.'); f2Focus(del.pass); return; }
+    if (!navigator.onLine) { delMsg('Sem internet. Conecte-se para excluir a conta.'); return; }
+    var fs = fb.fsM;
+    var A = fb.authM;
+    var uid = me.uid;
+    var started = false;
+    var cur = 0;
+    del.busy = true;
+    del.yes.disabled = true;
+    del.no.disabled = true;
+    del.pass.disabled = true;
+    delMsg('');
+    delSteps(['Conferindo sua senha', 'Cuidando das suas metas', 'Apagando seus convites', 'Apagando seu perfil', 'Excluindo a conta', 'Limpando este aparelho']);
+    function step(i) { cur = i; delSet(i, 'doing'); }
+    step(0);
+    withTimeout(A.reauthenticateWithCredential(user, A.EmailAuthProvider.credential(user.email, pass)), 30000).then(function () {
+      delSet(0, 'done');
+      step(1);
+      return withTimeout(fs.getDocsFromServer(fs.query(fs.collection(fb.db, COL), fs.where('members', 'array-contains', uid))), 30000);
+    }).then(function (qs) {
+      var docs = qs.docs.slice();
+      var n = docs.length;
+      var k = 0;
+      function next() {
+        if (k >= n) return Promise.resolve();
+        var d = docs[k++];
+        var m = d.data() || {};
+        var members = Array.isArray(m.members) ? m.members : [];
+        var others = members.filter(function (u) { return u !== uid; });
+        var ref = docRef(d.id);
+        var job;
+        recent['p:' + d.id] = Date.now() + 60000;
+        recent['m:' + d.id] = Date.now() + 60000;
+        if (m.owner === uid && (!others.length || m.deletedAt)) {
+          job = fs.deleteDoc(ref);
+        } else if (m.owner === uid) {
+          // passa a meta para quem entrou primeiro (a ordem de members é a ordem de entrada) e sai
+          var heir = others[0];
+          var args = [ref, 'owner', heir, 'members', fs.arrayRemove(uid)];
+          if (m.roles && typeof m.roles === 'object' && m.roles[heir] !== undefined) args.push(new fs.FieldPath('roles', heir), fs.deleteField());
+          if (m.roles && typeof m.roles === 'object' && m.roles[uid] !== undefined) args.push(new fs.FieldPath('roles', uid), fs.deleteField());
+          if (m.quotas && typeof m.quotas === 'object' && m.quotas[uid] !== undefined) args.push(new fs.FieldPath('quotas', uid), fs.deleteField());
+          args.push('updatedAt', fs.serverTimestamp());
+          job = fs.updateDoc.apply(null, args);
+        } else {
+          var args2 = [ref, 'members', fs.arrayRemove(uid)];
+          if (m.roles && typeof m.roles === 'object' && m.roles[uid] !== undefined) args2.push(new fs.FieldPath('roles', uid), fs.deleteField());
+          if (m.quotas && typeof m.quotas === 'object' && m.quotas[uid] !== undefined) args2.push(new fs.FieldPath('quotas', uid), fs.deleteField());
+          job = fs.updateDoc.apply(null, args2);
+        }
+        started = true;
+        delSet(1, 'doing', 'Cuidando das suas metas (' + k + ' de ' + n + ')');
+        return withTimeout(job, 30000).then(next);
+      }
+      return next();
+    }).then(function () {
+      delSet(1, 'done');
+      step(2);
+      return withTimeout(fs.getDocsFromServer(fs.query(fs.collection(fb.db, INVITE_COL), fs.where('owner', '==', uid))), 30000);
+    }).then(function (qs) {
+      if (qs.docs.length) started = true;
+      return withTimeout(Promise.all(qs.docs.map(function (d) { return fs.deleteDoc(d.ref); })), 30000);
+    }).then(function () {
+      delSet(2, 'done');
+      step(3);
+      started = true;
+      return withTimeout(fs.deleteDoc(userRef(uid)), 30000);
+    }).then(function () {
+      delSet(3, 'done');
+      step(4);
+      return withTimeout(user.delete(), 30000);
+    }).then(function () {
+      delSet(4, 'done');
+      step(5);
+      try { window.sessionStorage.setItem(DELETED_FLAG, '1'); } catch (e) { /* sem aviso depois de recarregar */ }
+      return wipeDevice();
+    }).then(function () {
+      delSet(5, 'done');
+      del.live.textContent = 'Sua conta foi excluída.';
+      setTimeout(function () { location.replace(location.pathname + location.search); }, 900);
+    }, function (err) {
+      var code = err && err.code ? String(err.code) : '';
+      delSet(cur, 'fail');
+      del.busy = false;
+      del.yes.disabled = false;
+      del.no.disabled = false;
+      del.pass.disabled = false;
+      del.yes.textContent = started ? 'Tentar de novo' : 'Excluir minha conta';
+      delMsg(delErrorText(code, started));
+      if (/wrong-password|invalid-credential|invalid-login-credentials|missing-password|requires-recent-login/.test(code)) {
+        del.pass.value = '';
+        f2Focus(del.pass);
+      } else {
+        f2Focus(del.yes);
+      }
+    });
+  }
+  del.open.addEventListener('click', function () {
+    if (!fb || !me) return;
+    del.box.hidden = false;
+    del.open.hidden = true;
+    del.open.setAttribute('aria-expanded', 'true');
+    f2Focus(del.pass);
+  });
+  del.no.addEventListener('click', function () { delReset(); f2Focus(del.open); });
+  del.yes.addEventListener('click', runDelete);
+  del.pass.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); runDelete(); } });
+  // Ao fechar os Ajustes (ou trocar de tela), a confirmação volta ao estado inicial, se nada estiver em andamento.
+  els.sheetClose.addEventListener('click', delReset);
+  els.sheetBg.addEventListener('click', delReset);
+  els.settingsBtn.addEventListener('click', delReset);
+  // Depois de excluir, o app recarrega e mostra o aviso na tela de entrada.
+  (function () {
+    var flag = null;
+    try { flag = window.sessionStorage.getItem(DELETED_FLAG); window.sessionStorage.removeItem(DELETED_FLAG); } catch (e) { /* sem aviso */ }
+    if (flag) showLoginMsg('Sua conta foi excluída, junto com os seus dados. Obrigado por ter usado o Goals.', false);
+  })();
+  /* ===== FRENTE 2: CONTA E PRIMEIROS PASSOS (fim) ===== */
+
+  /* ----- separador ----- */
+
+  /* ===== FRENTE 3: CONTROLE DA META (início) ===== */
+  // Ajustar a meta, depósito avulso, histórico, meta concluída e arquivada, lixeira e lembrete na agenda.
+  var F3_TRASH_DAYS = 30;
+  var F3_DAY_MS = 86400000;
+  var F3_PARTY_KEY = 'goals-comemoradas';
+  var F3_ICON_HISTORY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var F3_ICON_CAL = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var F3_ICON_BOX = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var F3_ICON_PLUS = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  var F3_ICON_CHECK = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* --- utilidades --- */
+  function f3El(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined && text !== null) el.textContent = text;
+    return el;
+  }
+  // Valor em reais com centavos só quando há centavos (R$ 50, R$ 12,50, R$ 1.234,56).
+  function f3Money(v) {
+    v = Math.round(v * 100) / 100;
+    if (Math.abs(v - Math.round(v)) < 0.005) return money(v);
+    return brl2 ? brl2.format(v) : 'R$ ' + v.toFixed(2).replace('.', ',');
+  }
+  // Lê um valor digitado do jeito brasileiro: 50, 12,50, 1.234,56, R$ 1.500. Devolve NaN se não entender.
+  function f3ParseMoney(s) {
+    s = String(s || '').replace(/R\$|\s/g, '');
+    if (!s) return 0;
+    if (!/^[\d.,]+$/.test(s)) return NaN;
+    if (s.indexOf(',') !== -1) {
+      if (s.split(',').length > 2) return NaN;
+      s = s.replace(/\./g, '').replace(',', '.');
+    } else if (/^\d{1,3}(\.\d{3})+$/.test(s)) {
+      s = s.replace(/\./g, '');
+    } else if (s.split('.').length > 2) {
+      return NaN;
+    }
+    var dec = s.split('.')[1] || '';
+    if (dec.length > 2 || s === '.') return NaN;
+    var v = Number(s);
+    return isFinite(v) ? Math.round(v * 100) / 100 : NaN;
+  }
+  function f3Done(p, st) {
+    st = st || stats(p);
+    return st.target > 0 && st.total >= st.target;
+  }
+  // Tela inicial e resumo do topo: sem as metas arquivadas e sem as da lixeira.
+  function f3OnHome(p) { return !p.archivedAt && !p.deletedAt; }
+  function f3Who(uid) {
+    if (!uid) return '';
+    if (me && uid === me.uid) return 'Você';
+    return data.names[uid] || 'Pessoa convidada';
+  }
+  function f3When(t) {
+    var d = new Date(t);
+    return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ', ' + clock(t);
+  }
+  function f3Write(fn) {
+    if (mode === 'local') saveLocal();
+    else cloudWrite(fn);
+  }
+
+  /* --- elementos --- */
+  var f3 = {};
+  (function () {
+    els.viewProject.insertAdjacentHTML('afterbegin',
+      '<div class="notice f3-archived" id="f3-archived" hidden><p id="f3-archived-text"></p>' +
+        '<div class="row"><button type="button" class="btn-ghost" id="f3-unarchive">Desarquivar</button></div></div>');
+    var right = f3El('span', 'f3-hero-right');
+    right.innerHTML = '<span class="f3-badge" id="f3-badge" hidden>' + F3_ICON_CHECK + 'Concluída</span>';
+    els.pct.parentNode.insertBefore(right, els.pct);
+    right.appendChild(els.pct);
+    els.draw.insertAdjacentHTML('beforebegin',
+      '<div class="f3-done-card" id="f3-done" hidden><p class="f3-done-title">Meta concluída!</p><p class="f3-done-text" id="f3-done-text"></p>' +
+        '<div class="row"><button type="button" class="btn-ghost" id="f3-done-archive">' + F3_ICON_BOX + '<span>Arquivar meta</span></button>' +
+        '<button type="button" class="btn-ghost" id="f3-done-party">Comemorar de novo</button></div></div>');
+    els.drawResult.insertAdjacentHTML('afterend',
+      '<div class="f3-actions">' +
+        '<button type="button" class="btn-ghost" id="f3-extra-btn">' + F3_ICON_PLUS + '<span>Depósito avulso</span></button>' +
+        '<button type="button" class="btn-ghost" id="f3-history-btn">' + F3_ICON_HISTORY + '<span>Histórico</span></button></div>');
+    els.pPlan.insertAdjacentHTML('afterend',
+      '<div class="f3-tools">' +
+        '<button type="button" class="btn-ghost" id="f3-adjust-btn">' + ICON_EDIT + '<span>Ajustar valor e prazo</span></button>' +
+        '<button type="button" class="btn-ghost" id="f3-ics-btn">' + F3_ICON_CAL + '<span>Adicionar lembrete à agenda</span></button>' +
+        '<button type="button" class="btn-ghost" id="f3-archive-btn">' + F3_ICON_BOX + '<span id="f3-archive-label">Arquivar meta</span></button></div>');
+    els.pOwnerNote.textContent = 'Só quem criou esta meta pode ajustar, arquivar ou excluir.';
+    els.pDeleteYes.textContent = 'Mandar para a lixeira';
+    els.viewHome.insertAdjacentHTML('beforeend',
+      '<details class="panel f3-home-panel" id="f3-arch-box" hidden><summary id="f3-arch-sum">Metas arquivadas</summary>' +
+        '<div class="panel-body"><ul class="f3-list" id="f3-arch-list"></ul></div></details>' +
+      '<details class="panel f3-home-panel" id="f3-trash-box" hidden><summary id="f3-trash-sum">Lixeira</summary>' +
+        '<div class="panel-body"><p>As metas ficam aqui por ' + F3_TRASH_DAYS + ' dias e depois são apagadas de vez. Só você, que criou, vê esta lista.</p>' +
+        '<ul class="f3-list" id="f3-trash-list"></ul></div></details>');
+    app.insertAdjacentHTML('beforeend',
+      '<div class="sheet-bg" id="f3-sheet-bg" hidden></div>' +
+      '<section class="sheet f3-sheet" id="f3-sheet" role="dialog" aria-modal="true" aria-labelledby="f3-sheet-title" hidden>' +
+        '<div class="sheet-grip" aria-hidden="true"></div>' +
+        '<div class="sheet-head"><h2 id="f3-sheet-title"></h2>' +
+          '<button type="button" class="icon-btn" id="f3-sheet-close" aria-label="Fechar">' + ICON_CLOSE + '</button></div>' +
+        '<div id="f3-sheet-body"></div>' +
+      '</section>' +
+      '<div class="f3-party" id="f3-party" role="dialog" aria-modal="true" aria-labelledby="f3-party-title" hidden>' +
+        '<div class="f3-confetti" id="f3-confetti" aria-hidden="true"></div>' +
+        '<div class="f3-party-card">' +
+          '<div class="f3-party-grid" aria-hidden="true">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return '<i style="--i:' + i + '"></i>'; }).join('') + '</div>' +
+          '<h2 id="f3-party-title">Meta concluída!</h2><p id="f3-party-text"></p>' +
+          '<button type="button" class="btn-solid" id="f3-party-ok">Continuar</button>' +
+          '<button type="button" class="link" id="f3-party-archive">Arquivar esta meta</button>' +
+        '</div></div>');
+    ['f3-archived', 'f3-archived-text', 'f3-unarchive', 'f3-badge', 'f3-done', 'f3-done-text', 'f3-done-archive', 'f3-done-party',
+      'f3-extra-btn', 'f3-history-btn', 'f3-adjust-btn', 'f3-ics-btn', 'f3-archive-btn', 'f3-archive-label',
+      'f3-arch-box', 'f3-arch-sum', 'f3-arch-list', 'f3-trash-box', 'f3-trash-sum', 'f3-trash-list',
+      'f3-sheet-bg', 'f3-sheet', 'f3-sheet-title', 'f3-sheet-close', 'f3-sheet-body',
+      'f3-party', 'f3-confetti', 'f3-party-text', 'f3-party-ok', 'f3-party-archive'].forEach(function (id) {
+      f3[id.slice(3).replace(/-([a-z0-9])/g, function (m, c) { return c.toUpperCase(); })] = byId(id);
+    });
+  })();
+
+  /* --- desenho (chamado no fim de render) --- */
+  function f3AfterRender(p) {
+    try {
+      f3AutoPurge();
+      if (view === 'home') f3RenderHome();
+      if (view === 'project' && p) f3RenderProject(p);
+      f3RefreshSheet();
+      f3CheckDone();
+    } catch (e) {
+      if (window.console) console.error(e);
+    }
+  }
+  function f3RenderProject(p) {
+    var st = stats(p);
+    var done = f3Done(p, st);
+    var owner = isOwner(p);
+    var editable = canEdit();
+    f3.badge.hidden = !done;
+    f3.done.hidden = !done || !!p.archivedAt;
+    if (done) {
+      f3.doneText.textContent = (isShared(p) ? 'Vocês juntaram ' : 'Você juntou ') + f3Money(st.total) + ' em “' + p.name + '”. Parabéns!' +
+        (owner ? ' Se quiser, arquive a meta: ela sai da tela inicial e fica guardada em “Metas arquivadas”.' : '');
+      f3.doneArchive.hidden = !owner;
+    }
+    els.draw.hidden = done && st.count >= st.n;
+    if (els.draw.hidden) els.drawResult.textContent = '';
+    f3.archived.hidden = !p.archivedAt;
+    if (p.archivedAt) {
+      f3.archivedText.textContent = 'Esta meta está arquivada desde ' + dateBR(p.archivedAt) + ' e não aparece na lista da tela inicial.' +
+        (owner ? '' : ' Só quem criou pode desarquivar.');
+      f3.unarchive.hidden = !owner;
+    }
+    var mark = canMark(p);
+    f3.extraBtn.disabled = !mark;
+    f3.extraBtn.title = mark ? '' : 'Você só acompanha esta meta.';
+    f3.adjustBtn.hidden = !owner;
+    f3.archiveBtn.hidden = !owner;
+    f3.adjustBtn.disabled = !editable;
+    f3.archiveBtn.disabled = !editable;
+    f3.archiveLabel.textContent = p.archivedAt ? 'Desarquivar meta' : 'Arquivar meta';
+    // “Em <mês>”: soma também os depósitos avulsos do mês.
+    var now = new Date();
+    var month = 0;
+    function same(t) { var d = new Date(t); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); }
+    Object.keys(p.marks).forEach(function (k) { if (same(p.marks[k])) month += p.values[k - 1] || 0; });
+    Object.keys(p.extras || {}).forEach(function (k) { if (same(p.extras[k].t)) month += p.extras[k].v; });
+    els.s1Value.textContent = moneyC(month);
+  }
+
+  /* --- tela inicial: selo, arquivadas e lixeira --- */
+  var f3PurgeAsk = '';
+  function f3RenderHome() {
+    Array.prototype.forEach.call(els.projects.querySelectorAll('.pcard'), function (card) {
+      var p = data.projects[card.getAttribute('data-id')];
+      if (!p || !f3Done(p)) return;
+      card.classList.add('f3-is-done');
+      var top = card.querySelector('.pcard-top');
+      var pct = card.querySelector('.pcard-pct');
+      if (top && pct && !top.querySelector('.f3-badge')) {
+        var b = f3El('span', 'f3-badge');
+        b.innerHTML = F3_ICON_CHECK;
+        b.appendChild(document.createTextNode('Concluída'));
+        top.insertBefore(b, pct);
+        pct.hidden = true;
+      }
+      card.setAttribute('aria-label', 'Concluída. ' + (card.getAttribute('aria-label') || ''));
+    });
+    var all = sortedProjects(data);
+    var arch = all.filter(function (p) { return p.archivedAt && !p.deletedAt; }).sort(function (a, b) { return b.archivedAt - a.archivedAt; });
+    var trash = all.filter(function (p) { return p.deletedAt && isOwner(p); }).sort(function (a, b) { return b.deletedAt - a.deletedAt; });
+    f3.archBox.hidden = !arch.length;
+    f3.archSum.textContent = 'Metas arquivadas (' + arch.length + ')';
+    f3.archList.textContent = '';
+    arch.forEach(function (p) {
+      var st = stats(p);
+      var li = f3El('li', 'f3-item');
+      var main = f3El('button', 'f3-item-main');
+      main.type = 'button';
+      main.setAttribute('data-open', p.id);
+      main.appendChild(f3El('span', 'f3-item-name', p.name));
+      main.appendChild(f3El('span', 'f3-item-sub', f3Money(st.total) + ' de ' + money(st.target) + (f3Done(p, st) ? ', concluída' : '') + '. Arquivada em ' + dateBR(p.archivedAt) + '.'));
+      li.appendChild(main);
+      if (isOwner(p)) {
+        var un = f3El('button', 'btn-ghost f3-small', 'Desarquivar');
+        un.type = 'button';
+        un.setAttribute('data-unarchive', p.id);
+        un.setAttribute('aria-label', 'Desarquivar ' + p.name);
+        li.appendChild(un);
+      }
+      f3.archList.appendChild(li);
+    });
+    f3.trashBox.hidden = !trash.length;
+    f3.trashSum.textContent = 'Lixeira (' + trash.length + ')';
+    f3.trashList.textContent = '';
+    trash.forEach(function (p) {
+      var li = f3El('li', 'f3-item f3-item-col');
+      var main = f3El('div', 'f3-item-main');
+      main.appendChild(f3El('span', 'f3-item-name', p.name));
+      var left = Math.max(0, Math.ceil((p.deletedAt + F3_TRASH_DAYS * F3_DAY_MS - Date.now()) / F3_DAY_MS));
+      main.appendChild(f3El('span', 'f3-item-sub', 'Na lixeira desde ' + dateBR(p.deletedAt) + '. ' +
+        (left <= 1 ? 'Será apagada de vez em breve.' : 'Será apagada de vez em ' + left + ' dias.')));
+      li.appendChild(main);
+      var row = f3El('div', 'row');
+      if (f3PurgeAsk === p.id) {
+        main.appendChild(f3El('span', 'f3-item-warn', 'Apagar “' + p.name + '” de vez? As marcações somem e não dá para desfazer.'));
+        row.innerHTML = '<button type="button" class="btn-ghost btn-danger f3-small" data-purge-yes="' + p.id + '">Apagar de vez</button>' +
+          '<button type="button" class="btn-ghost f3-small" data-purge-no="1">Cancelar</button>';
+      } else {
+        row.innerHTML = '<button type="button" class="btn-ghost f3-small" data-restore="' + p.id + '">Restaurar</button>' +
+          '<button type="button" class="btn-ghost btn-danger f3-small" data-purge="' + p.id + '">Apagar de vez</button>';
+      }
+      li.appendChild(row);
+      f3.trashList.appendChild(li);
+    });
+  }
+  f3.archList.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    if (b.getAttribute('data-open')) { go('p-' + b.getAttribute('data-open')); return; }
+    var p = data.projects[b.getAttribute('data-unarchive')];
+    if (p) f3SetArchived(p, false);
+  });
+  f3.trashList.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    if (b.getAttribute('data-purge-no')) { f3PurgeAsk = ''; render(); return; }
+    if (!canEdit()) { toast(blockedMessage()); return; }
+    var id = b.getAttribute('data-restore') || b.getAttribute('data-purge') || b.getAttribute('data-purge-yes');
+    var p = data.projects[id];
+    if (!p || !isOwner(p)) return;
+    if (b.getAttribute('data-restore')) { f3Restore(p); return; }
+    if (b.getAttribute('data-purge')) { f3PurgeAsk = id; render(); return; }
+    f3PurgeAsk = '';
+    var name = p.name;
+    f3Purge(p);
+    render();
+    saved('“' + name + '” foi apagada de vez.');
+  });
+
+  /* --- lixeira --- */
+  function f3Trash(p) {
+    var name = p.name;
+    var pid = p.id;
+    var t = Date.now();
+    if (!isOwner(p)) return;
+    p.deletedAt = t;
+    recent['p:' + pid] = t;
+    currentId = null;
+    f3Write(function (fs) { return fs.updateDoc(docRef(pid), 'deletedAt', t, 'updatedAt', fs.serverTimestamp()); });
+    go('');
+    saved('“' + name + '” foi para a lixeira. Dá para restaurar por ' + F3_TRASH_DAYS + ' dias, no fim da tela inicial.');
+  }
+  function f3Restore(p) {
+    var pid = p.id;
+    p.deletedAt = 0;
+    recent['p:' + pid] = Date.now();
+    f3Write(function (fs) { return fs.updateDoc(docRef(pid), 'deletedAt', fs.deleteField(), 'updatedAt', fs.serverTimestamp()); });
+    render();
+    saved('“' + p.name + '” voltou para a lista.');
+  }
+  function f3Purge(p) {
+    var pid = p.id;
+    recent['p:' + pid] = Date.now();
+    delete data.projects[pid];
+    if (currentId === pid) currentId = null;
+    f3Write(function (fs) { return fs.deleteDoc(docRef(pid)); });
+  }
+  // Depois de 30 dias na lixeira, o aparelho de quem criou apaga de vez (uma vez por abertura do app).
+  var f3PurgedFor = null;
+  function f3AutoPurge() {
+    var who = mode === 'local' ? 'local' : (me ? me.uid : '');
+    if (!who || f3PurgedFor === who) return;
+    if (mode === 'cloud' && !(fb && ready && lastMeta && !lastMeta.fromCache && canEdit())) return;
+    f3PurgedFor = who;
+    var limit = Date.now() - F3_TRASH_DAYS * F3_DAY_MS;
+    var old = Object.keys(data.projects).map(function (id) { return data.projects[id]; })
+      .filter(function (p) { return p.deletedAt && p.deletedAt < limit && isOwner(p); });
+    if (!old.length) return;
+    old.forEach(f3Purge);
+    setTimeout(render, 0);
+  }
+
+  /* --- arquivar --- */
+  function f3SetArchived(p, on) {
+    if (!isOwner(p)) return;
+    if (!canEdit()) { toast(blockedMessage()); return; }
+    var pid = p.id;
+    var t = Date.now();
+    p.archivedAt = on ? t : 0;
+    f3Write(function (fs) { return fs.updateDoc(docRef(pid), 'archivedAt', on ? t : fs.deleteField(), 'updatedAt', fs.serverTimestamp()); });
+    if (on && view === 'project') go('');
+    else render();
+    saved(on ? '“' + p.name + '” foi arquivada. Ela fica em “Metas arquivadas”, no fim da tela inicial.' : '“' + p.name + '” voltou para a lista.');
+  }
+  f3.archiveBtn.addEventListener('click', function () { var p = current(); if (p) f3SetArchived(p, !p.archivedAt); });
+  f3.unarchive.addEventListener('click', function () { var p = current(); if (p) f3SetArchived(p, false); });
+  f3.doneArchive.addEventListener('click', function () { var p = current(); if (p) f3SetArchived(p, true); });
+
+  /* --- painel (folha) da frente 3 --- */
+  var f3Sheet = { open: false, kind: '', timer: null, back: null };
+  function f3OpenSheet(kind, title, back) {
+    f3Sheet.kind = kind;
+    f3Sheet.back = back || null;
+    f3.sheetTitle.textContent = title;
+    if (f3Sheet.open) return;
+    f3Sheet.open = true;
+    clearTimeout(f3Sheet.timer);
+    f3.sheet.hidden = false;
+    f3.sheetBg.hidden = false;
+    els.page.inert = true;
+    els.mini.inert = true;
+    document.documentElement.classList.add('sheet-lock');
+    var showIt = function () { f3.sheet.classList.add('open'); f3.sheetBg.classList.add('open'); };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(function () { window.requestAnimationFrame(showIt); }); else showIt();
+  }
+  function f3CloseSheet() {
+    if (!f3Sheet.open) return;
+    f3Sheet.open = false;
+    f3Sheet.kind = '';
+    f3.sheet.classList.remove('open');
+    f3.sheetBg.classList.remove('open');
+    els.page.inert = false;
+    els.mini.inert = false;
+    document.documentElement.classList.remove('sheet-lock');
+    f3Sheet.timer = setTimeout(function () { f3.sheet.hidden = true; f3.sheetBg.hidden = true; f3.sheetBody.textContent = ''; }, reduceMotion() ? 0 : 320);
+    var back = f3Sheet.back;
+    if (back) { try { back.focus({ preventScroll: true }); } catch (e) { /* sem foco */ } }
+  }
+  function f3FocusFirst(el) {
+    setTimeout(function () { try { el.focus(); } catch (e) { /* sem foco */ } }, 80);
+  }
+  f3.sheetClose.addEventListener('click', f3CloseSheet);
+  f3.sheetBg.addEventListener('click', f3CloseSheet);
+  function f3RefreshSheet() {
+    if (!f3Sheet.open) return;
+    var p = current();
+    if (view !== 'project' || !p) { f3CloseSheet(); return; }
+    if (f3Sheet.kind === 'history') f3RenderHistory();
+    if (f3Sheet.kind === 'adjust') f3AdjustPreview();
+  }
+
+  /* --- ajustar a meta --- */
+  // Mantém os quadradinhos marcados (valor, data e quem marcou) e recalcula só os que faltam,
+  // de hoje (ou do início, se ainda não começou) até a nova data final, para somar exatamente o novo valor.
+  function f3Replan(p, g, end, freq, day) {
+    var r = { problem: '', same: false };
+    var t = today0();
+    var s = parseYMD(p.start) || t;
+    var e = parseYMD(end);
+    var kept = [];
+    Object.keys(p.marks).forEach(function (k) {
+      var pos = Number(k);
+      if (p.values[pos - 1]) kept.push({ v: p.values[pos - 1], t: p.marks[k], by: p.who[k] || '' });
+    });
+    var keptSum = sumOf(kept.map(function (x) { return x.v; }));
+    var savedNow = Math.round((keptSum + extrasTotal(p)) * 100) / 100;
+    r.kept = kept.length;
+    r.keptSum = keptSum;
+    r.saved = savedNow;
+    if (freqInfo(freq).id !== freq) freq = 'daily';
+    day = freq === 'monthly' ? (clampDay(day) || p.payDay || defaultPayDay(s)) : 0;
+    r.freq = freq;
+    r.day = day;
+    if (!g) r.problem = 'Digite o valor da meta.';
+    else if (g < 10) r.problem = 'A meta precisa ser de pelo menos R$ 10.';
+    else if (g > MAX_GOAL) r.problem = 'A meta pode ser de até ' + money(MAX_GOAL) + '.';
+    else if (g < savedNow) r.problem = 'Você já guardou ' + f3Money(savedNow) + ' nesta meta. O novo valor precisa ser pelo menos ' + money(Math.ceil(savedNow)) + '.';
+    else if (!e) r.problem = 'Escolha a data final.';
+    else if (e < t) r.problem = 'A data final precisa ser hoje ou depois.';
+    else if (e < s) r.problem = 'A data final precisa ser depois do início da meta, em ' + brDate(p.start) + '.';
+    else if (e > addMonths(t, 60)) r.problem = 'O prazo pode ir até 5 anos a partir de hoje.';
+    if (r.problem) return r;
+    r.same = g === p.goal && end === p.end && freq === p.freq && day === (p.freq === 'monthly' ? p.payDay : 0);
+    var rest = g - keptSum;
+    var fresh = [];
+    if (rest > 0) {
+      var room = MAX_SQUARES - kept.length;
+      if (room < 1) { r.problem = 'Esta meta já tem o máximo de quadradinhos. Escolha um valor igual ao já guardado.'; return r; }
+      var from = s > t ? s : t;
+      fresh = freq === 'seq' ? seqValues(rest) : rampValues(rest, Math.min(countDeposits(freq, from, e, day), room));
+      if (fresh.length > room) { r.problem = 'Ficariam quadradinhos demais. Escolha outra frequência ou um valor menor.'; return r; }
+    }
+    var items = kept.concat(fresh.map(function (v) { return { v: v, t: 0, by: '' }; }));
+    items.sort(function (a, b) { return (a.v - b.v) || ((b.t ? 1 : 0) - (a.t ? 1 : 0)); });
+    r.values = [];
+    r.marks = {};
+    r.who = {};
+    items.forEach(function (x, i) {
+      r.values.push(x.v);
+      if (x.t) { r.marks[i + 1] = x.t; if (x.by) r.who[i + 1] = x.by; }
+    });
+    r.fresh = fresh;
+    r.rest = rest;
+    if (sumOf(r.values) !== g || !r.values.length) r.problem = 'Não foi possível calcular os quadradinhos. Tente outro valor.';
+    return r;
+  }
+  var f3Adj = null;
+  function f3DayOptions() {
+    var h = '';
+    for (var d = 1; d <= 28; d++) h += '<option value="' + d + '">Dia ' + d + '</option>';
+    return h;
+  }
+  function f3AdjustInputs() {
+    var b = f3.sheetBody;
+    return {
+      goal: parseAmount(b.querySelector('#f3-a-goal').value),
+      end: b.querySelector('#f3-a-end').value,
+      freq: f3Adj.freq,
+      day: clampDay(b.querySelector('#f3-a-day').value) || 1
+    };
+  }
+  function f3OpenAdjust() {
+    var p = current();
+    if (!p || !isOwner(p)) return;
+    if (!canEdit()) { toast(blockedMessage()); return; }
+    f3Adj = { freq: p.freq };
+    f3.sheetBody.innerHTML =
+      '<p class="sheet-text">Os quadradinhos que você já marcou continuam iguais. O app recalcula só os que faltam, para somar exatamente o novo valor.</p>' +
+      '<div class="sheet-card">' +
+        '<label class="field">Valor da meta, em reais<input id="f3-a-goal" type="text" inputmode="numeric" autocomplete="off"></label>' +
+        '<label class="field">Data final<input id="f3-a-end" type="date"></label>' +
+        '<p class="field-label f3-a-label" id="f3-a-freq-label">Com que frequência você vai depositar?</p>' +
+        '<div class="chips" id="f3-a-freqs" role="group" aria-labelledby="f3-a-freq-label">' +
+          FREQS.map(function (f) { return '<button type="button" class="chip" data-freq="' + f.id + '" aria-pressed="false">' + f.label + '</button>'; }).join('') +
+        '</div>' +
+        '<label class="field np-day" id="f3-a-day-wrap">Dia do depósito<select id="f3-a-day">' +
+          f3DayOptions() +
+        '</select></label>' +
+      '</div>' +
+      '<div class="preview f3-a-preview" id="f3-a-preview" aria-live="polite"></div>' +
+      '<button type="button" class="btn-solid" id="f3-a-save">Salvar ajustes</button>' +
+      '<button type="button" class="link" id="f3-a-cancel">Cancelar</button>';
+    var b = f3.sheetBody;
+    var goalIn = b.querySelector('#f3-a-goal');
+    var endIn = b.querySelector('#f3-a-end');
+    goalIn.value = p.goal.toLocaleString('pt-BR');
+    endIn.value = p.end;
+    endIn.min = ymd(today0()) > p.start ? ymd(today0()) : p.start;
+    endIn.max = ymd(addMonths(today0(), 60));
+    b.querySelector('#f3-a-day').value = String(p.payDay || defaultPayDay(parseYMD(p.start) || today0()));
+    goalIn.addEventListener('input', f3AdjustPreview);
+    endIn.addEventListener('input', f3AdjustPreview);
+    endIn.addEventListener('change', f3AdjustPreview);
+    b.querySelector('#f3-a-day').addEventListener('change', f3AdjustPreview);
+    b.querySelector('#f3-a-freqs').addEventListener('click', function (e) {
+      var c = e.target.closest ? e.target.closest('button') : null;
+      if (!c) return;
+      f3Adj.freq = c.getAttribute('data-freq');
+      f3AdjustPreview();
+    });
+    b.querySelector('#f3-a-save').addEventListener('click', f3SaveAdjust);
+    b.querySelector('#f3-a-cancel').addEventListener('click', f3CloseSheet);
+    f3OpenSheet('adjust', 'Ajustar a meta', f3.adjustBtn);
+    f3AdjustPreview();
+    f3FocusFirst(goalIn);
+  }
+  function f3AdjustPreview() {
+    var p = current();
+    var b = f3.sheetBody;
+    var box = b.querySelector('#f3-a-preview');
+    if (!p || !box || !f3Adj) return;
+    var inp = f3AdjustInputs();
+    Array.prototype.forEach.call(b.querySelectorAll('#f3-a-freqs .chip'), function (c) {
+      c.setAttribute('aria-pressed', c.getAttribute('data-freq') === inp.freq ? 'true' : 'false');
+    });
+    b.querySelector('#f3-a-day-wrap').hidden = inp.freq !== 'monthly';
+    var r = f3Replan(p, inp.goal, inp.end, inp.freq, inp.day);
+    var save = b.querySelector('#f3-a-save');
+    save.disabled = !!r.problem || r.same;
+    box.classList.toggle('f3-a-bad', !!r.problem);
+    if (r.problem) { para(box, [r.problem]); return; }
+    if (r.same) { para(box, ['Mude o valor, a data final ou a frequência para ver como a meta fica.']); return; }
+    var lines = [];
+    var n = r.values.length;
+    var nf = r.fresh.length;
+    if (!nf) {
+      lines.push(['Com esse valor, todos os quadradinhos já estão marcados: ', { b: 'a meta fica concluída' }, '.']);
+    } else {
+      lines.push(['Ficam ', { b: n + (n === 1 ? ' quadradinho' : ' quadradinhos') },
+        r.kept ? ': ' + r.kept + (r.kept === 1 ? ' já marcado' : ' já marcados') + ' (' + money(r.keptSum) + ') e ' + nf + (nf === 1 ? ' novo' : ' novos') : '',
+        ', de ' + money(Math.min.apply(null, r.fresh)) + ' a ' + money(Math.max.apply(null, r.fresh)) + (r.kept ? ' nos novos' : '') + '.']);
+      var falta = Math.max(0, inp.goal - r.saved);
+      var t = today0();
+      var s = parseYMD(p.start) || t;
+      var from = s > t ? s : t;
+      var e = parseYMD(inp.end);
+      if (inp.freq === 'monthly') {
+        var md = monthlyDates(from, e, r.day).filter(function (d) { return d >= from; });
+        var nm = Math.max(1, md.length);
+        lines.push(['Para chegar a ' + money(inp.goal) + ' até ' + brDate(inp.end) + ', faltam ' + f3Money(falta) + ': uns ', { b: moneyC(falta / nm) + ' por mês' }, ', todo dia ' + r.day + '.']);
+      } else {
+        var days = Math.max(1, dayDiff(from, e) + 1);
+        lines.push(['Para chegar a ' + money(inp.goal) + ' até ' + brDate(inp.end) + ', faltam ' + f3Money(falta) + ': uns ', { b: moneyC(falta / days) + ' por dia' }, '.']);
+      }
+    }
+    if (extrasTotal(p) > 0) lines.push('Os depósitos avulsos (' + f3Money(extrasTotal(p)) + ') continuam contando no total.');
+    para(box, lines);
+  }
+  function f3SaveAdjust() {
+    var p = current();
+    if (!p || !f3Adj || !isOwner(p)) return;
+    if (!canEdit()) { toast(blockedMessage()); return; }
+    var inp = f3AdjustInputs();
+    var r = f3Replan(p, inp.goal, inp.end, inp.freq, inp.day);
+    if (r.problem || r.same) { f3AdjustPreview(); return; }
+    var pid = p.id;
+    p.goal = inp.goal;
+    p.end = inp.end;
+    p.freq = r.freq;
+    p.payDay = r.day;
+    p.values = r.values;
+    p.marks = r.marks;
+    p.who = r.who;
+    recent['p:' + pid] = Date.now();
+    pick = 0;
+    els.drawResult.textContent = '';
+    setPickLabel(false);
+    f3Write(function (fs) {
+      var marks = {};
+      Object.keys(r.marks).forEach(function (k) { marks[k] = { t: r.marks[k], by: r.who[k] || me.uid }; });
+      return fs.updateDoc(docRef(pid), {
+        goal: inp.goal, end: inp.end, freq: r.freq, payDay: r.freq === 'monthly' ? r.day : fs.deleteField(),
+        values: r.values, marks: marks, updatedAt: fs.serverTimestamp()
+      });
+    });
+    f3CloseSheet();
+    render();
+    saved('Meta ajustada: ' + money(inp.goal) + ' até ' + brDate(inp.end) + '.');
+  }
+  f3.adjustBtn.addEventListener('click', f3OpenAdjust);
+
+  /* --- depósito avulso --- */
+  function f3OpenExtra() {
+    var p = current();
+    if (!p) return;
+    if (!canEdit()) { toast(blockedMessage()); return; }
+    if (!canMark(p)) { toast('Você só acompanha esta meta e não pode lançar depósitos.'); return; }
+    f3.sheetBody.innerHTML =
+      '<p class="sheet-text">Guardou um valor fora dos quadradinhos? Lance aqui. Ele entra no total da meta e aparece no histórico.</p>' +
+      '<div class="sheet-card">' +
+        '<label class="field">Valor do depósito, em reais<input id="f3-x-value" type="text" inputmode="decimal" autocomplete="off" placeholder="ex.: 50 ou 12,50"></label>' +
+        '<label class="field">Observação (opcional)<input id="f3-x-note" type="text" maxlength="60" autocomplete="off" placeholder="ex.: troco do mercado"></label>' +
+      '</div>' +
+      '<p class="form-msg error" id="f3-x-msg" role="alert" hidden></p>' +
+      '<button type="button" class="btn-solid" id="f3-x-save">Lançar depósito</button>' +
+      '<button type="button" class="link" id="f3-x-cancel">Cancelar</button>';
+    var b = f3.sheetBody;
+    var val = b.querySelector('#f3-x-value');
+    b.querySelector('#f3-x-save').addEventListener('click', f3SaveExtra);
+    b.querySelector('#f3-x-cancel').addEventListener('click', f3CloseSheet);
+    [val, b.querySelector('#f3-x-note')].forEach(function (i) {
+      i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); f3SaveExtra(); } });
+      i.addEventListener('input', function () { b.querySelector('#f3-x-msg').hidden = true; });
+    });
+    f3OpenSheet('extra', 'Depósito avulso', f3.extraBtn);
+    f3FocusFirst(val);
+  }
+  function f3SaveExtra() {
+    var p = current();
+    var b = f3.sheetBody;
+    var msg = b.querySelector('#f3-x-msg');
+    if (!p || !msg) return;
+    if (!canEdit()) { toast(blockedMessage()); return; }
+    if (!canMark(p)) return;
+    var v = f3ParseMoney(b.querySelector('#f3-x-value').value);
+    var note = b.querySelector('#f3-x-note').value.replace(/\s+/g, ' ').trim().slice(0, 60);
+    var problem = '';
+    if (isNaN(v)) problem = 'Não entendi o valor. Digite só números, com vírgula para os centavos, como 12,50.';
+    else if (!(v > 0)) problem = 'Digite o valor do depósito.';
+    else if (v > MAX_GOAL) problem = 'O depósito pode ser de até ' + money(MAX_GOAL) + '.';
+    else if (Object.keys(p.extras || {}).length >= MAX_EXTRAS) problem = 'Esta meta já tem ' + MAX_EXTRAS + ' depósitos avulsos, o máximo.';
+    if (problem) { msg.textContent = problem; msg.hidden = false; return; }
+    var id = newId();
+    var x = { v: v, t: Date.now(), by: me ? me.uid : '', note: note };
+    var pid = p.id;
+    if (!p.extras) p.extras = {};
+    p.extras[id] = x;
+    recent['x:' + pid + ':' + id] = Date.now();
+    f3Write(function (fs) { return fs.updateDoc(docRef(pid), new fs.FieldPath('extras', id), x, 'updatedAt', fs.serverTimestamp()); });
+    f3CloseSheet();
+    render();
+    saved(f3Money(v) + ' lançado em “' + p.name + '”.');
+  }
+  function f3CanDeleteExtra(p, x) {
+    return canEdit() && (isOwner(p) || (!!me && x.by === me.uid && canMark(p)));
+  }
+  function f3DeleteExtra(p, id) {
+    var x = p.extras && p.extras[id];
+    if (!x || !f3CanDeleteExtra(p, x)) return;
+    var pid = p.id;
+    delete p.extras[id];
+    recent['x:' + pid + ':' + id] = Date.now();
+    f3Write(function (fs) { return fs.updateDoc(docRef(pid), new fs.FieldPath('extras', id), fs.deleteField(), 'updatedAt', fs.serverTimestamp()); });
+    render();
+    saved('Depósito avulso de ' + f3Money(x.v) + ' apagado.');
+  }
+  f3.extraBtn.addEventListener('click', f3OpenExtra);
+
+  /* --- histórico --- */
+  var f3Hist = { who: '', ask: '' };
+  function f3Entries(p) {
+    var list = [];
+    Object.keys(p.marks).forEach(function (k) {
+      var pos = Number(k);
+      if (p.values[pos - 1]) list.push({ kind: 'tile', key: 't' + pos, v: p.values[pos - 1], t: p.marks[k], by: p.who[k] || '' });
+    });
+    Object.keys(p.extras || {}).forEach(function (id) {
+      var x = p.extras[id];
+      list.push({ kind: 'extra', key: id, id: id, v: x.v, t: x.t, by: x.by || '', note: x.note || '' });
+    });
+    return list.sort(function (a, b) { return (b.t - a.t) || (a.key < b.key ? -1 : 1); });
+  }
+  function f3OpenHistory() {
+    var p = current();
+    if (!p) return;
+    f3Hist = { who: '', ask: '' };
+    f3.sheetBody.innerHTML = '<div class="chips f3-h-filter" id="f3-h-filter" role="group" aria-label="Mostrar depósitos de"></div>' +
+      '<p class="sheet-text f3-h-sum" id="f3-h-sum" aria-live="polite"></p><ul class="f3-hist" id="f3-h-list"></ul>';
+    var b = f3.sheetBody;
+    b.querySelector('#f3-h-filter').addEventListener('click', function (e) {
+      var c = e.target.closest ? e.target.closest('button') : null;
+      if (!c) return;
+      f3Hist.who = c.getAttribute('data-who') || '';
+      f3Hist.ask = '';
+      f3RenderHistory();
+    });
+    b.querySelector('#f3-h-list').addEventListener('click', function (e) {
+      var c = e.target.closest ? e.target.closest('button') : null;
+      var cur = current();
+      if (!c || !cur) return;
+      if (c.getAttribute('data-del')) { f3Hist.ask = c.getAttribute('data-del'); f3RenderHistory(); return; }
+      if (c.getAttribute('data-del-no')) { f3Hist.ask = ''; f3RenderHistory(); return; }
+      if (c.getAttribute('data-del-yes')) { var id = c.getAttribute('data-del-yes'); f3Hist.ask = ''; f3DeleteExtra(cur, id); }
+    });
+    f3OpenSheet('history', 'Histórico de depósitos', f3.historyBtn);
+    f3RenderHistory();
+    f3FocusFirst(f3.sheetClose);
+  }
+  function f3RenderHistory() {
+    var p = current();
+    var b = f3.sheetBody;
+    var listEl = b.querySelector('#f3-h-list');
+    if (!p || !listEl) return;
+    var all = f3Entries(p);
+    var shared = isShared(p);
+    var filterEl = b.querySelector('#f3-h-filter');
+    filterEl.hidden = !shared;
+    if (shared) {
+      var people = p.members.slice();
+      all.forEach(function (x) { if (x.by && people.indexOf(x.by) === -1) people.push(x.by); });
+      if (f3Hist.who && people.indexOf(f3Hist.who) === -1) f3Hist.who = '';
+      filterEl.textContent = '';
+      [''].concat(people).forEach(function (u) {
+        var c = f3El('button', 'chip', u ? f3Who(u) : 'Todos');
+        c.type = 'button';
+        c.setAttribute('data-who', u);
+        c.setAttribute('aria-pressed', f3Hist.who === u ? 'true' : 'false');
+        filterEl.appendChild(c);
+      });
+    } else {
+      f3Hist.who = '';
+    }
+    var list = f3Hist.who ? all.filter(function (x) { return x.by === f3Hist.who; }) : all;
+    var sum = 0;
+    list.forEach(function (x) { sum += x.v; });
+    var sumEl = b.querySelector('#f3-h-sum');
+    sumEl.textContent = list.length
+      ? list.length + (list.length === 1 ? ' depósito' : ' depósitos') + (f3Hist.who ? ' de ' + f3Who(f3Hist.who).replace(/^Você$/, 'você') : '') + ', somando ' + f3Money(sum) + '.'
+      : (f3Hist.who ? f3Who(f3Hist.who) + ' ainda não fez nenhum depósito nesta meta.' : 'Nenhum depósito ainda. Quando você marcar um quadradinho ou lançar um depósito avulso, ele aparece aqui.');
+    listEl.textContent = '';
+    list.forEach(function (x) {
+      var li = f3El('li', 'f3-h-item' + (x.kind === 'extra' ? ' f3-h-extra' : ''));
+      var ic = f3El('span', 'f3-h-ic');
+      ic.setAttribute('aria-hidden', 'true');
+      ic.innerHTML = x.kind === 'extra' ? F3_ICON_PLUS : F3_ICON_CHECK;
+      li.appendChild(ic);
+      var main = f3El('span', 'f3-h-main');
+      var top = f3El('span', 'f3-h-top');
+      top.appendChild(f3El('span', 'f3-h-val', f3Money(x.v)));
+      top.appendChild(f3El('span', 'f3-h-kind', x.kind === 'extra' ? 'avulso' : 'quadradinho'));
+      main.appendChild(top);
+      if (x.note) main.appendChild(f3El('span', 'f3-h-note', x.note));
+      main.appendChild(f3El('span', 'f3-h-sub', f3When(x.t) + (shared && x.by ? ' · ' + f3Who(x.by) : '')));
+      if (x.kind === 'extra' && f3CanDeleteExtra(p, x)) {
+        if (f3Hist.ask === x.id) {
+          var conf = f3El('span', 'f3-h-confirm');
+          conf.appendChild(f3El('span', 'f3-h-warn', 'Apagar este depósito avulso?'));
+          var yes = f3El('button', 'btn-ghost btn-danger f3-small', 'Apagar');
+          yes.type = 'button';
+          yes.setAttribute('data-del-yes', x.id);
+          var no = f3El('button', 'btn-ghost f3-small', 'Cancelar');
+          no.type = 'button';
+          no.setAttribute('data-del-no', '1');
+          var row = f3El('span', 'row');
+          row.appendChild(yes);
+          row.appendChild(no);
+          conf.appendChild(row);
+          main.appendChild(conf);
+        } else {
+          var del = f3El('button', 'link f3-h-del', 'Apagar');
+          del.type = 'button';
+          del.setAttribute('data-del', x.id);
+          del.setAttribute('aria-label', 'Apagar o depósito avulso de ' + f3Money(x.v) + ' de ' + f3When(x.t));
+          main.appendChild(del);
+        }
+      }
+      li.appendChild(main);
+      listEl.appendChild(li);
+    });
+  }
+  f3.historyBtn.addEventListener('click', f3OpenHistory);
+
+  /* --- meta concluída: comemoração uma vez por meta e por aparelho --- */
+  var f3Seen = {};
+  var f3PartyId = '';
+  function f3Celebrated() {
+    var o = loadKey(F3_PARTY_KEY);
+    return o && typeof o === 'object' ? o : {};
+  }
+  function f3CheckDone() {
+    if (mode === 'cloud' && !ready) return;
+    var done0 = null;
+    var party = null;
+    Object.keys(data.projects).forEach(function (id) {
+      var p = data.projects[id];
+      if (p.deletedAt) return;
+      var done = f3Done(p);
+      var was = f3Seen[id];
+      f3Seen[id] = done;
+      if (!done) return;
+      if (!done0) done0 = f3Celebrated();
+      if (done0[id]) return;
+      if (p.archivedAt) { done0[id] = Date.now(); return; }
+      if (!party && (was === false || (view === 'project' && currentId === id))) { party = p; done0[id] = Date.now(); }
+    });
+    if (done0) { try { window.localStorage.setItem(F3_PARTY_KEY, JSON.stringify(done0)); } catch (e) { /* sem registro */ } }
+    if (party && !f3PartyId) f3Party(party);
+  }
+  function f3Party(p) {
+    var st = stats(p);
+    f3PartyId = p.id;
+    f3.partyText.textContent = (isShared(p) ? 'Vocês juntaram ' : 'Você juntou ') + f3Money(st.total) + ' em “' + p.name + '”. Cada quadradinho valeu a pena!';
+    f3.partyArchive.hidden = !isOwner(p) || !canEdit();
+    f3.confetti.textContent = '';
+    if (!reduceMotion()) {
+      var colors = ['#F5C542', '#2BB673', '#FFFFFF', '#F5C542', '#15803D'];
+      var html = '';
+      for (var i = 0; i < 48; i++) {
+        html += '<span style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + colors[i % colors.length] +
+          ';--d:' + (1.8 + Math.random() * 1.6).toFixed(2) + 's;--w:' + (Math.random() * 0.9).toFixed(2) + 's;--x:' + Math.round(Math.random() * 160 - 80) +
+          'px;--r:' + Math.round(Math.random() * 720 - 360) + 'deg"></span>';
+      }
+      f3.confetti.innerHTML = html;
+    }
+    f3.party.hidden = false;
+    els.page.inert = true;
+    els.mini.inert = true;
+    f3FocusFirst(f3.partyOk);
+  }
+  function f3CloseParty() {
+    if (f3.party.hidden) return;
+    f3.party.hidden = true;
+    f3.confetti.textContent = '';
+    f3PartyId = '';
+    if (!f3Sheet.open && !sheetOpen) { els.page.inert = false; els.mini.inert = false; }
+  }
+  f3.partyOk.addEventListener('click', f3CloseParty);
+  f3.partyArchive.addEventListener('click', function () {
+    var p = data.projects[f3PartyId];
+    f3CloseParty();
+    if (p) f3SetArchived(p, true);
+  });
+  f3.doneParty.addEventListener('click', function () { var p = current(); if (p) f3Party(p); });
+
+  /* --- lembrete na agenda (.ics, RFC 5545) --- */
+  function f3IcsDate(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+  function f3IcsText(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n'); }
+  // Dobra as linhas em até 75 bytes (UTF-8), como pede a RFC 5545.
+  function f3Fold(line) {
+    var out = [];
+    var cur = '';
+    var bytes = 0;
+    Array.from(line).forEach(function (ch) {
+      var cp = ch.codePointAt(0);
+      var n = cp < 0x80 ? 1 : (cp < 0x800 ? 2 : (cp < 0x10000 ? 3 : 4));
+      if (bytes + n > (out.length ? 74 : 75)) { out.push(cur); cur = ''; bytes = 0; }
+      cur += ch;
+      bytes += n;
+    });
+    out.push(cur);
+    return out.join('\r\n ');
+  }
+  // Primeiro dia de depósito a partir de hoje (ou do início da meta), conforme a frequência.
+  function f3FirstDue(p) {
+    var t = today0();
+    var s = parseYMD(p.start) || t;
+    var e = parseYMD(p.end);
+    var d = s > t ? s : t;
+    if (p.freq === 'weekdays') {
+      while (d.getDay() === 0 || d.getDay() === 6) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    } else if (p.freq === 'weekly') {
+      var off = dayDiff(s, d) % 7;
+      if (off) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7 - off);
+    } else if (p.freq === 'monthly') {
+      var day = p.payDay || defaultPayDay(s);
+      var m = new Date(d.getFullYear(), d.getMonth(), day);
+      if (m < d) m = new Date(d.getFullYear(), d.getMonth() + 1, day);
+      d = m;
+    }
+    return e && d <= e ? d : null;
+  }
+  function f3Slug(name) {
+    var s = String(name || '');
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) { /* sem normalização */ }
+    s = s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
+    return s || 'meta';
+  }
+  function f3Ics(p, now) {
+    var first = f3FirstDue(p);
+    if (!first) return null;
+    now = now || new Date();
+    var e = parseYMD(p.end);
+    var next = new Date(first.getFullYear(), first.getMonth(), first.getDate() + 1);
+    var rule = {
+      daily: 'FREQ=DAILY', seq: 'FREQ=DAILY', weekdays: 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR', weekly: 'FREQ=WEEKLY',
+      monthly: 'FREQ=MONTHLY;BYMONTHDAY=' + (p.payDay || defaultPayDay(parseYMD(p.start) || first))
+    }[p.freq] || 'FREQ=DAILY';
+    var stamp = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + 'T' +
+      pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + 'Z';
+    var summary = 'Goals: depósito da meta “' + p.name + '”';
+    var desc = 'Hora de guardar para “' + p.name + '”. Abra o Goals e marque o quadradinho do depósito. A meta vai até ' + brDate(p.end) + '.';
+    var lines = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Goals//Lembrete de metas//PT-BR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'UID:goals-' + p.id + '@goals',
+      'SEQUENCE:' + Math.max(0, Math.floor((now.getTime() - 1.7e12) / 60000)),
+      'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + f3IcsDate(first),
+      'DTEND;VALUE=DATE:' + f3IcsDate(next),
+      'RRULE:' + rule + ';UNTIL=' + f3IcsDate(e),
+      'SUMMARY:' + f3IcsText(summary),
+      'DESCRIPTION:' + f3IcsText(desc)
+    ];
+    if (mode === 'cloud') lines.push('URL:' + SITE_URL + '#p-' + p.id);
+    lines.push('TRANSP:TRANSPARENT',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + f3IcsText(summary), 'TRIGGER:PT9H', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR');
+    return { name: 'goals-' + f3Slug(p.name) + '.ics', text: lines.map(f3Fold).join('\r\n') + '\r\n' };
+  }
+  f3.icsBtn.addEventListener('click', function () {
+    var p = current();
+    if (!p) return;
+    var ics = f3Ics(p);
+    if (!ics) { toast('O prazo desta meta já terminou. Ajuste a data final para criar o lembrete.'); return; }
+    deliverFile(ics.text, ics.name, 'text/calendar', 'Lembrete da meta ' + p.name,
+      'Lembrete enviado. Abra o arquivo na agenda para adicionar.',
+      'Lembrete baixado. Abra o arquivo “' + ics.name + '” para adicionar à agenda.');
+  });
+
+  /* --- teclado e navegação --- */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!f3.party.hidden) { f3CloseParty(); return; }
+    if (f3Sheet.open) f3CloseSheet();
+  });
+  window.addEventListener('hashchange', function () { f3CloseSheet(); f3PurgeAsk = ''; });
+  // Para testes automáticos (só no modo de testes do emulador ou sem Firebase em localhost).
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    window.__goalsF3 = { replan: f3Replan, parseMoney: f3ParseMoney, ics: f3Ics, firstDue: f3FirstDue, slug: f3Slug,
+      data: function () { return data; }, planValues: planValues };
+  }
+  /* ===== FRENTE 3: CONTROLE DA META (fim) ===== */
+
+  /* ----- separador ----- */
+
+  /* ===== FRENTE 4: GRUPOS (início) ===== */
+  // Contribuição de cada pessoa, papéis (“Pode marcar” / “Só acompanha”), cotas, convites e passar a meta.
+  var G_COLORS = 8;
+  var gState = {
+    dom: null,          // elementos criados por esta área
+    inv: {},            // convites ativos por meta: { list: [...], at, loading, err }
+    invAt: 0,           // quando a última consulta de convites começou
+    ownerSig: '',       // assinatura do painel de quem criou (só redesenha quando muda)
+    ownerDirty: false,  // mudou algo enquanto a pessoa digitava
+    transfer: '',       // meta com a confirmação de “Passar a meta” aberta
+    transferTo: '',
+    oneUse: false
+  };
+
+  /* ---- cálculos (funções puras) ---- */
+  function gRound(v) { return Math.round(v * 100) / 100; }
+  function gMoney(v) {
+    v = gRound(v);
+    if (Math.abs(v - Math.round(v)) < 0.005) return money(v);
+    return brl2 ? brl2.format(v) : 'R$ ' + v.toFixed(2).replace('.', ',');
+  }
+  // Aceita “250”, “250,50”, “1.250,50”, “R$ 1.250” e “250.5”. Devolve NaN se não entender.
+  function gParseMoney(s) {
+    s = String(s == null ? '' : s).replace(/R\$|\s/g, '');
+    if (!s) return 0;
+    if (s.indexOf(',') !== -1) s = s.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    if (!/^\d+(\.\d{1,2})?$/.test(s)) return NaN;
+    return gRound(Number(s));
+  }
+  function gInput(v) { return v ? String(gRound(v).toFixed(2)).replace(/\.00$/, '').replace('.', ',') : ''; }
+  // Quanto cada pessoa guardou: quadradinhos marcados por ela (p.who) e depósitos avulsos lançados por ela (extras.by).
+  function groupContrib(p) {
+    var by = {};
+    function add(u, v, kind) {
+      var k = typeof u === 'string' ? u : '';
+      if (!by[k]) by[k] = { uid: k, squares: 0, extras: 0, total: 0, count: 0, nExtras: 0 };
+      by[k][kind] += v;
+      by[k].total += v;
+      if (kind === 'squares') by[k].count++; else by[k].nExtras++;
+    }
+    Object.keys(p.marks || {}).forEach(function (k) { add(p.who[k], p.values[k - 1] || 0, 'squares'); });
+    Object.keys(p.extras || {}).forEach(function (k) { add(p.extras[k].by, p.extras[k].v, 'extras'); });
+    var total = 0;
+    Object.keys(by).forEach(function (k) { by[k].total = gRound(by[k].total); total += by[k].total; });
+    total = gRound(total);
+    var members = p.members || [];
+    var rows = members.map(function (u, i) {
+      var r = by[u] || { uid: u, squares: 0, extras: 0, total: 0, count: 0, nExtras: 0 };
+      return { uid: u, color: (i % G_COLORS) + 1, squares: r.squares, extras: gRound(r.extras), total: r.total, count: r.count, nExtras: r.nExtras };
+    });
+    // quem saiu da meta ou marcações antigas sem registro de quem fez
+    var other = { uid: '', color: 0, squares: 0, extras: 0, total: 0, count: 0, nExtras: 0 };
+    Object.keys(by).forEach(function (k) {
+      if (members.indexOf(k) !== -1) return;
+      other.squares += by[k].squares; other.extras += by[k].extras; other.total += by[k].total;
+      other.count += by[k].count; other.nExtras += by[k].nExtras;
+    });
+    other.total = gRound(other.total);
+    rows.forEach(function (r) { r.pct = total > 0 ? r.total / total * 100 : 0; });
+    other.pct = total > 0 ? other.total / total * 100 : 0;
+    return { total: total, rows: rows, other: other.total > 0 ? other : null };
+  }
+  // Divide o valor igualmente, em centavos; os primeiros ficam com o centavo que sobra, e a soma fecha exata.
+  function groupSplit(goal, uids) {
+    var out = {};
+    var n = uids.length;
+    if (!n) return out;
+    var cents = Math.round(goal * 100);
+    var base = Math.floor(cents / n);
+    var rest = cents - base * n;
+    uids.forEach(function (u, i) {
+      var c = base + (i < rest ? 1 : 0);
+      if (c > 0) out[u] = c / 100;
+    });
+    return out;
+  }
+  function groupQuotaSum(p) {
+    var s = 0;
+    Object.keys(p.quotas || {}).forEach(function (u) { if ((p.members || []).indexOf(u) !== -1) s += p.quotas[u]; });
+    return gRound(s);
+  }
+  function gQuotasOn(p) { return !!p.quotas && Object.keys(p.quotas).length > 0; }
+  function gPct(v) { return v > 0 && v < 1 ? 'menos de 1%' : Math.round(v) + '%'; }
+  function gName(uid) {
+    if (me && uid === me.uid) return data.names[uid] || defaultName(me.email);
+    return data.names[uid] || 'Pessoa convidada';
+  }
+  function gEl(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function gBtn(cls, text, attrs) {
+    var b = gEl('button', cls, text);
+    b.type = 'button';
+    Object.keys(attrs || {}).forEach(function (k) { b.setAttribute(k, attrs[k]); });
+    return b;
+  }
+
+  /* ---- gravações ---- */
+  function gFail(err, msg) {
+    var code = err && err.code ? String(err.code) : '';
+    if (code === 'permission-denied') toast(msg + ' O Firebase não permitiu.');
+    else toast(msg + (code ? ' (' + code + ')' : '') + ' Tente de novo em instantes.');
+    render();
+  }
+  // Como cloudWrite, mas com aviso próprio em caso de erro (sem bloquear o app inteiro).
+  function gWrite(fn, failMsg) {
+    if (!fb || !me) return Promise.resolve(false);
+    cloudStatus = navigator.onLine ? 'saving' : 'offline';
+    setStatus();
+    var pr;
+    try { pr = Promise.resolve(fn(fb.fsM)); } catch (e) { pr = Promise.reject(e); }
+    return pr.then(function () { return true; }, function (err) { gFail(err, failMsg); return false; });
+  }
+  function gUpdate(pid, pairs, failMsg) {
+    recent['g:' + pid] = Date.now() + 10000;
+    return gWrite(function (fs) {
+      return fs.updateDoc.apply(null, [docRef(pid)].concat(pairs, ['updatedAt', fs.serverTimestamp()]));
+    }, failMsg);
+  }
+  // Campos para tirar alguém da meta: members e, se houver, o papel e a cota da pessoa (as regras não aceitam
+  // papéis e cotas de quem não participa). Usado ao remover e ao sair.
+  function gLeavePairs(p, uid) {
+    var fs = fb.fsM;
+    var pairs = ['members', fs.arrayRemove(uid)];
+    if (p.roles && p.roles[uid]) { pairs.push(new fs.FieldPath('roles', uid), fs.deleteField()); delete p.roles[uid]; }
+    if (p.quotas && p.quotas[uid] != null) { pairs.push(new fs.FieldPath('quotas', uid), fs.deleteField()); delete p.quotas[uid]; }
+    return pairs;
+  }
+  function setRole(p, uid, view) {
+    if (!isOwner(p) || uid === p.owner || p.members.indexOf(uid) === -1) return;
+    var fs = fb.fsM;
+    if (view === (p.roles[uid] === 'view')) return;
+    if (view) p.roles[uid] = 'view'; else delete p.roles[uid];
+    render();
+    toast(gName(uid) + (view ? ' agora só acompanha esta meta.' : ' agora pode marcar os depósitos.'));
+    gUpdate(p.id, [new fs.FieldPath('roles', uid), view ? 'view' : fs.deleteField()], 'Não deu para mudar o que essa pessoa pode fazer.');
+  }
+  function setQuotasOn(p, on) {
+    if (!isOwner(p)) return;
+    var fs = fb.fsM;
+    if (on) {
+      p.quotas = groupSplit(sumOf(p.values), p.members);
+      render();
+      toast('Meta dividida em ' + p.members.length + ' cotas iguais. Você pode ajustar cada uma.');
+      gUpdate(p.id, ['quotas', JSON.parse(JSON.stringify(p.quotas))], 'Não deu para dividir em cotas agora.');
+    } else {
+      p.quotas = {};
+      render();
+      toast('As cotas foram desligadas.');
+      gUpdate(p.id, ['quotas', fs.deleteField()], 'Não deu para desligar as cotas agora.');
+    }
+  }
+  function setQuota(p, uid, v) {
+    if (!isOwner(p) || p.members.indexOf(uid) === -1) return;
+    var fs = fb.fsM;
+    var cur = p.quotas[uid] || 0;
+    if (gRound(v) === gRound(cur)) return;
+    if (v > 0) p.quotas[uid] = gRound(v); else delete p.quotas[uid];
+    var left = Object.keys(p.quotas).length;
+    render();
+    if (!left) {
+      // sem nenhuma cota, as cotas ficam desligadas
+      gUpdate(p.id, ['quotas', fs.deleteField()], 'Não deu para salvar a cota agora.');
+      toast('As cotas foram desligadas.');
+      return;
+    }
+    gUpdate(p.id, [new fs.FieldPath('quotas', uid), v > 0 ? gRound(v) : fs.deleteField()], 'Não deu para salvar a cota agora.');
+  }
+  function transferMeta(p, uid) {
+    if (!isOwner(p) || uid === me.uid || p.members.indexOf(uid) === -1) return;
+    var fs = fb.fsM;
+    var pairs = ['owner', uid];
+    if (p.roles && p.roles[uid]) { pairs.push(new fs.FieldPath('roles', uid), fs.deleteField()); delete p.roles[uid]; }
+    var pid = p.id;
+    p.owner = uid;
+    gState.transfer = '';
+    gState.transferTo = '';
+    gForgetInvites(pid);
+    els.inviteBox.hidden = true;
+    render();
+    toast('Pronto! Agora ' + gName(uid) + ' é a pessoa responsável por “' + p.name + '”.');
+    gUpdate(pid, pairs, 'Não deu para passar a meta agora.').then(function (ok) {
+      if (ok) gDeleteMyInvites(pid);   // os convites antigos deixam de valer com outro responsável
+    });
+  }
+
+  /* ---- convites ---- */
+  function gInviteKey(pid) { return pid + (gState.oneUse ? ':1' : ''); }
+  function gInviteDoc(d) { if (gState.oneUse) d.oneUse = true; return d; }
+  function gForgetInvites(pid, code) {
+    Object.keys(inviteCache).forEach(function (k) {
+      if (k.split(':')[0] === pid && (!code || inviteCache[k].code === code)) delete inviteCache[k];
+    });
+  }
+  function gInvQuery(fs) {
+    return fs.getDocs(fs.query(fs.collection(fb.db, INVITE_COL), fs.where('owner', '==', me.uid)));
+  }
+  // Busca os convites desta pessoa (uma consulta só) e guarda por meta; apaga em silêncio os vencidos.
+  function gLoadInvites() {
+    if (!fb || !me) return;
+    var fs = fb.fsM;
+    var started = Date.now();
+    var uid = me.uid;
+    gState.invAt = started;
+    Object.keys(data.projects).forEach(function (id) { if (!gState.inv[id]) gState.inv[id] = { list: [], at: 0, loading: true, err: '' }; });
+    gInvQuery(fs).then(function (qs) {
+      if (!me || me.uid !== uid || gState.invAt !== started) return;
+      var byMeta = {};
+      var now = Date.now();
+      qs.docs.forEach(function (d) {
+        var x = d.data() || {};
+        var exp = Number(x.expiresAt);
+        if (!(exp > now)) { fs.deleteDoc(d.ref).catch(function () { /* fica para a próxima */ }); return; }
+        var mid = String(x.metaId || '');
+        (byMeta[mid] = byMeta[mid] || []).push({ code: d.id, exp: exp, oneUse: x.oneUse === true, createdAt: Number(x.createdAt) || 0 });
+      });
+      Object.keys(byMeta).concat(Object.keys(gState.inv)).forEach(function (mid) {
+        var list = (byMeta[mid] || []).sort(function (a, b) { return b.createdAt - a.createdAt; });
+        gState.inv[mid] = { list: list, at: now, loading: false, err: '' };
+        // convite guardado neste aparelho que não existe mais (usado, cancelado ou vencido): esquece
+        Object.keys(inviteCache).forEach(function (k) {
+          var c = inviteCache[k];
+          if (k.split(':')[0] !== mid || (c.at || 0) >= started) return;
+          if (!list.some(function (i) { return i.code === c.code; })) delete inviteCache[k];
+        });
+      });
+      render();
+    }, function () {
+      if (gState.invAt !== started) return;
+      Object.keys(gState.inv).forEach(function (mid) { gState.inv[mid].loading = false; gState.inv[mid].err = 'Não foi possível carregar os convites agora.'; });
+      render();
+    });
+  }
+  function gDeleteMyInvites(pid) {
+    if (!fb || !me) return;
+    var fs = fb.fsM;
+    gInvQuery(fs).then(function (qs) {
+      qs.docs.forEach(function (d) { if ((d.data() || {}).metaId === pid) fs.deleteDoc(d.ref).catch(function () {}); });
+    }, function () {});
+    delete gState.inv[pid];
+  }
+  function cancelInvite(p, code) {
+    var st = gState.inv[p.id];
+    if (st) st.list = st.list.filter(function (i) { return i.code !== code; });
+    var showing = els.inviteLink.value.slice(-code.length) === code;
+    gForgetInvites(p.id, code);
+    if (showing) els.inviteBox.hidden = true;
+    render();
+    toast('Convite cancelado. Esse link não funciona mais.');
+    gWrite(function (fs) { return fs.deleteDoc(fs.doc(fb.db, INVITE_COL, code)); }, 'Não deu para cancelar o convite agora.')
+      .then(function (ok) { if (!ok) gLoadInvites(); });
+  }
+  // Entrar com convite de uso único: a entrada na meta e a exclusão do convite vão juntas, numa gravação só.
+  function gJoinOneUse(inv) {
+    var fs = fb.fsM;
+    var batch = fs.writeBatch(fb.db);
+    batch.update(docRef(inv.metaId), 'members', fs.arrayUnion(me.uid), 'lastInvite', inv.code);
+    batch.delete(fs.doc(fb.db, INVITE_COL, inv.code));
+    return batch.commit();
+  }
+
+  /* ---- avisos ---- */
+  // Chamada por announce para cada meta que mudou. Não avisa a própria ação (recent['g:' + id]).
+  function groupAnnounce(id, a, b, next, mine, msgs) {
+    if (!me) return;
+    var am = a.members || [];
+    var bm = b.members || [];
+    if (b.owner === me.uid && bm.some(function (u) { return am.indexOf(u) === -1; })) setTimeout(gLoadInvites, 800);
+    if (mine('g:' + id)) return;
+    function nm(u, def) { return next.names[u] || def; }
+    if (a.owner && b.owner && a.owner !== b.owner) {
+      if (b.owner === me.uid) msgs.push(nm(a.owner, 'Quem criou') + ' passou “' + b.name + '” para você. Agora você é a pessoa responsável por ela.');
+      else if (a.owner === me.uid) msgs.push('Agora ' + nm(b.owner, 'outra pessoa') + ' é responsável por “' + b.name + '”.');
+      else msgs.push(nm(b.owner, 'Outra pessoa') + ' agora é responsável por “' + b.name + '”.');
+    }
+    var ar = a.roles || {};
+    var br = b.roles || {};
+    bm.forEach(function (u) {
+      if (am.indexOf(u) === -1 || u === b.owner || u === a.owner) return;
+      var was = ar[u] === 'view';
+      var now2 = br[u] === 'view';
+      if (was === now2) return;
+      if (u === me.uid) msgs.push(now2 ? 'Agora você só acompanha “' + b.name + '”: dá para ver tudo, mas não marcar.' : 'Agora você pode marcar os depósitos de “' + b.name + '”.');
+      else msgs.push(nm(u, 'Uma pessoa') + (now2 ? ' agora só acompanha “' : ' agora pode marcar em “') + b.name + '”.');
+    });
+    var aq = (a.quotas || {})[me.uid] || 0;
+    var bq = (b.quotas || {})[me.uid] || 0;
+    if (aq !== bq && bm.indexOf(me.uid) !== -1) {
+      msgs.push(bq ? 'Sua cota em “' + b.name + '” agora é de ' + gMoney(bq) + '.' : '“' + b.name + '” não tem mais cota para você.');
+    }
+  }
+
+  /* ---- tela ---- */
+  function gDom() {
+    if (gState.dom) return gState.dom;
+    var d = {};
+    d.bar = gEl('div', 'g-contrib');
+    d.bar.hidden = true;
+    els.pPeople.parentNode.insertBefore(d.bar, els.pPeople);
+    d.one = gEl('label', 'g-oneuse');
+    d.one.hidden = true;
+    d.oneInput = document.createElement('input');
+    d.oneInput.type = 'checkbox';
+    d.oneInput.id = 'g-oneuse';
+    var t = gEl('span', '', 'Uso único');
+    t.appendChild(gEl('small', '', 'O link serve para uma pessoa só e deixa de funcionar quando ela entrar.'));
+    d.one.appendChild(d.oneInput);
+    d.one.appendChild(t);
+    els.inviteBtn.parentNode.insertBefore(d.one, els.inviteBtn);
+    d.inv = gEl('div', 'g-invites');
+    d.inv.hidden = true;
+    els.inviteBox.parentNode.insertBefore(d.inv, els.inviteBox.nextSibling);
+    d.owner = gEl('div', 'g-owner');
+    d.owner.hidden = true;
+    els.inviteBox.parentNode.insertBefore(d.owner, d.inv.nextSibling);
+    d.mine = gEl('div', 'notice g-mine');
+    d.mine.hidden = true;
+    d.mine.setAttribute('role', 'status');
+    els.draw.parentNode.insertBefore(d.mine, els.draw);
+    gState.dom = d;
+    gBind(d);
+    return d;
+  }
+  // Chamada por renderProject logo depois de renderPeople.
+  function renderGroups(p, owner) {
+    var d = gDom();
+    var cloud = mode === 'cloud' && !!me && !!p;
+    var markOK = canMark(p);
+    // quem só acompanha: quadradinhos e nome da meta bloqueados
+    els.grid.classList.toggle('g-ro', !markOK);
+    els.pName.readOnly = !markOK;
+    var tiles = els.grid.children;
+    for (var i = 0; i < tiles.length; i++) {
+      if (!markOK) tiles[i].setAttribute('aria-disabled', 'true'); else tiles[i].removeAttribute('aria-disabled');
+    }
+    if (!cloud) {
+      d.bar.hidden = true; d.owner.hidden = true; d.one.hidden = true; d.inv.hidden = true; d.mine.hidden = true;
+      return;
+    }
+    var c = groupContrib(p);
+    var shared = p.members.length > 1 || !!c.other;
+    renderContrib(p, c, shared);
+    renderMine(p, c, markOK);
+    var manage = owner && p.members.length > 1;
+    d.owner.hidden = !manage;
+    if (manage) renderOwnerPanel(p);
+    else if (gState.transfer === p.id) { gState.transfer = ''; gState.transferTo = ''; }
+    d.one.hidden = !owner;
+    d.oneInput.checked = gState.oneUse;
+    renderInvites(p, owner);
+  }
+  function renderContrib(p, c, shared) {
+    var d = gState.dom;
+    d.bar.hidden = !shared;
+    if (!shared) return;
+    d.bar.textContent = '';
+    var parts = [];
+    var bar = gEl('div', 'g-bar');
+    c.rows.concat(c.other ? [c.other] : []).forEach(function (r) {
+      if (!(r.total > 0)) return;
+      var seg = gEl('span', 'g-seg g-c' + r.color);
+      seg.style.flexGrow = String(r.total);
+      seg.style.flexBasis = '0';
+      bar.appendChild(seg);
+      parts.push((r.uid ? gName(r.uid) : 'outros') + ' ' + gPct(r.pct));
+    });
+    bar.setAttribute('role', 'img');
+    bar.setAttribute('aria-label', c.total > 0 ? 'Parte de cada pessoa no que já foi guardado: ' + parts.join(', ') + '.' : 'Ninguém guardou ainda.');
+    d.bar.appendChild(gEl('p', 'g-contrib-total', c.total > 0
+      ? 'Juntos, guardaram ' + gMoney(c.total) + '. A parte de cada um:'
+      : 'Ninguém guardou ainda. Quando alguém marcar um quadradinho, a parte de cada pessoa aparece aqui.'));
+    d.bar.appendChild(bar);
+    // linhas dentro da lista de pessoas montada por renderPeople (mesma ordem de p.members)
+    var lis = els.pPeople.children;
+    var qOn = gQuotasOn(p);
+    c.rows.forEach(function (r, i) {
+      var li = lis[i];
+      if (!li) return;
+      var tx = li.querySelector('.p-name');
+      if (!tx) return;
+      if (p.roles[r.uid] === 'view') {
+        var tg = tx.querySelector('.p-tag');
+        if (!tg) { tg = gEl('span', 'p-tag'); tx.appendChild(tg); tg.textContent = 'só acompanha'; }
+        else tg.textContent += ', só acompanha';
+      }
+      var line = gEl('span', 'g-line');
+      line.appendChild(gEl('span', 'g-dot g-c' + r.color));
+      line.appendChild(gEl('span', '', (r.total > 0 ? 'Guardou ' + gMoney(r.total) : 'Ainda não guardou') + (c.total > 0 ? ' · ' + gPct(r.pct) : '')));
+      tx.appendChild(line);
+      if (qOn) {
+        var q = p.quotas[r.uid] || 0;
+        var ql;
+        if (!q) ql = gEl('span', 'g-quota-line', 'Sem cota');
+        else if (r.total >= q) ql = gEl('span', 'g-quota-line g-ok', 'Cota de ' + gMoney(q) + ': cumprida!');
+        else ql = gEl('span', 'g-quota-line', 'Cota de ' + gMoney(q) + ': faltam ' + gMoney(q - r.total));
+        tx.appendChild(ql);
+      }
+    });
+    if (c.other) {
+      var oli = gEl('li', 'g-others');
+      var ot = gEl('span', 'p-name');
+      ot.appendChild(gEl('span', '', 'Outros depósitos'));
+      var oline = gEl('span', 'g-line');
+      oline.appendChild(gEl('span', 'g-dot g-c0'));
+      oline.appendChild(gEl('span', '', gMoney(c.other.total) + ' · ' + gPct(c.other.pct) + ', de quem saiu da meta ou sem registro de quem fez'));
+      ot.appendChild(oline);
+      oli.appendChild(ot);
+      els.pPeople.appendChild(oli);
+    }
+  }
+  function renderMine(p, c, markOK) {
+    var d = gState.dom;
+    var lines = [];
+    if (!markOK && p.members.indexOf(me.uid) !== -1) {
+      lines.push([{ b: 'Você só acompanha esta meta.' }, ' Dá para ver tudo, mas quem marca os depósitos são os outros participantes.']);
+    }
+    var q = p.quotas[me.uid] || 0;
+    if (q && p.members.length > 1) {
+      var mineRow = c.rows.filter(function (r) { return r.uid === me.uid; })[0];
+      var got = mineRow ? mineRow.total : 0;
+      if (got >= q) lines.push(['Sua cota: ', { b: gMoney(q) }, '. Você já guardou ' + gMoney(got) + ' e cumpriu a sua parte!']);
+      else lines.push(['Sua cota: ', { b: gMoney(q) }, '. Você já guardou ' + gMoney(got) + ', faltam ', { b: gMoney(q - got) }, '.']);
+    }
+    d.mine.hidden = !lines.length;
+    d.mine.textContent = '';
+    lines.forEach(function (l) { var pe = document.createElement('p'); rich(pe, l); d.mine.appendChild(pe); });
+  }
+  function renderOwnerPanel(p) {
+    var d = gState.dom;
+    var others = p.members.filter(function (u) { return u !== me.uid; });
+    if (gState.transfer === p.id && others.indexOf(gState.transferTo) === -1) gState.transferTo = others[0] || '';
+    var sig = JSON.stringify([p.id, p.members, p.owner, p.roles, p.quotas, sumOf(p.values), p.members.map(gName), gState.transfer === p.id, gState.transferTo]);
+    if (sig === gState.ownerSig) return;
+    var act = document.activeElement;
+    if (act && d.owner.contains(act) && (act.tagName === 'INPUT' || act.tagName === 'SELECT')) { gState.ownerDirty = true; return; }
+    var focusKey = act && d.owner.contains(act) ? act.getAttribute('data-gk') : '';
+    gState.ownerSig = sig;
+    gState.ownerDirty = false;
+    d.owner.textContent = '';
+
+    // papéis
+    var s1 = gEl('div', 'g-sec');
+    s1.appendChild(gEl('p', 'opt-label', 'Quem pode marcar'));
+    s1.appendChild(gEl('p', 'g-help', 'Quem só acompanha vê a meta e os depósitos, mas não marca quadradinhos.'));
+    others.forEach(function (u) {
+      var row = gEl('div', 'g-role-row');
+      var nmId = 'g-rn-' + u;
+      var nm = gEl('span', 'g-role-name', gName(u));
+      nm.id = nmId;
+      row.appendChild(nm);
+      var seg = gEl('div', 'seg');
+      seg.setAttribute('role', 'group');
+      seg.setAttribute('aria-labelledby', nmId);
+      var view = p.roles[u] === 'view';
+      seg.appendChild(gBtn('', 'Pode marcar', { 'data-g': 'role', 'data-uid': u, 'data-v': 'mark', 'data-gk': 'role:' + u + ':mark', 'aria-pressed': view ? 'false' : 'true' }));
+      seg.appendChild(gBtn('', 'Só acompanha', { 'data-g': 'role', 'data-uid': u, 'data-v': 'view', 'data-gk': 'role:' + u + ':view', 'aria-pressed': view ? 'true' : 'false' }));
+      row.appendChild(seg);
+      s1.appendChild(row);
+    });
+    d.owner.appendChild(s1);
+
+    // cotas
+    var s2 = gEl('div', 'g-sec');
+    var on = gQuotasOn(p);
+    var head = gEl('div', 'g-switch-row');
+    var lab = gEl('span', 'opt-label', 'Dividir em cotas');
+    lab.id = 'g-q-label';
+    head.appendChild(lab);
+    head.appendChild(gBtn('g-switch', '', { 'role': 'switch', 'aria-checked': on ? 'true' : 'false', 'aria-labelledby': 'g-q-label', 'data-g': 'quotas', 'data-gk': 'quotas' }));
+    s2.appendChild(head);
+    s2.appendChild(gEl('p', 'g-help', on
+      ? 'Cada pessoa vê a própria cota e quanto falta. Ajuste os valores se quiser.'
+      : 'Divide o valor da meta entre as pessoas. Cada uma vê a própria parte e quanto falta.'));
+    if (on) {
+      p.members.forEach(function (u) {
+        var row = gEl('label', 'g-q-row');
+        row.appendChild(gEl('span', '', gName(u) + (u === me.uid ? ' (você)' : '')));
+        var inp = document.createElement('input');
+        inp.type = 'text';
+        inp.inputMode = 'decimal';
+        inp.autocomplete = 'off';
+        inp.value = gInput(p.quotas[u] || 0);
+        inp.placeholder = 'sem cota';
+        inp.setAttribute('data-g', 'quota');
+        inp.setAttribute('data-uid', u);
+        inp.setAttribute('data-gk', 'quota:' + u);
+        inp.setAttribute('aria-label', 'Cota de ' + gName(u) + ', em reais');
+        row.appendChild(inp);
+        s2.appendChild(row);
+      });
+      var goal = sumOf(p.values);
+      var sum = groupQuotaSum(p);
+      if (Math.abs(sum - goal) >= 0.01) {
+        s2.appendChild(gEl('p', 'g-warn', 'As cotas somam ' + gMoney(sum) + ', e a meta é de ' + gMoney(goal) + '. ' +
+          (sum < goal ? 'Faltam ' + gMoney(goal - sum) + ' para fechar o valor.' : 'Passam ' + gMoney(sum - goal) + ' do valor.')));
+      } else {
+        s2.appendChild(gEl('p', 'g-sum-ok', 'As cotas somam exatamente o valor da meta.'));
+      }
+      s2.appendChild(gBtn('link', 'Dividir igualmente de novo', { 'data-g': 'split', 'data-gk': 'split' }));
+    }
+    d.owner.appendChild(s2);
+
+    // passar a meta
+    var s3 = gEl('div', 'g-sec');
+    s3.appendChild(gEl('p', 'opt-label', 'Passar a meta'));
+    s3.appendChild(gEl('p', 'g-help', 'Escolha outra pessoa para ser a responsável por esta meta.'));
+    if (gState.transfer !== p.id) {
+      s3.appendChild(gBtn('btn-ghost', 'Passar a meta para outra pessoa', { 'data-g': 'transfer', 'data-gk': 'transfer' }));
+    } else {
+      var box = gEl('div', 'g-transfer');
+      var fl = gEl('label', 'field', 'Nova pessoa responsável');
+      var sel = document.createElement('select');
+      sel.setAttribute('data-g', 'to');
+      sel.setAttribute('data-gk', 'to');
+      others.forEach(function (u) {
+        var o = document.createElement('option');
+        o.value = u;
+        o.textContent = gName(u);
+        if (u === gState.transferTo) o.selected = true;
+        sel.appendChild(o);
+      });
+      fl.appendChild(sel);
+      box.appendChild(fl);
+      var ct = gEl('p', 'confirm-text', gTransferText(p, gState.transferTo));
+      ct.setAttribute('data-g', 'transfer-text');
+      box.appendChild(ct);
+      var r = gEl('div', 'row');
+      r.appendChild(gBtn('btn-ghost btn-danger', 'Passar a meta', { 'data-g': 'transfer-yes', 'data-gk': 'transfer-yes' }));
+      r.appendChild(gBtn('btn-ghost', 'Cancelar', { 'data-g': 'transfer-no', 'data-gk': 'transfer-no' }));
+      box.appendChild(r);
+      s3.appendChild(box);
+    }
+    d.owner.appendChild(s3);
+    if (focusKey) {
+      var f = d.owner.querySelector('[data-gk="' + focusKey + '"]');
+      if (f) { try { f.focus({ preventScroll: true }); } catch (e) { /* sem foco */ } }
+    }
+  }
+  function gTransferText(p, uid) {
+    var nm = gName(uid);
+    return 'Passar “' + p.name + '” para ' + nm + '? ' + nm + ' passa a ser a pessoa responsável: convida e remove pessoas, ' +
+      'decide quem marca, divide as cotas e pode excluir a meta. Você continua participando, mas deixa de fazer essas coisas.';
+  }
+  function renderInvites(p, owner) {
+    var d = gState.dom;
+    d.inv.hidden = !owner;
+    if (!owner) return;
+    var st = gState.inv[p.id];
+    if (!st) { gLoadInvites(); st = gState.inv[p.id] || { list: [], loading: true, err: '' }; }
+    d.inv.textContent = '';
+    var now = Date.now();
+    var list = st.list.filter(function (i) { return i.exp > now; });
+    if (st.err) { d.inv.appendChild(gEl('p', 'g-empty', st.err)); return; }
+    if (st.loading && !list.length) return;
+    if (!list.length) { d.inv.hidden = true; return; }
+    d.inv.appendChild(gEl('p', 'opt-label', list.length === 1 ? 'Convite ativo' : 'Convites ativos'));
+    var ul = gEl('ul', 'g-inv-list');
+    list.forEach(function (i) {
+      var li = gEl('li');
+      var tx = gEl('span', 'g-inv-txt', i.oneUse ? 'Link de uso único' : 'Link para várias pessoas');
+      tx.appendChild(gEl('span', '', 'Vale até ' + dateBR(i.exp) + ' · termina em “' + i.code.slice(-4) + '”'));
+      li.appendChild(tx);
+      li.appendChild(gBtn('link', 'Cancelar', { 'data-g': 'cancel', 'data-code': i.code, 'aria-label': 'Cancelar o convite que termina em ' + i.code.slice(-4) }));
+      ul.appendChild(li);
+    });
+    d.inv.appendChild(ul);
+  }
+
+  /* ---- toques ---- */
+  function gBind(d) {
+    d.owner.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-g]') : null;
+      var p = current();
+      if (!b || !p || !isOwner(p)) return;
+      if (b.tagName !== 'BUTTON') return;
+      if (!canEdit()) { toast(blockedMessage()); return; }
+      var g = b.getAttribute('data-g');
+      if (g === 'role') setRole(p, b.getAttribute('data-uid'), b.getAttribute('data-v') === 'view');
+      else if (g === 'quotas') setQuotasOn(p, !gQuotasOn(p));
+      else if (g === 'split') {
+        p.quotas = groupSplit(sumOf(p.values), p.members);
+        render();
+        toast('Cotas divididas igualmente.');
+        gUpdate(p.id, ['quotas', JSON.parse(JSON.stringify(p.quotas))], 'Não deu para dividir as cotas agora.');
+      } else if (g === 'transfer') {
+        gState.transfer = p.id;
+        gState.transferTo = '';
+        render();
+        var sel = d.owner.querySelector('[data-g="to"]');
+        if (sel) { try { sel.focus(); } catch (err) { /* sem foco */ } }
+      } else if (g === 'transfer-no') {
+        gState.transfer = '';
+        render();
+        var tb = d.owner.querySelector('[data-g="transfer"]');
+        if (tb) { try { tb.focus(); } catch (err) { /* sem foco */ } }
+      } else if (g === 'transfer-yes') {
+        var to = gState.transferTo || (d.owner.querySelector('[data-g="to"]') || {}).value;
+        if (to) transferMeta(p, to);
+      }
+    });
+    d.owner.addEventListener('change', function (e) {
+      var t = e.target;
+      var p = current();
+      if (!t || !p || !isOwner(p)) return;
+      var g = t.getAttribute('data-g');
+      if (g === 'to') {
+        gState.transferTo = t.value;
+        var ct = d.owner.querySelector('[data-g="transfer-text"]');
+        if (ct) ct.textContent = gTransferText(p, t.value);
+      } else if (g === 'quota') {
+        if (!canEdit()) { toast(blockedMessage()); t.value = gInput(p.quotas[t.getAttribute('data-uid')] || 0); return; }
+        var v = gParseMoney(t.value);
+        if (!isFinite(v) || v < 0 || v > 1000000) {
+          toast('Digite um valor em reais, por exemplo 250 ou 250,50.');
+          t.value = gInput(p.quotas[t.getAttribute('data-uid')] || 0);
+          return;
+        }
+        gState.ownerSig = '';
+        try { t.blur(); } catch (err) { /* segue */ }
+        setQuota(p, t.getAttribute('data-uid'), v);
+      }
+    });
+    d.owner.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target && e.target.getAttribute('data-g') === 'quota') { try { e.target.blur(); } catch (err) { /* segue */ } }
+    });
+    d.owner.addEventListener('focusout', function () {
+      setTimeout(function () {
+        if (gState.ownerDirty && !d.owner.contains(document.activeElement)) { gState.ownerSig = ''; render(); }
+      }, 0);
+    });
+    d.oneInput.addEventListener('change', function () {
+      gState.oneUse = d.oneInput.checked;
+      // se o link já está aberto, troca pelo link do tipo escolhido
+      if (!els.inviteBox.hidden) { els.inviteBox.hidden = true; els.inviteBtn.click(); }
+    });
+    d.inv.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-g="cancel"]') : null;
+      var p = current();
+      if (!b || !p || !isOwner(p)) return;
+      if (!canEdit()) { toast(blockedMessage()); return; }
+      cancelInvite(p, b.getAttribute('data-code'));
+    });
+    // depois do clique original em “Convidar por link”: ajusta o texto de ajuda ao tipo do convite
+    els.inviteBtn.addEventListener('click', function () {
+      var help = els.inviteBox.querySelector('.invite-help');
+      if (!help || els.inviteBox.hidden) return;
+      help.textContent = gState.oneUse
+        ? 'Mande este link para a pessoa que você quer chamar. Ele vale por ' + INVITE_DAYS + ' dias e serve para uma pessoa só: quando ela entrar, o link deixa de funcionar.'
+        : 'Mande este link para quem você quer chamar. Ele vale por ' + INVITE_DAYS + ' dias, e quem entrar por ele passa a ver e marcar esta meta.';
+    });
+    // ao abrir “Ajustes da meta”, atualiza a lista de convites
+    var panel = byId('settings-project');
+    if (panel) panel.addEventListener('toggle', function () { if (panel.open && fb && me) { var p = current(); if (p && isOwner(p)) gLoadInvites(); } });
+  }
+  /* ===== FRENTE 4: GRUPOS (fim) ===== */
+
+  if (EMU && mode === 'cloud') {
+    var emuBar = document.createElement('p');
+    emuBar.className = 'emu-bar';
+    emuBar.setAttribute('role', 'status');
+    emuBar.textContent = 'Modo de teste: Firebase Emulator, sem tocar nas metas de verdade';
+    document.body.insertBefore(emuBar, document.body.firstChild);
+  }
   if (mode === 'cloud') startCloud();
   else startLocal();
 })();

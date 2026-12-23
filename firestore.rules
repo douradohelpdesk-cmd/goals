@@ -1,6 +1,11 @@
 rules_version = '2';
+// Regras do Firestore do Goals (versão 3.7).
+// Continuam aceitando as gravações do app 3.2 publicado.
+// Os e-mails de emailsAntigos() são exemplos: os reais ficam só nas regras publicadas no console.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // ---------- Funções gerais ----------
 
     // Os dois e-mails da versão 2.0: os mesmos das regras de hoje, em letras minúsculas.
     function emailsAntigos() {
@@ -9,96 +14,242 @@ service cloud.firestore {
     function logado() {
       return request.auth != null;
     }
+    function eu() {
+      return request.auth.uid;
+    }
+    function emailConfirmado() {
+      return request.auth.token.email_verified == true;
+    }
     function daVersaoAnterior() {
       return logado() && request.auth.token.email in emailsAntigos();
     }
-    function metaValida(d) {
-      return d.name is string && d.name.size() > 0 && d.name.size() <= 40
-        && d.values is list && d.values.size() > 0 && d.values.size() <= 2000
-        && d.owner is string && d.members is list && d.members.size() <= 20
-        && (!('marks' in d) || d.marks is map);
+    function metaPath(id) {
+      return /databases/$(database)/documents/metas/$(id);
     }
+    function convitePath(codigo) {
+      return /databases/$(database)/documents/convites/$(codigo);
+    }
+    // Campos que mudaram entre o documento atual e o novo.
+    function mudou() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // ---------- Formato de uma meta (item 8) ----------
+
+    function camposDaMeta() {
+      return ['v', 'name', 'goal', 'start', 'end', 'freq', 'payDay', 'values', 'marks', 'extras',
+              'owner', 'members', 'roles', 'quotas', 'archivedAt', 'deletedAt',
+              'createdAt', 'updatedAt', 'fromV2', 'lastInvite'];
+    }
+    function metaValida(d) {
+      return d.keys().hasOnly(camposDaMeta())
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 40
+        && d.values is list && d.values.size() > 0 && d.values.size() <= 2000
+        && d.owner is string
+        && d.members is list && d.members.size() <= 20
+        && (!('marks' in d) || (d.marks is map && d.marks.size() <= d.values.size()))
+        && (!('extras' in d) || (d.extras is map && d.extras.size() <= 500))
+        && (!('roles' in d) || (d.roles is map && d.roles.values().hasOnly(['view'])))
+        && (!('quotas' in d) || d.quotas is map)
+        && (!('v' in d) || d.v is int)
+        && (!('goal' in d) || d.goal is number)
+        && (!('start' in d) || d.start is string)
+        && (!('end' in d) || d.end is string)
+        && (!('freq' in d) || d.freq in ['daily', 'weekdays', 'weekly', 'monthly', 'seq'])
+        && (!('payDay' in d) || (d.payDay is int && d.payDay >= 1 && d.payDay <= 28))
+        && (!('createdAt' in d) || d.createdAt is number)
+        && (!('updatedAt' in d) || d.updatedAt is timestamp)
+        && (!('archivedAt' in d) || d.archivedAt is number)
+        && (!('deletedAt' in d) || d.deletedAt is number)
+        && (!('fromV2' in d) || d.fromV2 is bool)
+        && (!('lastInvite' in d) || d.lastInvite is string);
+    }
+
+    // ---------- Depósitos avulsos (extras) de quem marca ----------
+    // Quem marca (e não é o dono) faz uma mudança por gravação em `extras`:
+    // acrescenta um depósito seu (by == a própria pessoa) ou apaga um depósito que ela mesma lançou.
+    // Quem criou a meta pode mexer em qualquer depósito (caminho do dono).
+
+    function centavos(v) {
+      return math.abs(v * 100 - math.round(v * 100)) < 0.000001;
+    }
+    function extraNovoValido(k, x) {
+      return k.matches('^[a-z0-9]{1,24}$')
+        && x is map
+        && x.keys().hasAll(['v', 't', 'by'])
+        && x.keys().hasOnly(['v', 't', 'by', 'note'])
+        && x.v is number && x.v > 0 && x.v <= 1000000 && centavos(x.v)
+        && x.t is number
+        && x.by == eu()
+        && (!('note' in x) || (x.note is string && x.note.size() <= 60));
+    }
+    function extrasDeQuemMarca(antes, depois) {
+      let a = antes.get('extras', {});
+      let d = depois.get('extras', {});
+      let dif = d.diff(a);
+      return dif.affectedKeys().size() == 0
+        || (dif.affectedKeys().size() == 1 && dif.addedKeys().size() == 1
+            && extraNovoValido(d.keys().removeAll(a.keys())[0], d[d.keys().removeAll(a.keys())[0]]))
+        || (dif.affectedKeys().size() == 1 && dif.removedKeys().size() == 1
+            && a[a.keys().removeAll(d.keys())[0]].get('by', '') == eu());
+    }
+
+    // ---------- Convite válido para entrar numa meta (item 5) ----------
+
     function conviteValido(codigo, metaId, dono) {
       return codigo is string && codigo.size() >= 20
-        && exists(/databases/$(database)/documents/convites/$(codigo))
-        && get(/databases/$(database)/documents/convites/$(codigo)).data.metaId == metaId
-        && get(/databases/$(database)/documents/convites/$(codigo)).data.owner == dono
-        && get(/databases/$(database)/documents/convites/$(codigo)).data.expiresAt > request.time.toMillis();
+        && exists(convitePath(codigo))
+        && get(convitePath(codigo)).data.metaId == metaId
+        && get(convitePath(codigo)).data.owner == dono
+        && get(convitePath(codigo)).data.expiresAt > request.time.toMillis()
+        // convite de uso único: apagado na mesma gravação em lote em que a pessoa entra
+        && (get(convitePath(codigo)).data.get('oneUse', false) != true || !existsAfter(convitePath(codigo)));
     }
 
-    // Metas: cada pessoa lê e altera só as metas de que participa.
+    // ---------- Caminhos de alteração de uma meta ----------
+
+    // Item 3: quem participa e pode marcar (não é “só acompanha”).
+    function alteracaoDeQuemMarca() {
+      return eu() in resource.data.members
+        && resource.data.get('roles', {}).get(eu(), '') != 'view'
+        && !('deletedAt' in resource.data)
+        && mudou().hasOnly(['name', 'marks', 'extras', 'updatedAt', 'v'])
+        && metaValida(request.resource.data)
+        && extrasDeQuemMarca(resource.data, request.resource.data);
+    }
+
+    // Item 4: quem criou a meta.
+    function alteracaoDoDono() {
+      let novo = request.resource.data;
+      let papeis = novo.get('roles', {}).diff(resource.data.get('roles', {}));
+      let cotas = novo.get('quotas', {}).diff(resource.data.get('quotas', {}));
+      return eu() == resource.data.owner
+        && metaValida(novo)
+        // o dono continua o mesmo ou passa a ser alguém que está na meta
+        && novo.owner in novo.members
+        // participantes só saem, nunca entram por aqui
+        && resource.data.members.toSet().hasAll(novo.members)
+        // papéis e cotas só para quem está na meta; quem é dono nunca é “só acompanha”
+        && papeis.addedKeys().union(papeis.changedKeys()).hasOnly(novo.members)
+        && cotas.addedKeys().union(cotas.changedKeys()).hasOnly(novo.members)
+        && !(novo.owner in novo.get('roles', {}));
+    }
+
+    // Item 5: entrar na meta com um convite válido dela, com e-mail confirmado.
+    function entradaPorConvite(metaId) {
+      let novo = request.resource.data;
+      return emailConfirmado()
+        && !('deletedAt' in resource.data)
+        && mudou().hasOnly(['members', 'lastInvite'])
+        && novo.members is list
+        && novo.members.toSet().hasAll(resource.data.members)
+        && novo.members.toSet().difference(resource.data.members.toSet()).hasOnly([eu()])
+        && novo.members.size() <= resource.data.members.size() + 1
+        && novo.members.size() <= 20
+        && conviteValido(novo.get('lastInvite', ''), metaId, resource.data.owner);
+    }
+
+    // Item 6: quem participa (e não é dono) sai sozinho, podendo limpar o próprio papel e a própria cota.
+    function saida() {
+      let novo = request.resource.data;
+      let papeis = novo.get('roles', {}).diff(resource.data.get('roles', {}));
+      let cotas = novo.get('quotas', {}).diff(resource.data.get('quotas', {}));
+      return eu() != resource.data.owner
+        && eu() in resource.data.members
+        && mudou().hasOnly(['members', 'roles', 'quotas', 'updatedAt'])
+        && novo.members is list
+        && resource.data.members.toSet().hasAll(novo.members)
+        && resource.data.members.toSet().difference(novo.members.toSet()).hasOnly([eu()])
+        && papeis.addedKeys().size() == 0 && papeis.changedKeys().size() == 0 && papeis.removedKeys().hasOnly([eu()])
+        && cotas.addedKeys().size() == 0 && cotas.changedKeys().size() == 0 && cotas.removedKeys().hasOnly([eu()]);
+    }
+
+    // Metas trazidas da versão 2.0: a outra pessoa da lista antiga se junta à meta.
+    function entradaDaVersaoAnterior() {
+      return daVersaoAnterior()
+        && resource.data.get('fromV2', false) == true
+        && mudou().hasOnly(['members'])
+        && request.resource.data.members.toSet().hasAll(resource.data.members)
+        && request.resource.data.members.toSet().difference(resource.data.members.toSet()).hasOnly([eu()])
+        && request.resource.data.members.size() <= 20;
+    }
+
+    // ---------- Metas ----------
     match /metas/{metaId} {
-      allow read: if logado() && request.auth.uid in resource.data.members;
+      // Item 1: só quem participa lê (a consulta usa where('members', 'array-contains', uid)).
+      allow read: if logado() && eu() in resource.data.members;
+
+      // Item 2: quem cria é o dono e o único participante; sem papéis, cotas e lixeira.
       allow create: if logado()
-        && request.resource.data.owner == request.auth.uid
-        && request.resource.data.members == [request.auth.uid]
+        && request.resource.data.owner == eu()
+        && request.resource.data.members == [eu()]
+        && request.resource.data.keys().hasAll(['v', 'name', 'goal', 'start', 'end', 'freq', 'values', 'marks', 'createdAt', 'owner', 'members'])
+        && !('roles' in request.resource.data)
+        && !('quotas' in request.resource.data)
+        && !('deletedAt' in request.resource.data)
+        && !('lastInvite' in request.resource.data)
         && metaValida(request.resource.data);
+
       allow update: if logado() && (
-        // quem participa marca, desmarca e renomeia, sem mudar dono nem participantes
-        (request.auth.uid in resource.data.members
-          && request.resource.data.owner == resource.data.owner
-          && request.resource.data.members == resource.data.members
-          && metaValida(request.resource.data))
-        ||
-        // entrar na meta com um convite válido dela (só a própria pessoa)
-        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'lastInvite'])
-          && request.resource.data.members.toSet().hasAll(resource.data.members)
-          && request.resource.data.members.toSet().difference(resource.data.members.toSet()).hasOnly([request.auth.uid])
-          && request.resource.data.members.size() <= 20
-          && conviteValido(request.resource.data.get('lastInvite', ''), metaId, resource.data.owner))
-        ||
-        // quem criou remove pessoas, sem colocar ninguém
-        (request.auth.uid == resource.data.owner
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
-          && resource.data.members.toSet().hasAll(request.resource.data.members)
-          && request.auth.uid in request.resource.data.members)
-        ||
-        // quem participa sai sozinho
-        (request.auth.uid != resource.data.owner
-          && request.auth.uid in resource.data.members
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
-          && resource.data.members.toSet().hasAll(request.resource.data.members)
-          && resource.data.members.toSet().difference(request.resource.data.members.toSet()).hasOnly([request.auth.uid]))
-        ||
-        // metas trazidas da versão 2.0
-        (daVersaoAnterior()
-          && resource.data.get('fromV2', false) == true
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
-          && request.resource.data.members.toSet().hasAll(resource.data.members)
-          && request.resource.data.members.toSet().difference(resource.data.members.toSet()).hasOnly([request.auth.uid]))
+        alteracaoDoDono()
+        || alteracaoDeQuemMarca()
+        || entradaPorConvite(metaId)
+        || saida()
+        || entradaDaVersaoAnterior()
       );
-      allow delete: if logado() && request.auth.uid == resource.data.owner;
+
+      // Item 7: só quem criou exclui.
+      allow delete: if logado() && eu() == resource.data.owner;
     }
 
-    // Convites: quem tem o link lê; só quem criou a meta cria convite dela, com validade de até 8 dias.
+    // ---------- Convites (item 9) ----------
     match /convites/{codigo} {
+      // quem tem o link lê o convite pelo código
       allow get: if logado();
-      allow list: if false;
+      // listar: só os próprios (consulta com where('owner', '==', uid))
+      allow list: if logado() && resource.data.owner == eu();
+      // criar: só quem é dono da meta, código de pelo menos 20 caracteres, validade de até 8 dias
       allow create: if logado() && codigo.size() >= 20
-        && request.resource.data.keys().hasOnly(['metaId', 'owner', 'metaName', 'ownerName', 'createdAt', 'expiresAt'])
-        && request.resource.data.owner == request.auth.uid
-        && get(/databases/$(database)/documents/metas/$(request.resource.data.metaId)).data.owner == request.auth.uid
+        && request.resource.data.keys().hasAll(['metaId', 'owner', 'metaName', 'ownerName', 'createdAt', 'expiresAt'])
+        && request.resource.data.keys().hasOnly(['metaId', 'owner', 'metaName', 'ownerName', 'createdAt', 'expiresAt', 'oneUse'])
+        && request.resource.data.owner == eu()
+        && request.resource.data.metaId is string
+        && get(metaPath(request.resource.data.metaId)).data.owner == eu()
         && request.resource.data.metaName is string && request.resource.data.metaName.size() <= 40
         && request.resource.data.ownerName is string && request.resource.data.ownerName.size() <= 30
+        && request.resource.data.createdAt is number
         && request.resource.data.expiresAt is int
-        && request.resource.data.expiresAt <= request.time.toMillis() + 691200000;
+        && request.resource.data.expiresAt > request.time.toMillis()
+        && request.resource.data.expiresAt <= request.time.toMillis() + 691200000
+        && (!('oneUse' in request.resource.data) || request.resource.data.oneUse is bool);
       allow update: if false;
-      allow delete: if logado() && resource.data.owner == request.auth.uid;
+      // apagar: quem criou o convite, quem é dono da meta hoje,
+      // ou quem acabou de entrar na meta com este convite de uso único (na mesma gravação em lote)
+      allow delete: if logado() && (
+        resource.data.owner == eu()
+        || get(metaPath(resource.data.metaId)).data.owner == eu()
+        || (resource.data.get('oneUse', false) == true
+            && !(eu() in get(metaPath(resource.data.metaId)).data.members)
+            && eu() in getAfter(metaPath(resource.data.metaId)).data.members
+            && getAfter(metaPath(resource.data.metaId)).data.get('lastInvite', '') == codigo)
+      );
     }
 
-    // Perfis: quem está logado lê um perfil pelo código; cada pessoa só altera o próprio.
+    // ---------- Perfis (item 10) ----------
     match /usuarios/{uid} {
       allow get: if logado();
       allow list: if false;
-      allow create, update: if logado() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'updatedAt'])
-        && request.resource.data.name is string
-        && request.resource.data.name.size() > 0
-        && request.resource.data.name.size() <= 30;
-      allow delete: if logado() && request.auth.uid == uid;
+      allow create, update: if logado() && eu() == uid
+        && request.resource.data.keys().hasOnly(['name', 'updatedAt', 'welcomeDone'])
+        && (!('name' in request.resource.data)
+            || (request.resource.data.name is string
+                && request.resource.data.name.size() > 0
+                && request.resource.data.name.size() <= 30))
+        && (!('welcomeDone' in request.resource.data) || request.resource.data.welcomeDone is bool);
+      allow delete: if logado() && eu() == uid;
     }
 
-    // Dados da versão 2.0: continuam só para os dois e-mails antigos.
+    // ---------- Dados da versão 2.0 (item 11): só para os dois e-mails antigos ----------
     match /desafios/{id} {
       allow read, write: if daVersaoAnterior();
     }

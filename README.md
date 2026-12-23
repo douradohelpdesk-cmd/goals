@@ -13,4 +13,4 @@ Metas de depósito com quadradinhos, para usar sozinho ou junto com outras pesso
 
 As metas ficam no Firebase (projeto desafio-2027), protegidas pelo login e pelas regras do Firestore. Nada é salvo no GitHub.
 
-O que mudou em cada versão está em HISTORICO.md.
+A política de privacidade e os termos de uso estão em privacidade.html. O que mudou em cada versão está em HISTORICO.md.

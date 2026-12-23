@@ -1,5 +1,40 @@
 # Histórico de versões do Goals
 
+## 3.7 (23/12/2026)
+
+Esta versão junta tudo o que estava planejado da 3.3 à 3.7.
+
+**Segurança e conta**
+- Regras novas do Firestore, que conferem quem pode fazer o quê em cada meta e o formato dos dados.
+- Entrar numa meta por convite exige e-mail confirmado, com botões para reenviar a confirmação e para avisar que já confirmou.
+- Excluir conta nos Ajustes: apaga as metas só suas, passa as metas compartilhadas para outra pessoa, sai das outras e apaga o perfil, os convites e a conta.
+- Página de privacidade e termos de uso, com link na tela de entrada e nos Ajustes.
+- Código pronto para o App Check (falta só a chave).
+
+**Controle da meta**
+- Ajustar valor, data final, frequência e dia do depósito, mantendo os quadradinhos marcados.
+- Depósito avulso, com observação, que entra no total.
+- Histórico de depósitos, com filtro por pessoa nas metas compartilhadas.
+- Comemoração quando a meta é concluída, selo “Concluída” e metas arquivadas.
+- Lixeira: a meta excluída fica 30 dias e pode ser restaurada.
+- Lembrete na agenda do celular, num arquivo que repete conforme a frequência.
+
+**Grupos**
+- Quanto cada pessoa guardou, com porcentagem e barra dividida por cores.
+- Quem criou escolhe quem “Pode marcar” e quem “Só acompanha”.
+- Cotas por pessoa, divididas igualmente ou ajustadas uma a uma.
+- Lista dos convites ativos, com cancelar, e convite de uso único.
+- Passar a meta para outra pessoa.
+
+**Primeiros passos**
+- Boas-vindas em três telas depois do cadastro.
+- Modelos prontos de meta e sugestão de primeira meta na tela inicial vazia.
+- Revisão de acessibilidade: nomes para leitor de tela, foco visível e contraste.
+
+**Outros**
+- O topo da meta passou a mostrar “Meta de R$ …”, sem o cadeado, porque agora a meta pode ser ajustada.
+- Modo de testes com o Firebase Emulator (só em localhost, com `?emu=1`).
+
 ## 3.2 (25/11/2026)
 
 - Nova frequência “Todo mês”: um depósito por mês, no dia escolhido (do dia 1 ao 28), como o dia do salário.

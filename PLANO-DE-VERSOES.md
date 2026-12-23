@@ -1,6 +1,6 @@
 # Plano de versões do Goals
 
-Este é o mapa do app até ele ficar completo. Cada versão é pequena o bastante para ser feita, testada e publicada numa sessão de trabalho. A ordem pode mudar, mas a 3.3 vem primeiro porque o cadastro já está aberto para qualquer pessoa.
+Este é o mapa do app até ele ficar completo. Cada versão é pequena o bastante para ser feita, testada e publicada numa sessão de trabalho. A ordem pode mudar.
 
 ## O que é o app “100%”
 
@@ -22,58 +22,16 @@ O app está completo quando todos estes pontos forem verdade:
 | 3.0 | Cadastro pelo app, metas com dono e participantes, migração da 2.0 |
 | 3.1 | Convite por link, tela de entrada nova, logo indicando a conexão |
 | 3.2 | Frequência “Todo mês” com dia do depósito |
+| 3.7 | Tudo da 3.3 à 3.7 numa versão só: regras novas, convite só com e-mail confirmado, excluir conta, privacidade e termos, ajustar a meta, depósito avulso, histórico, metas concluídas e arquivadas, lixeira, lembrete na agenda, contribuição de cada pessoa, papéis, cotas, gerenciar convites, passar a meta, boas-vindas, modelos prontos e acessibilidade |
 
 ## Próximas versões
 
-### 3.3 Base segura
+### Pendências que sobraram da 3.3 a 3.7
 
-**Objetivo:** deixar o app seguro e correto com a lei antes de crescer.
-
-- Modo de teste ligado ao Firebase Emulator, só quando o app roda em localhost, com testes automáticos das regras do Firestore.
-- Excluir conta e todos os dados: metas criadas pela pessoa, saída das metas compartilhadas, perfil e convites.
-- Política de privacidade e termos de uso, numa página do próprio site, com link na tela de entrada.
-- Aceitar convite só depois de confirmar o e-mail.
-- Regras do Firestore conferindo o formato das marcações e limitando tamanhos.
-- App Check com reCAPTCHA e chave do Firebase limitada ao endereço do site.
-- Encerrar a migração da 2.0: depois de confirmar que os dois e-mails antigos já migraram, apagar a coleção `desafios`, tirar os e-mails das regras e remover o código de migração.
-
-**Pronto quando:** os testes das regras passam no emulador e uma conta de teste é excluída sem deixar nenhum dado para trás.
-
-### 3.4 Controle da meta
-
-**Objetivo:** dar flexibilidade a quem já usa o app no dia a dia.
-
-- Ajustar a meta (valor, prazo, frequência e dia do depósito), recalculando só os quadradinhos que faltam e mantendo os marcados.
-- Depósito avulso, fora dos quadradinhos, que entra no total.
-- Histórico de depósitos: quem marcou, quando e quanto, com filtro por pessoa.
-- Meta concluída com comemoração e uma área de metas arquivadas.
-- Lixeira: uma meta excluída pode ser recuperada por 30 dias.
-
-### 3.5 Lembretes
-
-**Objetivo:** ajudar a pessoa a não esquecer o depósito.
-
-- **3.5a:** lembrete na agenda do celular, com um arquivo de calendário que repete no dia do depósito. Não tem custo nem precisa de servidor.
-- **3.5b:** notificações no celular. Exige Cloud Functions, que só funcionam no plano Blaze do Firebase (pago conforme o uso). Decidir antes de começar.
-
-### 3.6 Grupos de verdade
-
-**Objetivo:** atender famílias e grupos de amigos.
-
-- Contribuição de cada pessoa, em valor e em porcentagem.
-- Papéis: quem criou, quem pode marcar e quem só acompanha.
-- Meta por cotas: cada participante tem a sua parte, e o app mostra quem já completou.
-- Gerenciar convites: ver os ativos, cancelar e limitar a um uso.
-- Passar a meta para outra pessoa.
-
-### 3.7 Primeiros passos
-
-**Objetivo:** fazer quem acabou de chegar criar a primeira meta sozinho.
-
-- Modelos prontos: reserva de emergência, viagem, presente e quitar dívida.
-- Boas-vindas em três telas curtas, depois do cadastro.
-- Tela inicial vazia com sugestão de primeira meta.
-- Revisão de acessibilidade com leitor de tela e teclado.
+- **App Check:** o código está pronto. Falta criar a chave do reCAPTCHA v3 no console do Firebase, colocar a chave em `appCheckKey` no `app-config` do `index.html` e, depois de alguns dias em modo de monitoramento, ativar a exigência.
+- **Chave do Firebase limitada ao endereço do site:** no Google Cloud, em Credenciais, restringir a chave da Web aos endereços `douradohelpdesk-cmd.github.io`, `desafio-2027.firebaseapp.com` e `desafio-2027.web.app`.
+- **Fim da migração da 2.0:** depois de confirmar que os dois e-mails antigos já entraram na 3.x, apagar a coleção `desafios`, tirar os e-mails das regras e remover o código de migração.
+- **Notificações no celular (3.5b):** exigem Cloud Functions e o plano Blaze do Firebase.
 
 ### 4.0 Profissional
 
