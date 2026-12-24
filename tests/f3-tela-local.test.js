@@ -64,10 +64,10 @@ async function run(dark) {
   assert.strictEqual(ex[0].v, 12.5);
   assert.strictEqual(ex[0].note, 'troco do mercado');
   const savedTiles = sum(markedVals);
-  // total da tela inclui o avulso (arredondado em reais no topo)
+  // total da tela inclui o avulso, com os centavos
   const totalTxt = await txt(page, '#total');
-  assert.ok(totalTxt.replace(/\D/g, '') === String(Math.round(savedTiles + 12.5)), totalTxt + ' vs ' + (savedTiles + 12.5));
-  assert.strictEqual((await txt(page, '#s1-value')).replace(/\D/g, ''), String(Math.round(savedTiles + 12.5)), 'Em <mês> inclui o avulso');
+  assert.ok(totalTxt.replace(/\D/g, '') === (savedTiles + 12.5).toFixed(2).replace('.', ''), totalTxt + ' vs ' + (savedTiles + 12.5));
+  assert.strictEqual((await txt(page, '#s1-value')).replace(/\D/g, ''), (savedTiles + 12.5).toFixed(2).replace('.', ''), 'Em <mês> inclui o avulso');
 
   // --- histórico ---
   await page.click('#f3-history-btn');
@@ -141,6 +141,7 @@ async function run(dark) {
   await shot(page, 'concluida' + sfx);
   // desmarcar e marcar de novo: não comemora outra vez; recarregar também não
   await page.click('#grid .tile >> nth=0');
+  await page.waitForTimeout(600); // dois toques seguidos no mesmo lugar contam como toque duplo (ignorado)
   await page.click('#grid .tile >> nth=0');
   await page.waitForTimeout(200);
   assert.ok(await page.isHidden('#f3-party'));

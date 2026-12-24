@@ -416,6 +416,11 @@ h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
   .tile { font-size: 15px; }
   .stat-value { font-size: 19px; }
 }
+@media (max-width: 380px) {
+  .stat { padding: 12px 9px 11px; }
+  .stat-label { font-size: 12px; }
+  .stat-value { font-size: 15.5px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .tile.pop, .tile.ping { animation: none; }
   .track span, .mini, .toast, .tile { transition: none; }
@@ -781,6 +786,7 @@ h1 { overflow-wrap: anywhere; }
 .owner-note { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
 .link-on-dark { margin: 0; padding: 0; color: var(--accent); font-size: 14px; }
 .profile-verify { flex-wrap: wrap; gap: 4px 10px; }
+.verify-hint { flex-basis: 100%; font-size: 13px; opacity: .85; }
 
 /* ---------- 3.1: nome Goals como indicador de conexão ---------- */
 .sr-only {
@@ -879,6 +885,15 @@ h1 { overflow-wrap: anywhere; }
 .field select:focus { outline: none; border-color: var(--done); }
 .np-day-hint { margin: 0 2px 4px; }
 
+/* Aviso de versão nova (atualização automática) */
+.update-bar {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 80;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  max-width: 520px; margin: 0 auto; padding: 10px 10px 10px 16px;
+  border-radius: 16px; background: var(--hero); color: #fff; box-shadow: var(--shadow); font-weight: 700; font-size: 15px;
+}
+/* com a barra de versão nova na tela, os avisos sobem para não ficar escondidos atrás dela */
+body:has(#update-bar) .toast-wrap { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 /* Faixa do modo de teste (só em localhost) */
 .emu-bar { position: sticky; top: 0; z-index: 60; margin: 0; padding: 6px 12px; background: #F5C542; color: #0F3D2E; font-size: 13px; font-weight: 800; text-align: center; }
 
@@ -1171,6 +1186,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
 .g-oneuse input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--done); }
 .g-oneuse small { display: block; color: var(--muted); font-size: 13.5px; font-weight: 600; }
 .g-invites { margin: 4px 0 12px; }
+.g-full { margin: 4px 0 12px; color: var(--muted); font-size: 14.5px; font-weight: 650; }
 .g-invites .opt-label { margin-bottom: 6px; }
 .g-inv-list { margin: 0; padding: 0; list-style: none; }
 .g-inv-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
@@ -1186,6 +1202,42 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
 .g-ro .tile:not(.on) { opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .g-switch::after { transition: none; } }
 /* ===== FRENTE 4: GRUPOS (fim) ===== */
+
+/* ----- 3.8: ajustes de visual e acessibilidade ----- */
+/* Cartões do início não passam da largura da tela com nomes longos. */
+.projects { grid-template-columns: minmax(0, 1fr); }
+.pcard-name { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+/* Resumo em 3 colunas no celular: rótulo e valor quebram linha em vez de virar “Em dezem…”. */
+@media (max-width: 519px) {
+  .stats { gap: 8px; }
+  .stat { padding: 10px 10px 9px; }
+  .stat-label, .stat-value { overflow: visible; white-space: normal; text-overflow: clip; overflow-wrap: break-word; }
+  .stat-label { line-height: 1.3; }
+  .stat-value { font-size: 15.5px; line-height: 1.25; }
+}
+@media (max-width: 359px) {
+  .stat { padding: 9px 8px 8px; }
+  .stat-value { font-size: 14px; }
+}
+/* Alvos de toque de pelo menos 44 px (botões redondos, escolhas, abas, links de ação). */
+.icon-btn { width: 44px; height: 44px; }
+.mini-back { width: 44px; height: 44px; margin: -8px 0 -8px -12px; }
+.chip, .seg button, .tabs button, .f3-small, .btn-small { min-height: 44px; }
+.brand, .wordmark-sm, .back { min-height: 44px; }
+.back { padding-top: 10px; padding-bottom: 10px; margin-bottom: -4px; }
+.link { display: inline-flex; align-items: center; min-height: 44px; }
+.f3-h-del, .p-remove, .g-inv-list .link { min-height: 44px; padding-left: 4px; padding-right: 4px; }
+.legal-link a, .sheet-legal a { display: inline-block; padding: 12px 4px; }
+.g-switch::before { content: ""; position: absolute; inset: -7px -4px; }
+@media (max-width: 519px) { .grid:not([data-size]), .grid[data-size="s"] { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); } }
+@media (max-width: 359px) { .f3-actions .btn-ghost { gap: 4px; padding: 10px 6px; font-size: 14px; } .seg button { font-size: 13px; } }
+.wl-actions .btn-solid { margin-left: auto; }
+.profile-edit, .invite-link { min-height: 44px; }
+/* Botões sobre o fundo amarelo do convite com fundo de cartão, para o contorno aparecer. */
+.invite-box .btn-ghost { background: var(--card); }
+/* Anel de foco também nos campos de data, cujo foco fica nas partes internas (dia, mês, ano). */
+.field input:focus, .field input:focus-within, .field select:focus, .g-q-row input:focus { box-shadow: 0 0 0 1.5px var(--done); }
+.name-form .field input:focus { box-shadow: 0 0 0 1.5px var(--accent); }
 </style>
 </head>
 <body>
@@ -1249,7 +1301,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   var ICON_TABLE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
   var ICON_KEY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   var ICON_LOGOUT = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var APP_VERSION = '3.7';
+  var APP_VERSION = '3.8';
   var INVITE_COL = 'convites';
   var INVITE_KEY = 'goals-convite';
   var INVITE_DAYS = 7;
@@ -1286,6 +1338,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     return money(g);
   }
   function pad(x) { return (x < 10 ? '0' : '') + x; }
+  function num(x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); } // 1500 -> 1.500
   function obj(k, v) { var o = {}; o[k] = v; return o; }
   function sumOf(list) { var s = 0; for (var i = 0; i < list.length; i++) s += list[i]; return s; }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -1322,7 +1375,11 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     return out;
   }
   function parseAmount(s) {
-    var digits = String(s || '').split(',')[0].replace(/\D/g, '');
+    s = String(s || '').replace(/R\$|\s/g, '');
+    // “1500.00” ou “10.5”: ponto seguido de 1 ou 2 algarismos é a vírgula dos centavos, não o separador de milhar.
+    var dot = /^(\d+)\.\d{1,2}$/.exec(s);
+    if (dot) return parseInt(dot[1], 10);
+    var digits = s.split(',')[0].replace(/\D/g, '');
     return digits ? parseInt(digits, 10) : 0;
   }
 
@@ -1799,7 +1856,8 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
         '<p class="profile-line"><i class="pdot" id="sync-dot" aria-hidden="true"></i><span id="sync-line"></span></p>' +
         '<p class="profile-line profile-people" id="people-line" hidden></p>' +
         '<p class="profile-line profile-verify" id="verify-line" hidden><span>E-mail ainda não confirmado.</span>' +
-          '<button type="button" class="link link-on-dark" id="verify-resend">Reenviar confirmação</button></p>' +
+          '<button type="button" class="link link-on-dark" id="verify-resend">Reenviar confirmação</button>' +
+          '<span class="verify-hint" id="verify-hint"></span></p>' +
       '</div>' +
       '<h3 class="group-title">Aparência</h3>' +
       '<div class="group">' +
@@ -1824,7 +1882,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
         '<h3 class="group-title">Conta</h3>' +
         '<div class="group">' +
           '<button type="button" class="srow" id="change-pass"><span class="srow-ic">' + ICON_KEY + '</span><span class="srow-txt"><span class="srow-label">Trocar senha</span><span class="srow-sub" id="change-pass-sub">Enviamos um link para o seu e-mail</span></span></button>' +
-          '<button type="button" class="srow srow-danger" id="logout"><span class="srow-ic">' + ICON_LOGOUT + '</span><span class="srow-txt"><span class="srow-label">Sair desta conta</span><span class="srow-sub">As metas continuam salvas no Firebase</span></span></button>' +
+          '<button type="button" class="srow srow-danger" id="logout"><span class="srow-ic">' + ICON_LOGOUT + '</span><span class="srow-txt"><span class="srow-label">Sair desta conta</span><span class="srow-sub">As metas continuam salvas na sua conta</span></span></button>' +
         '</div>' +
       '</div>' +
       '<p class="sheet-note" id="save-where"></p>' +
@@ -1881,7 +1939,8 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     els.toast.textContent = msg;
     els.toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 3200);
+    // Textos longos (como os avisos de e-mail) ficam mais tempo na tela.
+    toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, Math.min(12000, Math.max(3200, String(msg).length * 70)));
   }
   function showBanner(text) {
     els.banner.textContent = text || '';
@@ -1906,7 +1965,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   function route() {
     var h = location.hash.replace(/^#/, '');
     if (h.indexOf('convite-') === 0) {
-      var code = h.slice(8).replace(/[^a-z0-9]/g, '').slice(0, 64);
+      var code = h.slice(8).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 64);
       if (code) setPendingInvite(code);
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
       h = '';
@@ -1932,6 +1991,8 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
         show('home');
       } else {
         pendingHash = '';
+        // Meta que não existe (ou de outra pessoa): volta ao início e limpa o endereço.
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* segue com o endereço antigo */ }
         show('home');
       }
     } else {
@@ -1989,23 +2050,25 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     var goals = 0;
     var perDay = 0;
     var active = 0;
+    var left0 = 0;
     list.forEach(function (p) {
       var st = stats(p);
       saved0 += st.total;
       goals += st.target;
+      left0 += st.remaining; // o que passou da meta numa não cobre o que falta em outra
       if (st.remaining > 0 && !st.ended) { perDay += st.started ? st.perDay : st.remaining / st.days; active++; }
     });
     els.homeHero.hidden = !list.length;
-    els.hKicker.textContent = list.some(isShared) ? 'Juntos, vocês já guardaram' : 'Você já guardou';
+    els.hKicker.textContent = list.length && list.every(isShared) ? 'Juntos, vocês já guardaram' : (list.some(isShared) ? 'Nas suas metas, já foram guardados' : 'Você já guardou');
     els.listTitle.hidden = !list.length;
     if (list.length) {
-      var gp = goals ? saved0 / goals * 100 : 0;
-      els.hTotal.textContent = money(saved0);
+      var gp = goals ? (goals - left0) / goals * 100 : 0;
+      els.hTotal.textContent = f3Money(saved0);
       els.hTotal.classList.toggle('long', els.hTotal.textContent.length > 10);
       els.hSub.textContent = 'em ' + list.length + (list.length === 1 ? ' meta' : ' metas') + ', de ' + money(goals) + ' no total';
       els.hFill.style.width = Math.min(100, gp).toFixed(2) + '%';
-      els.hLeft.textContent = goals > saved0 ? 'faltam ' + money(goals - saved0) : 'tudo guardado!';
-      els.hPct.textContent = saved0 > 0 && gp < 1 ? 'menos de 1%' : Math.floor(gp) + '%';
+      els.hLeft.textContent = left0 > 0 ? 'faltam ' + moneyC(left0) : 'tudo guardado!';
+      els.hPct.textContent = saved0 > 0 && gp < 1 ? 'menos de 1%' : (left0 > 0 ? Math.min(99, Math.floor(gp)) : 100) + '%';
       rich(els.hDay, active ? ['Para manter tudo em dia: ', { b: moneyC(perDay) + ' por dia' }, active > 1 ? ', somando todas.' : '.'] : ['Nenhuma meta com prazo em andamento.']);
     }
     els.projects.textContent = '';
@@ -2034,7 +2097,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       }
       var tot = document.createElement('span');
       tot.className = 'pcard-total';
-      rich(tot, [{ b: money(st.total) }, ' de ' + money(st.target)]);
+      rich(tot, [{ b: f3Money(st.total) }, ' de ' + money(st.target)]);
       var track = document.createElement('span');
       track.className = 'pcard-track';
       var fill = document.createElement('span');
@@ -2045,7 +2108,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       var f1 = document.createElement('span');
       var f2 = document.createElement('span');
       if (st.remaining <= 0) { f1.textContent = 'Meta batida!'; f2.textContent = ''; }
-      else if (st.ended) { f1.textContent = 'Prazo encerrado em ' + brDate(p.end); f2.textContent = 'faltam ' + money(st.remaining); }
+      else if (st.ended) { f1.textContent = 'Prazo encerrado em ' + brDate(p.end); f2.textContent = 'faltam ' + moneyC(st.remaining); }
       else if (!st.started) { f1.textContent = 'Começa em ' + brDate(p.start); f2.textContent = st.monthly ? moneyC(st.perMonth) + ' por mês' : moneyC(st.remaining / st.days) + ' por dia'; }
       else { f1.textContent = 'Até ' + brDate(p.end); f2.textContent = st.monthly ? moneyC(st.perMonth) + ' por mês' : moneyC(st.perDay) + ' por dia'; }
       foot.appendChild(f1);
@@ -2055,7 +2118,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       card.appendChild(tot);
       card.appendChild(track);
       card.appendChild(foot);
-      card.setAttribute('aria-label', p.name + ': ' + money(st.total) + ' de ' + money(st.target) + ', ' + f1.textContent + (f2.textContent ? ', ' + f2.textContent : ''));
+      card.setAttribute('aria-label', p.name + ': ' + f3Money(st.total) + ' de ' + money(st.target) + ', ' + f1.textContent + (f2.textContent ? ', ' + f2.textContent : ''));
       els.projects.appendChild(card);
     });
     els.emptyHome.hidden = list.length > 0 || (mode === 'cloud' && !ready);
@@ -2082,6 +2145,8 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   }
   function renderProject(p) {
     buildGrid(p);
+    // O sorteado foi marcado por outra pessoa (ou sumiu num ajuste): limpa o “Hoje: R$ X”.
+    if (pick && (p.marks[pick] || pick > p.values.length)) { pick = 0; els.drawResult.textContent = ''; setPickLabel(false); }
     var st = stats(p);
     var tiles = els.grid.children;
     for (var j = 0; j < tiles.length; j++) {
@@ -2106,8 +2171,8 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     els.totalOf.textContent = 'guardados de ' + money(st.target) + ' até ' + brDate(p.end);
     els.fill.style.width = Math.min(100, st.pct).toFixed(2) + '%';
     els.track.setAttribute('aria-valuenow', String(Math.floor(st.pct)));
-    els.count.textContent = st.count + ' de ' + st.n + ' depósitos';
-    els.left.textContent = st.remaining <= 0 ? 'meta batida!' : 'faltam ' + money(st.remaining);
+    els.count.textContent = num(st.count) + ' de ' + num(st.n) + ' depósitos';
+    els.left.textContent = st.remaining <= 0 ? 'meta batida!' : 'faltam ' + moneyC(st.remaining);
     els.miniTotal.textContent = money(st.total);
     els.miniOf.textContent = ' de ' + money(st.target);
     els.miniPct.textContent = pt;
@@ -2121,7 +2186,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     });
     els.s1Label.textContent = 'Em ' + MONTHS[now.getMonth()];
     els.s1Value.textContent = money(monthSum);
-    els.s1Sub.textContent = st.remaining <= 0 || st.ended ? 'depositados no mês' : 'ideal: ' + money(st.monthly ? st.perMonth : st.perDay * 30.44) + ' no mês';
+    els.s1Sub.textContent = st.remaining <= 0 || st.ended ? 'depositados no mês' : 'ideal: ' + money(st.monthly ? st.perMonth : (st.started ? st.perDay : st.remaining / st.days) * 30.44) + ' no mês';
 
     if (st.remaining <= 0) {
       els.s2Label.textContent = 'Cartela';
@@ -2137,6 +2202,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       els.s2Sub.textContent = 'dá para completar';
     } else {
       var diff = st.total - st.expected;
+      if (diff < 0 && diff > -0.5) diff = 0; // menos de R$ 0,50 atrás já é estar em dia (antes: “R$ 0 para entrar no ritmo”)
       els.s2Label.textContent = 'Ritmo';
       els.s2Value.textContent = diff >= 0 ? '+' + money(diff) : money(-diff);
       els.s2Sub.textContent = diff >= 0 ? 'à frente do previsto' : 'para entrar no ritmo';
@@ -2147,7 +2213,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       els.s3Sub.textContent = 'no total';
     } else if (st.ended) {
       els.s3Label.textContent = 'Faltam';
-      els.s3Value.textContent = money(st.remaining);
+      els.s3Value.textContent = moneyC(st.remaining);
       els.s3Sub.textContent = 'para fechar a meta';
     } else {
       var people = isShared(p) ? p.members.length : 1;
@@ -2167,7 +2233,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     if (document.activeElement !== els.pName) els.pName.value = p.name;
     var f = freqInfo(p.freq);
     var plan = 'Meta de ' + money(p.goal) + ', de ' + brDate(p.start) + ' a ' + brDate(p.end) + ', ' +
-      (p.freq === 'seq' ? 'com quadradinhos em sequência' : 'com ' + f.each + (p.freq === 'monthly' ? ', todo dia ' + p.payDay : '')) + ': ' + st.n + ' quadradinhos, de ' +
+      (p.freq === 'seq' ? 'com quadradinhos em sequência' : 'com ' + f.each + (p.freq === 'monthly' ? ', todo dia ' + p.payDay : '')) + ': ' + num(st.n) + ' quadradinhos, de ' +
       money(p.values[0]) + ' a ' + money(p.values[p.values.length - 1]) + '.'; // FRENTE 3: ajuste em “Ajustar valor e prazo”
     els.pPlan.textContent = plan;
     var owner = isOwner(p);
@@ -2178,7 +2244,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     var how = [
       'Cada quadradinho vale o número escrito nele, em reais. Escolha um por vez, na ordem que quiser: nos dias apertados, os pequenos; perto do pagamento, os grandes. Na dúvida, use o botão de sortear.',
       'Depositou? Toque no quadradinho para marcar. Se tocar no errado, é só tocar de novo para desmarcar.',
-      'O resumo mostra quanto precisa por dia para chegar à meta até ' + brDate(p.end) + ', recalculado a cada depósito.'
+      'O resumo mostra quanto guardar ' + (p.freq === 'monthly' ? 'por mês' : 'por dia') + ' para chegar à meta até ' + brDate(p.end) + ', recalculado a cada depósito.'
     ];
     if (isShared(p)) how.push('Nesta meta compartilhada, quando alguém marca, os outros veem na hora.');
     para(els.how, how);
@@ -2246,7 +2312,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
         ? 'Tudo é salvo sozinho, na hora, neste navegador e neste aparelho, e só se perde se os dados do navegador forem apagados. Em outro navegador ou aparelho, as metas começam do zero.'
         : 'Este navegador não está guardando as marcações. Abra o arquivo no Chrome, no Edge ou no Safari. Enquanto isso, baixe uma cópia antes de fechar, para não perder nada.';
     } else {
-      t = 'As metas ficam salvas no Firebase. Cada pessoa vê só as próprias metas e as compartilhadas com ela. Sem internet, as marcações ficam guardadas neste aparelho e sobem sozinhas quando a conexão voltar.';
+      t = 'As metas ficam salvas na sua conta, na internet. Cada pessoa vê só as próprias metas e as compartilhadas com ela. Sem internet, as marcações ficam guardadas neste aparelho e sobem sozinhas quando a conexão voltar.';
     }
     els.saveWhere.textContent = t;
     els.account.hidden = !(mode === 'cloud' && me);
@@ -2264,6 +2330,8 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       if (people.indexOf(myName) === -1) people.unshift(myName);
       els.peopleLine.hidden = true;
       els.verifyLine.hidden = !!me.verified;
+      var vh = document.getElementById('verify-hint');
+      if (vh) vh.textContent = 'Abra o link que enviamos para ' + me.email + '. Se não achar, olhe o spam ou lixo eletrônico (remetente ' + MAIL_FROM + ').';
       els.peopleLine.textContent = people.length > 1
         ? people.slice(0, -1).join(', ') + ' e ' + people[people.length - 1] + ' usam estas metas.'
         : 'Por enquanto, só você usa estas metas.';
@@ -2301,7 +2369,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       case 'saving': return ['wait', 'Salvando as últimas marcações…'];
       case 'offline': return ['wait', 'Sem internet. As marcações sobem quando a conexão voltar'];
       case 'denied': return ['bad', 'Esta conta não tem acesso às metas'];
-      case 'error': return ['bad', 'Sem conexão com o Firebase'];
+      case 'error': return ['bad', 'Não deu para conectar à sua conta'];
       case 'signed-out': return ['muted', 'Desconectado'];
       default: return ['wait', 'Conectando…'];
     }
@@ -2363,17 +2431,33 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     els.npGoals.innerHTML = PRESETS.map(function (g) {
       return '<button type="button" class="chip" data-goal="' + g + '" aria-pressed="false">' + goalLabel(g) + '</button>';
     }).join('') + '<button type="button" class="chip" data-goal="custom" aria-pressed="false">Outro valor</button>';
-    els.npEnds.innerHTML = endPresets().map(function (e) {
-      return '<button type="button" class="chip" data-end="' + e.id + '" data-date="' + ymd(e.date) + '" aria-pressed="false">' + e.label + '</button>';
-    }).join('');
+    els.npEnds.textContent = '';
+    npEndChips();
     els.npFreqs.innerHTML = FREQS.map(function (f) {
       return '<button type="button" class="chip" data-freq="' + f.id + '" aria-pressed="false">' + f.label + '</button>';
     }).join('');
+  }
+  // Atalhos de prazo do dia de hoje. Se a tela ficou aberta e virou o dia, refaz os atalhos e
+  // leva junto o prazo escolhido por atalho (“3 meses” continua sendo 3 meses a partir de hoje).
+  var npDayBuilt = '';
+  function npEndChips() {
+    var old = {};
+    Array.prototype.forEach.call(els.npEnds.children, function (b) { old[b.getAttribute('data-date')] = b.getAttribute('data-end'); });
+    var sel = old[np.end];
+    npDayBuilt = ymd(today0());
+    els.npEnd.min = npDayBuilt;
+    els.npEnd.max = ymd(addMonths(today0(), 60));
+    els.npEnds.innerHTML = endPresets().map(function (e) {
+      if (sel && e.id === sel) np.end = ymd(e.date);
+      return '<button type="button" class="chip" data-end="' + e.id + '" data-date="' + ymd(e.date) + '" aria-pressed="false">' + e.label + '</button>';
+    }).join('');
+    els.npEnd.value = np.end;
   }
   function npGoal() {
     return np.custom ? parseAmount(els.npCustom.value) : np.goal;
   }
   function npProblem() {
+    if (np.custom && /[^\d.,\s]/.test(els.npCustom.value.replace(/R\$/g, ''))) return 'Digite o valor só com números, como 2.000.';
     var g = npGoal();
     if (!g) return 'Escolha quanto quer juntar.';
     if (g < 10) return 'A meta precisa ser de pelo menos R$ 10.';
@@ -2385,6 +2469,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     return '';
   }
   function renderPreview() {
+    if (npDayBuilt !== ymd(today0())) npEndChips();
     Array.prototype.forEach.call(els.npGoals.children, function (b) {
       var v = b.getAttribute('data-goal');
       b.setAttribute('aria-pressed', (np.custom ? v === 'custom' : Number(v) === np.goal) ? 'true' : 'false');
@@ -2420,21 +2505,27 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     var n = values.length;
     var perDay = g / days;
     var lines = [];
+    // “fica 1 quadradinho de R$ 500” / “ficam 12 quadradinhos, de R$ 10 a R$ 80”
+    var squares = function (pre) {
+      var range = values[0] === values[n - 1] ? ' de ' + money(values[0]) + (n === 1 ? '' : ' cada') : ', de ' + money(values[0]) + ' a ' + money(values[n - 1]);
+      return [pre + (n === 1 ? 'fica ' : 'ficam '), { b: num(n) + (n === 1 ? ' quadradinho' : ' quadradinhos') }, range + '.'];
+    };
+    // Meta pequena para o prazo: cada quadradinho vale pelo menos R$ 1, então há menos depósitos que dias.
+    var few = np.freq !== 'seq' && n < countDeposits(np.freq, today0(), parseYMD(np.end), np.day)
+      ? ' Como cada quadradinho vale pelo menos R$ 1, a meta não dá para ' + freqInfo(np.freq).each + ' até o fim do prazo.' : '';
     if (np.freq === 'monthly') {
       var md = monthlyDates(today0(), parseYMD(np.end), np.day);
-      lines.push(['Até ' + brDate(np.end) + ', com um depósito por mês no dia ' + np.day + ', ficam ',
-        { b: n + (n === 1 ? ' quadradinho' : ' quadradinhos') }, ', de ' + money(values[0]) + ' a ' + money(values[n - 1]) + '.']);
+      lines.push(squares('Até ' + brDate(np.end) + ', com um depósito por mês no dia ' + np.day + ', ').concat(few));
       lines.push(['Para chegar a ' + money(g) + ', guarde em média ', { b: moneyC(g / n) + ' por mês' },
         '. O primeiro depósito é em ' + brDate(ymd(md[0])) + '.']);
       para(els.npPreview, lines);
       return;
     }
     if (np.freq === 'seq') {
-      lines.push(['São ', { b: n + ' quadradinhos' }, ', de ' + money(values[0]) + ' a ' + money(values[n - 1]) + ', somando ' + money(g) + '. ',
-        n > days ? 'Em ' + days + ' dias, alguns dias vão ter mais de um depósito.' : 'Em ' + days + ' dias, dá um depósito a cada ' + (Math.round(days / n * 10) / 10).toLocaleString('pt-BR') + ' dias, em média.']);
+      lines.push(['São ', { b: num(n) + ' quadradinhos' }, ', de ' + money(values[0]) + ' a ' + money(values[n - 1]) + ', somando ' + money(g) + '. ',
+        days === 1 ? 'Como o prazo é só hoje, todos os depósitos ficam para hoje.' : n > days ? 'Em ' + days + ' dias, alguns dias vão ter mais de um depósito.' : 'Em ' + days + ' dias, dá um depósito a cada ' + (Math.round(days / n * 10) / 10).toLocaleString('pt-BR') + ' dias, em média.']);
     } else {
-      lines.push(['São ' + days + (days === 1 ? ' dia' : ' dias') + ' até ' + brDate(np.end) + '. Com ' + freqInfo(np.freq).each + ', ficam ',
-        { b: n + (n === 1 ? ' quadradinho' : ' quadradinhos') }, ', de ' + money(values[0]) + ' a ' + money(values[n - 1]) + '.']);
+      lines.push(squares((days === 1 ? 'É só hoje, ' + brDate(np.end) : 'São ' + days + ' dias até ' + brDate(np.end)) + '. Com ' + freqInfo(np.freq).each + ', ').concat(few));
     }
     lines.push(['Para chegar a ' + money(g) + ', guarde uns ', { b: moneyC(perDay) + ' por dia' }, ', ' + moneyC(perDay * 7) + ' por semana ou ' +
       money(perDay * 30.44) + ' por mês.']);
@@ -2518,17 +2609,49 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     cloudStatus = statusFromMeta(lastMeta);
     setStatus();
   }
+  // Remetente dos e-mails do Firebase Authentication (confirmação e senha nova).
+  var MAIL_FROM = 'noreply@' + ((FB_CONFIG && FB_CONFIG.authDomain) || 'desafio-2027.firebaseapp.com');
+  function mailHint() {
+    return 'Se não aparecer em alguns minutos, olhe a caixa de spam ou lixo eletrônico. O remetente é ' + MAIL_FROM + '.';
+  }
+  // Motivo curto de uma falha ao pedir um e-mail (confirmação ou senha nova).
+  function mailReason(code) {
+    code = String(code || '');
+    if (/too-many-requests|quota-exceeded/.test(code)) return 'foram muitos pedidos em pouco tempo; espere uns 15 minutos';
+    if (/network-request-failed|timeout/.test(code)) return 'sem conexão com a internet';
+    if (/user-token-expired|requires-recent-login|user-mismatch|invalid-user-token/.test(code)) return 'sua sessão venceu; saia da conta e entre de novo';
+    if (/unauthorized-continue-uri|unauthorized-domain|invalid-continue-uri|missing-continue-uri/.test(code)) return 'o endereço do site não está autorizado no Firebase, ' + code;
+    if (/operation-not-allowed|admin-restricted-operation/.test(code)) return 'o envio está desligado no Firebase, ' + code;
+    if (/api-key|invalid-api-key|app-not-authorized/.test(code)) return 'a configuração do Firebase neste arquivo está incorreta';
+    if (/user-disabled/.test(code)) return 'esta conta foi desativada no Firebase';
+    return 'erro ' + (code || 'desconhecido');
+  }
+  // Mensagem completa de uma falha ao pedir um e-mail.
+  function mailError(code) {
+    code = String(code || '');
+    if (/missing-email/.test(code)) return 'Digite o e-mail acima e tente de novo.';
+    if (/invalid-email/.test(code)) return 'Esse e-mail não parece válido. Confira se foi digitado certo, sem espaços.';
+    if (/user-not-found/.test(code)) return 'Não encontramos conta com esse e-mail. Confira se foi digitado certo ou toque em “Criar conta”.';
+    var t = 'Não conseguimos enviar o e-mail agora (' + mailReason(code) + ').';
+    if (/too-many-requests|quota-exceeded/.test(code)) t += ' Antes de pedir de novo, olhe o spam ou lixo eletrônico: o remetente é ' + MAIL_FROM + '.';
+    else if (!/user-disabled|user-token-expired|requires-recent-login|user-mismatch|invalid-user-token/.test(code)) t += ' Tente de novo em alguns minutos.';
+    return t;
+  }
+  function looksLikeEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
   function authMessage(code) {
     code = String(code || '');
     if (/invalid-credential|wrong-password|user-not-found|invalid-login-credentials/.test(code)) return 'E-mail ou senha incorretos.';
+    if (/missing-email/.test(code)) return 'Digite o e-mail.';
+    if (/quota-exceeded/.test(code)) return 'O Firebase recebeu pedidos demais agora. Espere alguns minutos e tente de novo.';
+    if (/internal-error/.test(code)) return 'O Firebase não respondeu direito agora. Tente de novo em instantes.';
     if (/email-already-in-use/.test(code)) return 'Já existe uma conta com esse e-mail. Use “Entrar” ou “Esqueci minha senha”.';
     if (/weak-password/.test(code)) return 'Senha fraca. Use pelo menos 6 caracteres.';
     if (/admin-restricted-operation/.test(code)) return 'A criação de contas está desligada no Firebase.';
     if (/invalid-email/.test(code)) return 'Esse e-mail não parece válido. Confira se foi digitado certo.';
     if (/missing-password/.test(code)) return 'Digite a senha.';
     if (/too-many-requests/.test(code)) return 'Muitas tentativas seguidas. Espere alguns minutos ou use “Esqueci minha senha”.';
-    if (/network-request-failed/.test(code)) return 'Sem internet. Conecte-se para entrar.';
-    if (/user-disabled/.test(code)) return 'Esta conta foi desativada no Firebase.';
+    if (/network-request-failed|timeout/.test(code)) return 'Sem conexão com a internet (ou ela caiu no meio). Conecte-se e tente de novo.';
+    if (/user-disabled/.test(code)) return 'Esta conta foi desativada.';
     if (/operation-not-allowed/.test(code)) return 'O login com e-mail e senha ainda não foi ativado no Firebase.';
     if (/api-key|invalid-api-key|app-not-authorized/.test(code)) return 'A configuração do Firebase neste arquivo está incorreta.';
     return 'Não foi possível entrar agora' + (code ? ' (' + code + ')' : '') + '.';
@@ -2550,19 +2673,50 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   }
   function onWriteError(err) {
     var code = err && err.code ? String(err.code) : '';
+    if (code === 'permission-denied' && unsub && ready && gotServer) {
+      // Só esta gravação foi recusada (ex.: virou “só acompanha” ou saiu da meta enquanto estava sem internet).
+      // A leitura continua funcionando: o Firestore desfaz a mudança na tela e o app segue liberado.
+      refreshStatus();
+      toast('Não deu para salvar: você não tem mais permissão para essa mudança nesta meta. A tela mostra o que está valendo.');
+      return;
+    }
     if (code === 'permission-denied') { denied(); return; }
     if (code === 'not-found') return;
     toast('Não foi possível salvar agora' + (code ? ' (' + code + ')' : '') + '. Tente de novo em instantes.');
   }
   function docRef(id) { return fb.fsM.doc(fb.db, COL, id); }
-  function cloudWrite(fn) {
+  // Marcar um quadradinho grava também o valor (v). Se quem criou ajustou a meta enquanto esta pessoa estava
+  // sem internet, a posição pode ter outro valor: as regras recusam e aqui a pessoa recebe um aviso claro.
+  function markWrite(pid, pos, v, fn) {
     if (!fb || !me) return;
     cloudStatus = navigator.onLine ? 'saving' : 'offline';
     setStatus();
+    var onErr = function (err) {
+      var code = err && err.code ? String(err.code) : '';
+      if (code !== 'permission-denied') { gWriteDenied(pid, err); return; }
+      fb.fsM.getDocFromServer(docRef(pid)).then(function (snap) {
+        var sp = snap.exists() ? normalizeProject(pid, snap.data()) : null;
+        if (sp && sp.members.indexOf(me.uid) !== -1 && !sp.deletedAt && sp.roles[me.uid] !== 'view' && sp.values[pos - 1] !== v) {
+          refreshStatus();
+          toast('“' + sp.name + '” foi ajustada enquanto você estava sem internet, e o quadradinho de ' + money(v) +
+            ' mudou de lugar. A marcação não foi salva: confira a cartela e marque de novo.');
+          render();
+        } else {
+          gWriteDenied(pid, err);
+        }
+      }, function () { gWriteDenied(pid, err); });
+    };
+    try { Promise.resolve(fn(fb.fsM)).catch(onErr); } catch (e) { onErr(e); }
+  }
+  function cloudWrite(fn, pid) {
+    if (!fb || !me) return;
+    cloudStatus = navigator.onLine ? 'saving' : 'offline';
+    setStatus();
+    var onErr = pid ? function (err) { gWriteDenied(pid, err); } : onWriteError; // FRENTE 4: papel mudou no meio da gravação
     try {
-      Promise.resolve(fn(fb.fsM)).catch(onWriteError);
+      Promise.resolve(fn(fb.fsM)).catch(onErr);
     } catch (e) {
-      onWriteError(e);
+      onErr(e);
     }
   }
   function announce(prev, next) {
@@ -2574,7 +2728,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       var a = prev.projects[id];
       var b = next.projects[id];
       if (!a) {
-        if (!mine('p:' + id)) msgs.push('Meta “' + b.name + '” criada.');
+        if (!mine('p:' + id)) msgs.push(b.createdAt && now - b.createdAt > 600000 ? '“' + b.name + '” voltou para a sua lista.' : 'Meta “' + b.name + '” criada.'); // FRENTE 3: saiu da lixeira
         return;
       }
       var plus = [];
@@ -2582,8 +2736,8 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       Object.keys(b.marks).forEach(function (k) { if (!a.marks[k] && !mine(id + ':' + k)) plus.push(Number(k)); });
       Object.keys(a.marks).forEach(function (k) { if (!b.marks[k] && !mine(id + ':' + k)) minus.push(Number(k)); });
       if (id === currentId) added = plus;
-      var joined = (b.members || []).filter(function (u) { return (a.members || []).indexOf(u) === -1 && (!me || u !== me.uid); });
-      var left = (a.members || []).filter(function (u) { return (b.members || []).indexOf(u) === -1 && (!me || u !== me.uid); });
+      var joined = (b.members || []).filter(function (u) { return (a.members || []).indexOf(u) === -1 && (!me || u !== me.uid) && !mine('m:' + id + ':' + u); });
+      var left = (a.members || []).filter(function (u) { return (b.members || []).indexOf(u) === -1 && (!me || u !== me.uid) && !mine('m:' + id + ':' + u); });
       if (joined.length && !mine('m:' + id)) {
         if (joined.length === 1 && !next.names[joined[0]]) {
           // o perfil de quem acabou de entrar ainda não chegou: busca o nome e avisa em seguida
@@ -2768,13 +2922,14 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   function maybeProcessInvite() {
     els.inviteNote.hidden = !(pendingInvite && mode === 'cloud' && !me);
     if (!pendingInvite) return;
-    if (mode !== 'cloud') { clearInvite(); toast('Convites funcionam no app conectado ao Firebase.'); return; }
+    if (mode !== 'cloud') { clearInvite(); toast('Para usar convites, abra o Goals pelo site e entre na sua conta.'); return; }
     if (!me || !fb || !gotServer || inviteBusy) return;
-    inviteBusy = true;
     var code = pendingInvite;
+    if (code.length < 20) { clearInvite(); toast('Este link de convite está incompleto. Peça para quem convidou mandar o link de novo.'); return; }
+    inviteBusy = true;
     fb.fsM.getDoc(fb.fsM.doc(fb.db, INVITE_COL, code)).then(function (snap) {
       inviteBusy = false;
-      if (!snap.exists()) { clearInvite(); toast('Este convite não existe mais. Peça um link novo para quem convidou.'); return; }
+      if (!snap.exists()) { clearInvite(); toast('Este convite não existe mais: ele foi cancelado ou já foi usado. Peça um link novo para quem convidou.'); return; }
       var inv = snap.data() || {};
       var metaName = String(inv.metaName || 'uma meta').slice(0, 40);
       if (!(Number(inv.expiresAt) > Date.now())) { clearInvite(); toast('Este convite venceu. Peça um link novo para quem convidou.'); return; }
@@ -2857,7 +3012,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     sdkLoading = false;
     cloudStatus = 'error';
     ready = false;
-    showBanner('Sem conexão com o Firebase. As metas aparecem como estavam da última vez. Para marcar, conecte-se à internet.');
+    showBanner('Não deu para conectar à sua conta. As metas aparecem como estavam da última vez. Para marcar, conecte-se à internet.');
     render();
   }
   function loadSdk() {
@@ -2874,7 +3029,8 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       var appM = mods[0];
       var authM = mods[1];
       var fsM = mods[2];
-      var fbApp = appM.initializeApp(EMU_LOCAL_SDK ? Object.assign({}, FB_CONFIG, { projectId: 'demo-goals' }) : FB_CONFIG);
+      var emuProj = (/[?&]proj=(demo-[a-z0-9-]{1,30})(&|$)/.exec(location.search) || [])[1] || 'demo-goals';
+      var fbApp = appM.initializeApp(EMU_LOCAL_SDK ? Object.assign({}, FB_CONFIG, { projectId: emuProj }) : FB_CONFIG);
       if (mods[3]) startAppCheck(mods[3], fbApp); // FRENTE 1: App Check antes de usar Auth e Firestore
       var auth = authM.getAuth(fbApp);
       if (EMU) authM.connectAuthEmulator(auth, 'http://' + (EMU_LOCAL_SDK ? '127.0.0.1' : location.hostname) + ':' + emuPort('auth', 9099), { disableWarnings: true });
@@ -2906,7 +3062,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   function blockedMessage() {
     if (mode === 'cloud' && !me) return 'Entre na conta para continuar.';
     if (cloudStatus === 'denied') return 'Esta conta não tem permissão para usar as metas.';
-    if (cloudStatus === 'error') return 'Sem conexão com o Firebase. Conecte-se à internet para continuar.';
+    if (cloudStatus === 'error') return 'Sem conexão. Conecte-se à internet para continuar.';
     return 'Conectando às metas. Tente de novo em instantes.';
   }
   function saved(msg) {
@@ -2972,6 +3128,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   els.npCreate.addEventListener('click', function () {
     if (creating) return;
     if (!canEdit()) { toast(blockedMessage()); return; }
+    if (npDayBuilt !== ymd(today0())) renderPreview(); // virou o dia com a tela aberta
     var name = els.npName.value.trim().slice(0, 40);
     var problem = !name ? 'Dê um nome à meta.' : npProblem();
     if (problem) {
@@ -2998,14 +3155,24 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       d.updatedAt = fs.serverTimestamp();
       return fs.setDoc(docRef(p.id), d);
     });
-    go('p-' + p.id);
+    // Troca “#novo” pela meta no histórico: o botão voltar do celular leva à tela inicial, não ao formulário.
+    try { location.replace('#p-' + p.id); } catch (e) { go('p-' + p.id); }
     saved('Meta “' + name + '” criada.');
   });
 
+  var lastTap = { t: 0, x: 0, y: 0 };
   els.grid.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('.tile') : null;
     var p = current();
     if (!b || !p) return;
+    // Toque duplo: o segundo toque no mesmo lugar não desfaz o primeiro nem marca o quadradinho que
+    // escorregou para baixo do dedo (nos filtros “A fazer” e “Feitos”). Teclado (detail 0) não entra.
+    if (e.detail !== 0) {
+      var tapNow = Date.now();
+      // Toques rápidos seguidos no mesmo lugar contam como um só (a contagem recomeça a cada toque).
+      if (tapNow - lastTap.t < 500 && Math.abs(e.clientX - lastTap.x) < 30 && Math.abs(e.clientY - lastTap.y) < 30) { lastTap.t = tapNow; return; }
+      lastTap = { t: tapNow, x: e.clientX, y: e.clientY };
+    }
     if (!canEdit()) { toast(blockedMessage()); return; }
     if (!canMark(p)) { toast('Você só acompanha esta meta. Para marcar, fale com a pessoa responsável por ela.'); return; } // FRENTE 4
     var pos = Number(b.getAttribute('data-n'));
@@ -3033,14 +3200,15 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     } else if (on) {
       var t = p.marks[pos];
       var pid = p.id;
-      cloudWrite(function (fs) {
-        return fs.updateDoc(docRef(pid), new fs.FieldPath('marks', String(pos)), { t: t, by: me.uid }, 'updatedAt', fs.serverTimestamp());
+      var mv = p.values[pos - 1];
+      markWrite(pid, pos, mv, function (fs) {
+        return fs.updateDoc(docRef(pid), new fs.FieldPath('marks', String(pos)), { t: t, by: me.uid, v: mv }, 'updatedAt', fs.serverTimestamp());
       });
     } else {
       var pid2 = p.id;
       cloudWrite(function (fs) {
         return fs.updateDoc(docRef(pid2), new fs.FieldPath('marks', String(pos)), fs.deleteField(), 'updatedAt', fs.serverTimestamp());
-      });
+      }, pid2); // FRENTE 4
     }
     saved(msg);
   });
@@ -3089,7 +3257,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     if (mode === 'local') saveLocal();
     else {
       var pid = p.id;
-      cloudWrite(function (fs) { return fs.updateDoc(docRef(pid), 'name', v, 'updatedAt', fs.serverTimestamp()); });
+      cloudWrite(function (fs) { return fs.updateDoc(docRef(pid), 'name', v, 'updatedAt', fs.serverTimestamp()); }, pid); // FRENTE 4
     }
     render();
     saved('Nome atualizado.');
@@ -3098,8 +3266,8 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     var p = current();
     if (!p) return;
     if (!canEdit()) { toast(blockedMessage()); return; }
-    els.pDeleteText.textContent = 'Mandar “' + p.name + '” para a lixeira' + (isShared(p) ? '? Ela some para todos que participam dela' : '?') +
-      '. Você pode restaurar em até ' + F3_TRASH_DAYS + ' dias, na tela inicial.'; // FRENTE 3: lixeira
+    els.pDeleteText.textContent = 'Mandar “' + p.name + '” para a lixeira?' + (isShared(p) ? ' Ela some para todos que participam dela.' : '') +
+      ' Você pode restaurar em até ' + F3_TRASH_DAYS + ' dias, na tela inicial.'; // FRENTE 3: lixeira
     els.pDeleteConfirm.hidden = false;
     els.pDelete.hidden = true;
   });
@@ -3161,11 +3329,13 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   });
   els.changePass.addEventListener('click', function () {
     if (!fb || !me) return;
+    if (els.changePass.disabled) return;
+    els.changePass.disabled = true;
     fb.authM.sendPasswordResetEmail(fb.auth, me.email).then(function () {
-      toast('Enviamos para ' + me.email + ' um link para criar uma senha nova. Confira também o spam.');
+      toast('Enviamos para ' + me.email + ' um link para criar uma senha nova. ' + mailHint());
     }, function (err) {
-      toast(authMessage(err && err.code));
-    });
+      toast(mailError(err && err.code));
+    }).then(function () { setTimeout(function () { els.changePass.disabled = false; }, 5000); });
   });
 
   function isInstalled() {
@@ -3233,7 +3403,13 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   });
   function csvCell(v) {
     v = String(v);
+    if (/^[=+\-@\t\r]/.test(v) && !/^-?\d+(,\d+)?$/.test(v)) v = "'" + v; // texto que o Excel leria como fórmula
     return /[";\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  // Valor do jeito que o Excel em português entende: 50 ou 12,50.
+  function csvMoney(v) {
+    v = Math.round(v * 100) / 100;
+    return v === Math.round(v) ? String(v) : v.toFixed(2).replace('.', ',');
   }
   function personName(uid) {
     if (!uid) return '';
@@ -3244,14 +3420,19 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   els.exportCsv.addEventListener('click', function () {
     var items = [];
     sortedProjects(data).forEach(function (p) {
+      if (p.deletedAt) return; // meta na lixeira não entra na planilha
       Object.keys(p.marks).forEach(function (k) {
-        items.push({ meta: p.name, valor: p.values[k - 1], t: p.marks[k], quem: personName(p.who[k]) });
+        items.push({ meta: p.name, valor: p.values[k - 1], t: p.marks[k], quem: personName(p.who[k]), tipo: 'Quadradinho', obs: '' });
+      });
+      Object.keys(p.extras || {}).forEach(function (k) {
+        var x = p.extras[k];
+        items.push({ meta: p.name, valor: x.v, t: x.t, quem: personName(x.by), tipo: 'Avulso', obs: x.note || '' });
       });
     });
     if (!items.length) { toast('Ainda não há depósitos marcados para exportar.'); return; }
     items.sort(function (a, b) { return a.t - b.t; });
-    var rows = [['Data', 'Hora', 'Meta', 'Valor (R$)', 'Quem marcou']];
-    items.forEach(function (i) { rows.push([dateBR(i.t), clock(i.t), i.meta, String(i.valor), i.quem]); });
+    var rows = [['Data', 'Hora', 'Meta', 'Valor (R$)', 'Quem marcou', 'Tipo', 'Observação']];
+    items.forEach(function (i) { rows.push([dateBR(i.t), clock(i.t), i.meta, csvMoney(i.valor), i.quem, i.tipo, i.obs]); });
     var csv = '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(';'); }).join('\r\n') + '\r\n';
     var d = new Date();
     deliverFile(csv, 'goals-depositos-' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.csv', 'text/csv',
@@ -3262,7 +3443,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     if (!m) return null;
     try {
       var s = normalizeState(JSON.parse(m[1]));
-      return Object.keys(s.projects).length ? s : null;
+      return Object.keys(s.projects).length ? s : 'vazia';
     } catch (e) {
       return null;
     }
@@ -3276,19 +3457,23 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   els.restoreFile.addEventListener('change', function () {
     var f = els.restoreFile.files && els.restoreFile.files[0];
     if (!f) return;
+    if (f.size > 30 * 1024 * 1024) { toast('Esse arquivo não é uma cópia das metas. Escolha o arquivo baixado em “Baixar cópia”.'); return; }
     var reader = new FileReader();
     reader.onload = function () {
       var imported = parseCopy(String(reader.result || ''));
+      if (imported === 'vazia') { toast('Essa cópia não tem nenhuma meta para restaurar.'); return; }
       if (!imported) {
         toast('Esse arquivo não é uma cópia das metas. Escolha o arquivo baixado em “Baixar cópia”.');
         return;
       }
       var ps = sortedProjects(imported);
       var marks = ps.reduce(function (a, p) { return a + Object.keys(p.marks).length; }, 0);
+      var extras = ps.reduce(function (a, p) { return a + Object.keys(p.extras || {}).length; }, 0);
       pendingImport = imported;
       var when = imported.updatedAt ? ' de ' + dateBR(imported.updatedAt) : '';
       els.restoreText.textContent = 'A cópia' + when + ' tem ' + ps.length + (ps.length === 1 ? ' meta' : ' metas') + ' (' +
-        ps.map(function (p) { return p.name; }).join(', ') + '), com ' + marks + (marks === 1 ? ' depósito marcado' : ' depósitos marcados') + '. ' +
+        ps.map(function (p) { return p.name; }).join(', ') + '), com ' + marks + (marks === 1 ? ' depósito marcado' : ' depósitos marcados') +
+        (extras ? ' e ' + extras + (extras === 1 ? ' avulso' : ' avulsos') : '') + '. ' +
         (mode === 'cloud' ? 'Adicionar essas metas à sua conta? Elas entram como metas novas, só suas, e nada é apagado.' : 'Substituir as metas deste aparelho pelas da cópia?');
       els.restoreConfirm.hidden = false;
     };
@@ -3305,6 +3490,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     Object.keys(imported.projects).forEach(function (id) { recent['p:' + id] = Date.now(); });
     if (mode === 'local') {
       data.projects = imported.projects;
+      Object.keys(imported.names).forEach(function (uid) { data.names[uid] = imported.names[uid]; }); // nomes de quem marcou
       saveLocal();
     } else {
       Object.keys(imported.projects).forEach(function (oldId) {
@@ -3401,14 +3587,14 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     if (!inviteData || !fb || !me) return;
     var inv = inviteData;
     clearInvite();
-    recent['m:' + inv.metaId] = Date.now() + 15000;
     recent['p:' + inv.metaId] = Date.now() + 15000;
+    if (!navigator.onLine) toast('Sem internet agora. Você entra em “' + inv.metaName + '” assim que a conexão voltar.');
     var fs = fb.fsM;
     (inv.oneUse ? gJoinOneUse(inv) : fs.updateDoc(docRef(inv.metaId), 'members', fs.arrayUnion(me.uid), 'lastInvite', inv.code)).then(function () { // FRENTE 4: uso único
       toast('Agora você participa de “' + inv.metaName + '”.');
       if (data.projects[inv.metaId]) go('p-' + inv.metaId); else awaitMeta = inv.metaId;
-    }, function () {
-      toast('Não deu para entrar nessa meta. O convite pode ter vencido ou a meta foi excluída.');
+    }, function (err) {
+      gJoinFailed(inv, err); // FRENTE 4: explica por que não deu para entrar
     });
   });
   els.inviteDecline.addEventListener('click', function () { clearInvite(); });
@@ -3469,7 +3655,9 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     if (!b || !p) return;
     removeUid = b.getAttribute('data-uid');
     var nm = data.names[removeUid] || 'esta pessoa';
-    els.removeText.textContent = 'Remover ' + nm + ' de “' + p.name + '”? A meta some da lista dela, e as marcações que ela fez continuam aqui.';
+    var inv = (gState.inv[p.id] && gState.inv[p.id].list) || [];
+    els.removeText.textContent = 'Remover ' + nm + ' de “' + p.name + '”? A meta some da lista dela, e as marcações que ela fez continuam aqui.' +
+      (inv.some(function (i) { return i.exp > Date.now(); }) ? ' Os links de convite desta meta também serão cancelados, para ela não voltar por eles. Depois, se quiser, gere um link novo.' : ''); // FRENTE 4
     els.removeConfirm.hidden = false;
   });
   els.removeNo.addEventListener('click', function () { els.removeConfirm.hidden = true; removeUid = ''; });
@@ -3479,12 +3667,13 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     if (!p || !removeUid || !fb) return;
     var uid = removeUid;
     removeUid = '';
-    var nm = data.names[uid] || 'A pessoa';
-    recent['m:' + p.id] = Date.now() + 10000;
+    var nm = data.names[uid] || 'a pessoa';
+    recent['m:' + p.id + ':' + uid] = Date.now(); // só o eco desta gravação (chega na hora)
     p.members = p.members.filter(function (u) { return u !== uid; });
     render();
     fb.fsM.updateDoc.apply(null, [docRef(p.id)].concat(gLeavePairs(p, uid))).then(function () { // FRENTE 4: tira papel e cota
-      toast(nm + ' saiu de “' + p.name + '”.');
+      toast('Você removeu ' + nm + ' de “' + p.name + '”.');
+      gDropInvites(p.id); // links antigos deixam de valer: a pessoa removida não volta por eles
     }, function () { toast('Não deu para remover agora. Tente de novo em instantes.'); });
   });
   els.leaveBtn.addEventListener('click', function () {
@@ -3519,13 +3708,14 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   });
   els.loginForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!fb) { showLoginMsg('Conectando ao Firebase. Tente de novo em instantes.', true); loadSdk(); return; }
+    if (!fb) { showLoginMsg('Ainda conectando. Tente de novo em instantes.', true); loadSdk(); return; }
     var up = loginMode === 'up';
     var email = els.loginEmail.value.trim();
     var pass = els.loginPass.value;
     var name = els.signupName.value.trim().slice(0, 30);
     if (up && !name) { showLoginMsg('Digite seu nome.', true); return; }
     if (!email) { showLoginMsg('Digite o e-mail.', true); return; }
+    if (!looksLikeEmail(email)) { showLoginMsg(authMessage('auth/invalid-email'), true); return; }
     if (!pass) { showLoginMsg('Digite a senha.', true); return; }
     if (up && pass.length < 6) { showLoginMsg('A senha precisa ter pelo menos 6 caracteres.', true); return; }
     els.loginBtn.disabled = true;
@@ -3536,8 +3726,10 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       job = fb.authM.createUserWithEmailAndPassword(fb.auth, email, pass).then(function (cred) {
         try { fb.authM.updateProfile(cred.user, { displayName: name }).catch(function () {}); } catch (err) { /* segue sem nome no login */ }
         return fb.authM.sendEmailVerification(cred.user).then(function () {
-          toast('Conta criada! Enviamos um link de confirmação para ' + email + '.');
-        }, function () { toast('Conta criada!'); });
+          toast('Conta criada! Enviamos um link de confirmação para ' + email + '. ' + mailHint());
+        }, function (err) {
+          toast('Conta criada, mas não conseguimos enviar o e-mail de confirmação agora (' + mailReason(err && err.code) + '). Use “Reenviar confirmação” nos Ajustes.');
+        });
       });
     } else {
       job = fb.authM.signInWithEmailAndPassword(fb.auth, email, pass);
@@ -3556,19 +3748,25 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   els.verifyResend.addEventListener('click', function () {
     var u = fb && fb.auth.currentUser;
     if (!u) return;
+    if (els.verifyResend.disabled) return;
+    els.verifyResend.disabled = true;
     fb.authM.sendEmailVerification(u).then(function () {
-      toast('Enviamos um novo link de confirmação para ' + u.email + '.');
-    }, function (err) { toast(authMessage(err && err.code)); });
+      toast('Enviamos um novo link de confirmação para ' + u.email + '. ' + mailHint());
+    }, function (err) { toast(mailError(err && err.code)); })
+      .then(function () { setTimeout(function () { els.verifyResend.disabled = false; }, 5000); });
   });
   els.loginReset.addEventListener('click', function () {
     var email = els.loginEmail.value.trim();
     if (!email) { showLoginMsg('Digite o e-mail acima e toque de novo em “Esqueci minha senha”.', true); return; }
-    if (!fb) { showLoginMsg('Conectando ao Firebase. Tente de novo em instantes.', true); loadSdk(); return; }
+    if (!looksLikeEmail(email)) { showLoginMsg(authMessage('auth/invalid-email'), true); return; }
+    if (!fb) { showLoginMsg('Ainda conectando. Tente de novo em instantes.', true); loadSdk(); return; }
+    if (els.loginReset.disabled) return;
+    els.loginReset.disabled = true;
     fb.authM.sendPasswordResetEmail(fb.auth, email).then(function () {
-      showLoginMsg('Se esse e-mail tiver conta, chega um link para criar uma senha nova. Confira também o spam.', false);
+      showLoginMsg('Se esse e-mail tiver conta, enviamos para ' + email + ' um link para criar uma senha nova. ' + mailHint(), false);
     }, function (err) {
-      showLoginMsg(authMessage(err && err.code), true);
-    });
+      showLoginMsg(mailError(err && err.code), true);
+    }).then(function () { setTimeout(function () { els.loginReset.disabled = false; }, 5000); });
   });
   els.logout.addEventListener('click', function () {
     if (!fb) return;
@@ -3582,7 +3780,14 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     if (sheetOpen) return;
     var cu = fb && fb.auth && fb.auth.currentUser;
     if (cu && me && !me.verified && cu.reload) {
-      cu.reload().then(function () { if (me) { me.verified = !!fb.auth.currentUser.emailVerified; renderSettings(); } }, function () {});
+      cu.reload().then(function () {
+        var nu = fb.auth.currentUser;
+        if (!me || !nu) return;
+        me.verified = !!nu.emailVerified;
+        renderSettings();
+        // E-mail recém-confirmado: renova o acesso para as regras (convites) enxergarem a confirmação.
+        if (me.verified) nu.getIdToken(true).catch(function () {});
+      }, function () {});
     }
     sheetOpen = true;
     clearTimeout(sheetTimer);
@@ -3633,9 +3838,10 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     } catch (e) { /* sem barra fixa */ }
   }
 
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !EMU) {
+  // Modo offline e atualização automática. Em modo de teste, só com ?sw=1.
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && (!EMU || /[?&]sw=1(&|$)/.test(location.search))) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () { /* segue sem modo offline */ });
+      navigator.serviceWorker.register('sw.js').then(autoUpdate, function () { /* segue sem modo offline */ });
     });
   }
   try {
@@ -3677,7 +3883,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       els.inviteAccept.hidden = need;
       if (need) {
         var u = user();
-        hint.textContent = 'Abra o link que enviamos para ' + (u.email || 'o seu e-mail') + ' e depois toque em “Já confirmei”. Confira também o spam.';
+        hint.textContent = 'Abra o link que enviamos para ' + (u.email || 'o seu e-mail') + ' e depois toque em “Já confirmei”. ' + mailHint();
       }
     }
     // Atualiza quando o cartão do convite aparece ou some.
@@ -3692,8 +3898,8 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       if (!u) return;
       resend.disabled = true;
       fb.authM.sendEmailVerification(u).then(function () {
-        toast('Enviamos um novo link de confirmação para ' + u.email + '.');
-      }, function (err) { toast(authMessage(err && err.code)); })
+        toast('Enviamos um novo link de confirmação para ' + u.email + '. ' + mailHint());
+      }, function (err) { toast(mailError(err && err.code)); })
         .then(function () { setTimeout(function () { resend.disabled = false; }, 5000); });
     });
     // Recarrega a conta; com o e-mail confirmado, renova o acesso para as regras enxergarem a confirmação.
@@ -3914,7 +4120,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       if (tl.getAttribute('aria-label') !== lb) { tl.setAttribute('aria-label', lb); tl.title = lb; }
     }
     var st = stats(p);
-    els.track.setAttribute('aria-valuetext', pctText(st) + ', ' + money(st.total) + ' de ' + money(st.target));
+    els.track.setAttribute('aria-valuetext', pctText(st) + ', ' + f3Money(st.total) + ' de ' + money(st.target));
   };
 
   /* ----- Boas-vindas (uma vez por conta; sem Firebase, uma vez por aparelho) ----- */
@@ -4116,7 +4322,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     var tail = started ? ' Parte da exclusão já foi feita, mas sua conta continua existindo. Toque em “Tentar de novo” para terminar.' : ' Nada foi apagado.';
     if (/network-request-failed|unavailable|timeout|offline/.test(code)) return 'A conexão falhou no meio do caminho.' + tail;
     if (/requires-recent-login/.test(code)) return 'Por segurança, digite sua senha de novo.' + tail;
-    if (/permission-denied/.test(code)) return 'O Firebase recusou uma das etapas (permission-denied).' + tail;
+    if (/permission-denied/.test(code)) return 'O app não teve permissão para uma das etapas.' + tail;
     return 'Não foi possível concluir agora' + (code ? ' (' + code + ')' : '') + '.' + tail;
   }
   function wipeDevice() {
@@ -4308,18 +4514,25 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   }
   // Tela inicial e resumo do topo: sem as metas arquivadas e sem as da lixeira.
   function f3OnHome(p) { return !p.archivedAt && !p.deletedAt; }
-  function f3Who(uid) {
+  var f3NameAsked = {};
+  function f3Who(uid, p) {
     if (!uid) return '';
     if (me && uid === me.uid) return 'Você';
-    return data.names[uid] || 'Pessoa convidada';
+    if (data.names[uid]) return data.names[uid];
+    // quem saiu da meta não entra na busca de nomes de fetchNames: busca uma vez aqui
+    if (p && p.members.indexOf(uid) === -1) {
+      if (!f3NameAsked[uid] && mode === 'cloud') { f3NameAsked[uid] = 1; nameFor(uid); }
+      return 'Quem saiu da meta';
+    }
+    return 'Pessoa convidada';
   }
   function f3When(t) {
     var d = new Date(t);
     return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ', ' + clock(t);
   }
-  function f3Write(fn) {
+  function f3Write(fn, pid) {
     if (mode === 'local') saveLocal();
-    else cloudWrite(fn);
+    else cloudWrite(fn, pid); // FRENTE 4: pid trata a gravação recusada por papel
   }
 
   /* --- elementos --- */
@@ -4390,7 +4603,17 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       if (window.console) console.error(e);
     }
   }
+  var f3ValuesKey = '';
   function f3RenderProject(p) {
+    // Meta ajustada (por aqui ou por quem criou, em outro aparelho): o sorteio apontava para a posição antiga.
+    var vkey = p.id + ':' + p.values.join(',');
+    if (f3ValuesKey && vkey !== f3ValuesKey && f3ValuesKey.split(':')[0] === p.id && pick) {
+      pick = 0;
+      els.drawResult.textContent = '';
+      setPickLabel(false);
+      Array.prototype.forEach.call(els.grid.querySelectorAll('.tile.pick'), function (t) { t.classList.remove('pick'); });
+    }
+    f3ValuesKey = vkey;
     var st = stats(p);
     var done = f3Done(p, st);
     var owner = isOwner(p);
@@ -4424,7 +4647,16 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     function same(t) { var d = new Date(t); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); }
     Object.keys(p.marks).forEach(function (k) { if (same(p.marks[k])) month += p.values[k - 1] || 0; });
     Object.keys(p.extras || {}).forEach(function (k) { if (same(p.extras[k].t)) month += p.extras[k].v; });
-    els.s1Value.textContent = moneyC(month);
+    els.s1Value.textContent = f3Money(month);
+    // Avulsos com centavos: mostra os centavos em vez de arredondar (R$ 12,50 não vira R$ 13).
+    if (Math.abs(st.total - Math.round(st.total)) >= 0.005) {
+      els.total.textContent = f3Money(st.total);
+      els.total.classList.toggle('long', els.total.textContent.length > 10);
+      els.miniTotal.textContent = f3Money(st.total);
+      if (st.remaining > 0) els.left.textContent = 'faltam ' + f3Money(st.remaining);
+      if (st.remaining <= 0) els.s3Value.textContent = f3Money(st.total);
+      else if (st.ended) els.s3Value.textContent = f3Money(st.remaining);
+    }
   }
 
   /* --- tela inicial: selo, arquivadas e lixeira --- */
@@ -4443,7 +4675,8 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
         top.insertBefore(b, pct);
         pct.hidden = true;
       }
-      card.setAttribute('aria-label', 'Concluída. ' + (card.getAttribute('aria-label') || ''));
+      var lbl0 = card.getAttribute('aria-label') || ''; // o nome da meta fica no começo, como o texto que aparece
+      card.setAttribute('aria-label', lbl0.indexOf(p.name) === 0 ? p.name + ', concluída' + lbl0.slice(p.name.length) : 'Concluída. ' + lbl0);
     });
     var all = sortedProjects(data);
     var arch = all.filter(function (p) { return p.archivedAt && !p.deletedAt; }).sort(function (a, b) { return b.archivedAt - a.archivedAt; });
@@ -4527,6 +4760,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     recent['p:' + pid] = t;
     currentId = null;
     f3Write(function (fs) { return fs.updateDoc(docRef(pid), 'deletedAt', t, 'updatedAt', fs.serverTimestamp()); });
+    gDropInvites(pid); // FRENTE 4: meta na lixeira não aceita convites; os links deixam de valer
     go('');
     saved('“' + name + '” foi para a lixeira. Dá para restaurar por ' + F3_TRASH_DAYS + ' dias, no fim da tela inicial.');
   }
@@ -4544,6 +4778,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     delete data.projects[pid];
     if (currentId === pid) currentId = null;
     f3Write(function (fs) { return fs.deleteDoc(docRef(pid)); });
+    gDropInvites(pid); // FRENTE 4: apaga os convites da meta apagada
   }
   // Depois de 30 dias na lixeira, o aparelho de quem criou apaga de vez (uma vez por abertura do app).
   var f3PurgedFor = null;
@@ -4746,7 +4981,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     b.querySelector('#f3-a-day-wrap').hidden = inp.freq !== 'monthly';
     var r = f3Replan(p, inp.goal, inp.end, inp.freq, inp.day);
     var save = b.querySelector('#f3-a-save');
-    save.disabled = !!r.problem || r.same;
+    save.disabled = !!r.problem || r.same || !!f3Adj.busy;
     box.classList.toggle('f3-a-bad', !!r.problem);
     if (r.problem) { para(box, [r.problem]); return; }
     if (r.same) { para(box, ['Mude o valor, a data final ou a frequência para ver como a meta fica.']); return; }
@@ -4756,7 +4991,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     if (!nf) {
       lines.push(['Com esse valor, todos os quadradinhos já estão marcados: ', { b: 'a meta fica concluída' }, '.']);
     } else {
-      lines.push(['Ficam ', { b: n + (n === 1 ? ' quadradinho' : ' quadradinhos') },
+      lines.push(['Ficam ', { b: num(n) + (n === 1 ? ' quadradinho' : ' quadradinhos') },
         r.kept ? ': ' + r.kept + (r.kept === 1 ? ' já marcado' : ' já marcados') + ' (' + money(r.keptSum) + ') e ' + nf + (nf === 1 ? ' novo' : ' novos') : '',
         ', de ' + money(Math.min.apply(null, r.fresh)) + ' a ' + money(Math.max.apply(null, r.fresh)) + (r.kept ? ' nos novos' : '') + '.']);
       var falta = Math.max(0, inp.goal - r.saved);
@@ -4764,7 +4999,9 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       var s = parseYMD(p.start) || t;
       var from = s > t ? s : t;
       var e = parseYMD(inp.end);
-      if (inp.freq === 'monthly') {
+      if (falta <= 0) {
+        lines.push(['Com os depósitos avulsos, você já chegou a ' + money(inp.goal) + ': ', { b: 'a meta fica concluída' }, '.']);
+      } else if (inp.freq === 'monthly') {
         var md = monthlyDates(from, e, r.day).filter(function (d) { return d >= from; });
         var nm = Math.max(1, md.length);
         lines.push(['Para chegar a ' + money(inp.goal) + ' até ' + brDate(inp.end) + ', faltam ' + f3Money(falta) + ': uns ', { b: moneyC(falta / nm) + ' por mês' }, ', todo dia ' + r.day + '.']);
@@ -4776,14 +5013,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     if (extrasTotal(p) > 0) lines.push('Os depósitos avulsos (' + f3Money(extrasTotal(p)) + ') continuam contando no total.');
     para(box, lines);
   }
-  function f3SaveAdjust() {
-    var p = current();
-    if (!p || !f3Adj || !isOwner(p)) return;
-    if (!canEdit()) { toast(blockedMessage()); return; }
-    var inp = f3AdjustInputs();
-    var r = f3Replan(p, inp.goal, inp.end, inp.freq, inp.day);
-    if (r.problem || r.same) { f3AdjustPreview(); return; }
-    var pid = p.id;
+  function f3ApplyAdjust(p, inp, r) {
     p.goal = inp.goal;
     p.end = inp.end;
     p.freq = r.freq;
@@ -4791,21 +5021,74 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     p.values = r.values;
     p.marks = r.marks;
     p.who = r.who;
-    recent['p:' + pid] = Date.now();
+    recent['p:' + p.id] = Date.now();
     pick = 0;
     els.drawResult.textContent = '';
     setPickLabel(false);
-    f3Write(function (fs) {
-      var marks = {};
-      Object.keys(r.marks).forEach(function (k) { marks[k] = { t: r.marks[k], by: r.who[k] || me.uid }; });
-      return fs.updateDoc(docRef(pid), {
-        goal: inp.goal, end: inp.end, freq: r.freq, payDay: r.freq === 'monthly' ? r.day : fs.deleteField(),
-        values: r.values, marks: marks, updatedAt: fs.serverTimestamp()
+  }
+  function f3SaveAdjust() {
+    var p = current();
+    if (!p || !f3Adj || f3Adj.busy || !isOwner(p) || !f3Sheet.open || f3Sheet.kind !== 'adjust') return;
+    if (!canEdit()) { toast(blockedMessage()); return; }
+    var inp = f3AdjustInputs();
+    var r = f3Replan(p, inp.goal, inp.end, inp.freq, inp.day);
+    if (r.problem || r.same) { f3AdjustPreview(); return; }
+    var pid = p.id;
+    var done = function () {
+      if (f3Sheet.open && f3Sheet.kind === 'adjust') f3CloseSheet();
+      render();
+      saved('Meta ajustada: ' + money(inp.goal) + ' até ' + brDate(inp.end) + '.');
+    };
+    if (mode === 'local') { f3ApplyAdjust(p, inp, r); saveLocal(); done(); return; }
+    // Conectado: o ajuste renumera todas as marcações, então é gravado numa transação, lendo a meta
+    // do servidor na hora. Assim uma marcação feita por outra pessoa no mesmo instante não se perde.
+    var b = f3.sheetBody;
+    var box = b.querySelector('#f3-a-preview');
+    var save = b.querySelector('#f3-a-save');
+    var fail = function (text) {
+      f3Adj.busy = false;
+      if (!f3Sheet.open || f3Sheet.kind !== 'adjust' || !box) { toast(text); return; }
+      save.textContent = 'Salvar ajustes';
+      f3AdjustPreview();
+      box.classList.add('f3-a-bad');
+      para(box, [text]);
+    };
+    if (!navigator.onLine || !fb || !lastMeta || lastMeta.fromCache) {
+      fail('Sem conexão agora. Para ajustar a meta, conecte-se à internet e tente de novo: assim nenhuma marcação se perde.');
+      return;
+    }
+    f3Adj.busy = true;
+    save.disabled = true;
+    save.textContent = 'Salvando…';
+    var fs = fb.fsM;
+    var ref = docRef(pid);
+    var final = null;
+    fs.runTransaction(fb.db, function (tx) {
+      return tx.get(ref).then(function (snap) {
+        var sp = snap.exists() ? normalizeProject(pid, snap.data()) : null;
+        if (!sp) throw { f3: 'Esta meta não está mais disponível.' };
+        var rr = f3Replan(sp, inp.goal, inp.end, inp.freq, inp.day);
+        if (rr.problem) throw { f3: rr.problem };
+        final = rr;
+        if (rr.same) return;
+        var marks = {};
+        Object.keys(rr.marks).forEach(function (k) { marks[k] = { t: rr.marks[k], by: rr.who[k] || '' }; }); // sem registro de quem marcou continua sem
+        tx.update(ref, {
+          goal: inp.goal, end: inp.end, freq: rr.freq, payDay: rr.freq === 'monthly' ? rr.day : fs.deleteField(),
+          values: rr.values, marks: marks, updatedAt: fs.serverTimestamp()
+        });
       });
+    }).then(function () {
+      f3Adj.busy = false;
+      var cur = data.projects[pid];
+      if (cur && final && !final.same) f3ApplyAdjust(cur, inp, final);
+      done();
+    }, function (err) {
+      if (err && err.f3) { fail(err.f3); return; }
+      var code = err && err.code ? String(err.code) : '';
+      if (code === 'permission-denied') { f3Adj.busy = false; onWriteError(err); return; }
+      fail('Não foi possível salvar o ajuste agora' + (code ? ' (' + code + ')' : '') + '. Confira a internet e tente de novo.');
     });
-    f3CloseSheet();
-    render();
-    saved('Meta ajustada: ' + money(inp.goal) + ' até ' + brDate(inp.end) + '.');
   }
   f3.adjustBtn.addEventListener('click', f3OpenAdjust);
 
@@ -4839,7 +5122,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     var p = current();
     var b = f3.sheetBody;
     var msg = b.querySelector('#f3-x-msg');
-    if (!p || !msg) return;
+    if (!p || !msg || !f3Sheet.open || f3Sheet.kind !== 'extra') return; // toque duplo: o painel já fechou
     if (!canEdit()) { toast(blockedMessage()); return; }
     if (!canMark(p)) return;
     var v = f3ParseMoney(b.querySelector('#f3-x-value').value);
@@ -4856,7 +5139,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     if (!p.extras) p.extras = {};
     p.extras[id] = x;
     recent['x:' + pid + ':' + id] = Date.now();
-    f3Write(function (fs) { return fs.updateDoc(docRef(pid), new fs.FieldPath('extras', id), x, 'updatedAt', fs.serverTimestamp()); });
+    f3Write(function (fs) { return fs.updateDoc(docRef(pid), new fs.FieldPath('extras', id), x, 'updatedAt', fs.serverTimestamp()); }, pid);
     f3CloseSheet();
     render();
     saved(f3Money(v) + ' lançado em “' + p.name + '”.');
@@ -4870,7 +5153,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     var pid = p.id;
     delete p.extras[id];
     recent['x:' + pid + ':' + id] = Date.now();
-    f3Write(function (fs) { return fs.updateDoc(docRef(pid), new fs.FieldPath('extras', id), fs.deleteField(), 'updatedAt', fs.serverTimestamp()); });
+    f3Write(function (fs) { return fs.updateDoc(docRef(pid), new fs.FieldPath('extras', id), fs.deleteField(), 'updatedAt', fs.serverTimestamp()); }, pid);
     render();
     saved('Depósito avulso de ' + f3Money(x.v) + ' apagado.');
   }
@@ -4931,7 +5214,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       if (f3Hist.who && people.indexOf(f3Hist.who) === -1) f3Hist.who = '';
       filterEl.textContent = '';
       [''].concat(people).forEach(function (u) {
-        var c = f3El('button', 'chip', u ? f3Who(u) : 'Todos');
+        var c = f3El('button', 'chip', u ? f3Who(u, p) : 'Todos');
         c.type = 'button';
         c.setAttribute('data-who', u);
         c.setAttribute('aria-pressed', f3Hist.who === u ? 'true' : 'false');
@@ -4945,8 +5228,8 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     list.forEach(function (x) { sum += x.v; });
     var sumEl = b.querySelector('#f3-h-sum');
     sumEl.textContent = list.length
-      ? list.length + (list.length === 1 ? ' depósito' : ' depósitos') + (f3Hist.who ? ' de ' + f3Who(f3Hist.who).replace(/^Você$/, 'você') : '') + ', somando ' + f3Money(sum) + '.'
-      : (f3Hist.who ? f3Who(f3Hist.who) + ' ainda não fez nenhum depósito nesta meta.' : 'Nenhum depósito ainda. Quando você marcar um quadradinho ou lançar um depósito avulso, ele aparece aqui.');
+      ? num(list.length) + (list.length === 1 ? ' depósito' : ' depósitos') + (f3Hist.who ? ' de ' + f3Who(f3Hist.who, p).replace(/^Você$/, 'você') : '') + ', somando ' + f3Money(sum) + '.'
+      : (f3Hist.who ? f3Who(f3Hist.who, p) + ' ainda não fez nenhum depósito nesta meta.' : 'Nenhum depósito ainda. Quando você marcar um quadradinho ou lançar um depósito avulso, ele aparece aqui.');
     listEl.textContent = '';
     list.forEach(function (x) {
       var li = f3El('li', 'f3-h-item' + (x.kind === 'extra' ? ' f3-h-extra' : ''));
@@ -4960,7 +5243,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
       top.appendChild(f3El('span', 'f3-h-kind', x.kind === 'extra' ? 'avulso' : 'quadradinho'));
       main.appendChild(top);
       if (x.note) main.appendChild(f3El('span', 'f3-h-note', x.note));
-      main.appendChild(f3El('span', 'f3-h-sub', f3When(x.t) + (shared && x.by ? ' · ' + f3Who(x.by) : '')));
+      main.appendChild(f3El('span', 'f3-h-sub', f3When(x.t) + (shared && x.by ? ' · ' + f3Who(x.by, p) : '')));
       if (x.kind === 'extra' && f3CanDeleteExtra(p, x)) {
         if (f3Hist.ask === x.id) {
           var conf = f3El('span', 'f3-h-confirm');
@@ -5131,7 +5414,11 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     var p = current();
     if (!p) return;
     var ics = f3Ics(p);
-    if (!ics) { toast('O prazo desta meta já terminou. Ajuste a data final para criar o lembrete.'); return; }
+    if (!ics) {
+      toast(stats(p).ended ? 'O prazo desta meta já terminou. Ajuste a data final para criar o lembrete.'
+        : 'Não há mais dias de depósito até a data final (' + brDate(p.end) + '). Ajuste a data final para criar o lembrete.');
+      return;
+    }
     deliverFile(ics.text, ics.name, 'text/calendar', 'Lembrete da meta ' + p.name,
       'Lembrete enviado. Abra o arquivo na agenda para adicionar.',
       'Lembrete baixado. Abra o arquivo “' + ics.name + '” para adicionar à agenda.');
@@ -5156,6 +5443,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   /* ===== FRENTE 4: GRUPOS (início) ===== */
   // Contribuição de cada pessoa, papéis (“Pode marcar” / “Só acompanha”), cotas, convites e passar a meta.
   var G_COLORS = 8;
+  var G_MAX_PEOPLE = 20;   // as regras aceitam no máximo 20 pessoas numa meta
   var gState = {
     dom: null,          // elementos criados por esta área
     inv: {},            // convites ativos por meta: { list: [...], at, loading, err }
@@ -5235,7 +5523,8 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     Object.keys(p.quotas || {}).forEach(function (u) { if ((p.members || []).indexOf(u) !== -1) s += p.quotas[u]; });
     return gRound(s);
   }
-  function gQuotasOn(p) { return !!p.quotas && Object.keys(p.quotas).length > 0; }
+  // Ligadas quando alguém que está na meta tem cota (sobras de quem saiu pelo app antigo não contam).
+  function gQuotasOn(p) { return !!p.quotas && Object.keys(p.quotas).some(function (u) { return (p.members || []).indexOf(u) !== -1; }); }
   function gPct(v) { return v > 0 && v < 1 ? 'menos de 1%' : Math.round(v) + '%'; }
   function gName(uid) {
     if (me && uid === me.uid) return data.names[uid] || defaultName(me.email);
@@ -5257,7 +5546,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
   /* ---- gravações ---- */
   function gFail(err, msg) {
     var code = err && err.code ? String(err.code) : '';
-    if (code === 'permission-denied') toast(msg + ' O Firebase não permitiu.');
+    if (code === 'permission-denied') toast(msg + ' Você não tem permissão para isso.');
     else toast(msg + (code ? ' (' + code + ')' : '') + ' Tente de novo em instantes.');
     render();
   }
@@ -5275,6 +5564,30 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     return gWrite(function (fs) {
       return fs.updateDoc.apply(null, [docRef(pid)].concat(pairs, ['updatedAt', fs.serverTimestamp()]));
     }, failMsg);
+  }
+  // Gravação de quem marca (quadradinho, nome, avulso) recusada: se a pessoa passou a só acompanhar, saiu da meta
+  // ou a meta foi para a lixeira enquanto ela mexia (ou estava sem internet), avisa sem travar o app inteiro.
+  // Só chama denied() quando a meta continua liberada para ela (regras desatualizadas de verdade).
+  function gWriteDenied(pid, err) {
+    var code = err && err.code ? String(err.code) : '';
+    if (code !== 'permission-denied' || !fb || !me) { onWriteError(err); return; }
+    var uid = me.uid;
+    function soft(msg) {
+      if (!me || me.uid !== uid) return;
+      if (cloudStatus === 'saving' || cloudStatus === 'offline') cloudStatus = statusFromMeta(lastMeta || { fromCache: false, hasPendingWrites: false });
+      toast(msg);
+      render();
+    }
+    fb.fsM.getDocFromServer(docRef(pid)).then(function (snap) {
+      var p = snap.exists() ? normalizeProject(pid, snap.data()) : null;
+      if (!p || p.members.indexOf(uid) === -1) soft('Não deu para salvar: você não participa mais desta meta.');
+      else if (p.deletedAt) soft('Não deu para salvar: “' + p.name + '” foi para a lixeira.');
+      else if (p.roles[uid] === 'view') soft('Não deu para salvar: agora você só acompanha “' + p.name + '”.');
+      else onWriteError(err);
+    }, function (e2) {
+      if (e2 && e2.code === 'permission-denied') soft('Não deu para salvar: você não participa mais desta meta.');
+      else onWriteError(err);
+    });
   }
   // Campos para tirar alguém da meta: members e, se houver, o papel e a cota da pessoa (as regras não aceitam
   // papéis e cotas de quem não participa). Usado ao remover e ao sair.
@@ -5398,6 +5711,11 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     }, function () {});
     delete gState.inv[pid];
   }
+  // Meta na lixeira ou apagada de vez: esquece os links guardados e apaga os convites dela no banco.
+  function gDropInvites(pid) {
+    gForgetInvites(pid);
+    try { if (mode === 'cloud') gDeleteMyInvites(pid); } catch (e) { /* fica para depois: o convite vence sozinho */ }
+  }
   function cancelInvite(p, code) {
     var st = gState.inv[p.id];
     if (st) st.list = st.list.filter(function (i) { return i.code !== code; });
@@ -5416,6 +5734,26 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     batch.update(docRef(inv.metaId), 'members', fs.arrayUnion(me.uid), 'lastInvite', inv.code);
     batch.delete(fs.doc(fb.db, INVITE_COL, inv.code));
     return batch.commit();
+  }
+
+  // Depois de uma entrada negada: confere o convite de novo para dizer o motivo com clareza.
+  // (Quem ainda não participa não consegue ler a meta; por isso meta excluída e meta cheia ficam juntas.)
+  function gJoinFailed(inv, err) {
+    var code = err && err.code ? String(err.code) : '';
+    if (code && code !== 'permission-denied' && code !== 'not-found') {
+      toast('Não deu para entrar agora. Confira a internet e abra o link do convite de novo.');
+      return;
+    }
+    var fs = fb.fsM;
+    fs.getDoc(fs.doc(fb.db, INVITE_COL, inv.code)).then(function (snap) {
+      var x = snap.exists() ? snap.data() || {} : null;
+      if (!x) toast(inv.oneUse ? 'Este convite era de uso único e outra pessoa já entrou com ele. Peça um link novo para quem convidou.'
+        : 'Este convite foi cancelado. Peça um link novo para quem convidou.');
+      else if (!(Number(x.expiresAt) > Date.now())) toast('Este convite venceu. Peça um link novo para quem convidou.');
+      else toast('Não deu para entrar em “' + inv.metaName + '”. A meta pode ter sido excluída ou já ter ' + G_MAX_PEOPLE + ' pessoas, o máximo. Fale com quem convidou.');
+    }, function () {
+      toast('Não deu para entrar em “' + inv.metaName + '”. O convite pode ter vencido, a meta pode ter sido excluída ou já ter ' + G_MAX_PEOPLE + ' pessoas.');
+    });
   }
 
   /* ---- avisos ---- */
@@ -5466,6 +5804,9 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     d.one.appendChild(d.oneInput);
     d.one.appendChild(t);
     els.inviteBtn.parentNode.insertBefore(d.one, els.inviteBtn);
+    d.full = gEl('p', 'g-full', 'Esta meta já tem ' + G_MAX_PEOPLE + ' pessoas, o máximo. Para chamar mais alguém, alguém precisa sair antes.');
+    d.full.hidden = true;
+    els.inviteBtn.parentNode.insertBefore(d.full, els.inviteBtn);
     d.inv = gEl('div', 'g-invites');
     d.inv.hidden = true;
     els.inviteBox.parentNode.insertBefore(d.inv, els.inviteBox.nextSibling);
@@ -5488,12 +5829,14 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     // quem só acompanha: quadradinhos e nome da meta bloqueados
     els.grid.classList.toggle('g-ro', !markOK);
     els.pName.readOnly = !markOK;
+    // passou a só acompanhar com a janela do depósito avulso aberta: fecha (o aviso do papel explica)
+    if (!markOK && typeof f3Sheet !== 'undefined' && f3Sheet.open && f3Sheet.kind === 'extra') f3CloseSheet();
     var tiles = els.grid.children;
     for (var i = 0; i < tiles.length; i++) {
       if (!markOK) tiles[i].setAttribute('aria-disabled', 'true'); else tiles[i].removeAttribute('aria-disabled');
     }
     if (!cloud) {
-      d.bar.hidden = true; d.owner.hidden = true; d.one.hidden = true; d.inv.hidden = true; d.mine.hidden = true;
+      d.bar.hidden = true; d.owner.hidden = true; d.one.hidden = true; d.inv.hidden = true; d.mine.hidden = true; d.full.hidden = true;
       return;
     }
     var c = groupContrib(p);
@@ -5504,7 +5847,11 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     d.owner.hidden = !manage;
     if (manage) renderOwnerPanel(p);
     else if (gState.transfer === p.id) { gState.transfer = ''; gState.transferTo = ''; }
-    d.one.hidden = !owner;
+    // meta cheia: sem novos convites (as regras barram a 21ª pessoa)
+    var full = owner && p.members.length >= G_MAX_PEOPLE;
+    d.full.hidden = !full;
+    if (full) { els.inviteBtn.hidden = true; els.inviteBox.hidden = true; }
+    d.one.hidden = !owner || full;
     d.oneInput.checked = gState.oneUse;
     renderInvites(p, owner);
   }
@@ -5526,7 +5873,7 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     bar.setAttribute('role', 'img');
     bar.setAttribute('aria-label', c.total > 0 ? 'Parte de cada pessoa no que já foi guardado: ' + parts.join(', ') + '.' : 'Ninguém guardou ainda.');
     d.bar.appendChild(gEl('p', 'g-contrib-total', c.total > 0
-      ? 'Juntos, guardaram ' + gMoney(c.total) + '. A parte de cada um:'
+      ? 'Juntos, vocês guardaram ' + gMoney(c.total) + '. A parte de cada um:'
       : 'Ninguém guardou ainda. Quando alguém marcar um quadradinho, a parte de cada pessoa aparece aqui.'));
     d.bar.appendChild(bar);
     // linhas dentro da lista de pessoas montada por renderPeople (mesma ordem de p.members)
@@ -5787,6 +6134,11 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
         if (gState.ownerDirty && !d.owner.contains(document.activeElement)) { gState.ownerSig = ''; render(); }
       }, 0);
     });
+    // nome da meta só leitura para quem só acompanha: explica ao tocar
+    els.pName.addEventListener('focus', function () {
+      var p = current();
+      if (els.pName.readOnly && p && !canMark(p)) toast('Você só acompanha esta meta e não pode mudar o nome dela.');
+    });
     d.oneInput.addEventListener('change', function () {
       gState.oneUse = d.oneInput.checked;
       // se o link já está aberto, troca pelo link do tipo escolhido
@@ -5812,6 +6164,82 @@ button.f3-item-main { cursor: pointer; border-radius: 10px; }
     if (panel) panel.addEventListener('toggle', function () { if (panel.open && fb && me) { var p = current(); if (p && isOwner(p)) gLoadInvites(); } });
   }
   /* ===== FRENTE 4: GRUPOS (fim) ===== */
+
+  /* ===== ATUALIZAÇÃO AUTOMÁTICA (início) ===== */
+  // Cada versão nova muda o sw.js (nome do cache). O navegador instala o service worker novo,
+  // que assume na hora (skipWaiting + clients.claim). Aqui o app percebe a troca e recarrega
+  // sozinho, num momento seguro: quando estiver em segundo plano ou sem nada sendo digitado.
+  var UPDATED_KEY = 'goals-atualizado-de';
+  var UPDATED_AT_KEY = 'goals-atualizado-em';
+  var updatePending = false;
+  // Trava contra laço: se já recarregou sozinho há menos de 2 minutos nesta aba, só mostra a barra.
+  function reloadedRecently() {
+    try { return Date.now() - Number(sessionStorage.getItem(UPDATED_AT_KEY) || 0) < 2 * 60 * 1000; } catch (e) { return false; }
+  }
+  function busyNow() {
+    var a = document.activeElement;
+    var typing = a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable);
+    var dialogOpen = !!document.querySelector('[role="dialog"]:not([hidden]), [aria-modal="true"]:not([hidden])');
+    // confirmações que aparecem dentro da página (excluir meta, remover pessoa, sair da meta, restaurar...)
+    var confirmOpen = Array.prototype.some.call(document.querySelectorAll('.group-confirm:not([hidden]), #p-delete-confirm:not([hidden])'), function (el) {
+      return el.getClientRects().length > 0;
+    });
+    // marcações ainda não enviadas ao Firebase: espera subirem (sem cache no aparelho, recarregar as perderia)
+    var unsent = mode === 'cloud' && !!(lastMeta && lastMeta.hasPendingWrites);
+    return typing || sheetOpen || dialogOpen || confirmOpen || unsent || view === 'new';
+  }
+  function reloadForUpdate(manual) {
+    try {
+      sessionStorage.setItem(UPDATED_KEY, APP_VERSION);
+      if (manual !== true) sessionStorage.setItem(UPDATED_AT_KEY, String(Date.now()));
+    } catch (e) { /* segue */ }
+    location.reload();
+  }
+  function tryApplyUpdate() {
+    if (!updatePending) return;
+    // Mesmo em segundo plano, não recarrega se a pessoa deixou algo pela metade (ex.: foi copiar um valor em outro app).
+    if (!busyNow() && !reloadedRecently()) { reloadForUpdate(); return; }
+    showUpdateBar();
+  }
+  function showUpdateBar() {
+    if (document.getElementById('update-bar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'update-bar';
+    bar.className = 'update-bar';
+    bar.setAttribute('role', 'status');
+    bar.innerHTML = '<span>Tem uma versão nova do Goals.</span><button type="button" class="btn-solid btn-small" id="update-now">Atualizar</button>';
+    document.body.appendChild(bar);
+    document.getElementById('update-now').addEventListener('click', function () { reloadForUpdate(true); });
+  }
+  function autoUpdate(reg) {
+    if (!reg || !navigator.serviceWorker) return;
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      // Na primeira instalação não há versão antiga para trocar.
+      if (!hadController) { hadController = true; return; }
+      if (updatePending) return;
+      updatePending = true;
+      tryApplyUpdate();
+    });
+    function check() { try { reg.update().catch(function () {}); } catch (e) { /* sem internet */ } }
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') check();
+      else tryApplyUpdate();
+    });
+    window.addEventListener('online', check);
+    setInterval(function () { if (document.visibilityState === 'visible') check(); }, 30 * 60 * 1000);
+    // Quando a pessoa termina o que estava fazendo, aplica a atualização que ficou esperando.
+    document.addEventListener('focusout', function () { setTimeout(tryApplyUpdate, 400); });
+    window.addEventListener('hashchange', function () { setTimeout(tryApplyUpdate, 400); });
+    // Também confere de tempos em tempos (ex.: fechou um painel pelo Esc, ou as marcações terminaram de subir).
+    setInterval(function () { if (updatePending && document.visibilityState === 'visible') tryApplyUpdate(); }, 5000);
+  }
+  (function () {
+    var from = '';
+    try { from = sessionStorage.getItem(UPDATED_KEY) || ''; sessionStorage.removeItem(UPDATED_KEY); } catch (e) { /* segue */ }
+    if (from && from !== APP_VERSION) setTimeout(function () { toast('O Goals foi atualizado para a versão ' + APP_VERSION + '.'); }, 1200);
+  })();
+  /* ===== ATUALIZAÇÃO AUTOMÁTICA (fim) ===== */
 
   if (EMU && mode === 'cloud') {
     var emuBar = document.createElement('p');

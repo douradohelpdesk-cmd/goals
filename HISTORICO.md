@@ -1,5 +1,36 @@
 # Histórico de versões do Goals
 
+## 3.8 (23/12/2026)
+
+Versão de testes e correções. Dez agentes testaram o app inteiro com o Firebase Emulator oficial e corrigiram cerca de 60 erros.
+
+**Novidade: atualização automática**
+- Quando sai uma versão nova, o app instalado se atualiza sozinho e avisa “O Goals foi atualizado para a versão…”.
+- Se a pessoa estiver digitando ou com uma janela aberta, ele não interrompe: mostra o botão “Atualizar” e aplica quando ela terminar.
+
+**Segurança (regras do Firestore — precisam ser publicadas de novo)**
+- Quem “só acompanha” não consegue mais se dar permissão para marcar.
+- Ninguém consegue mais criar uma meta falsa para capturar a migração dos dados da versão 2.0.
+- Quem marca grava um quadradinho por vez, em nome próprio e com o valor do quadradinho.
+- Marcação feita sem internet não cai mais num quadradinho de outro valor depois de um ajuste da meta: ela é recusada com um aviso claro.
+
+**Erros corrigidos (principais)**
+- Ajustar a meta sem internet podia apagar marcações de outras pessoas.
+- O app travava com “acesso recusado” quando a pessoa virava “só acompanha”, saía da meta ou a meta ia para a lixeira enquanto ela estava sem internet.
+- Sem internet, o app podia abrir a versão anterior.
+- “1500.00” em “Outro valor” virava R$ 150.000.
+- O resumo da tela inicial dizia “tudo guardado!” sem estar.
+- Toque duplo num quadradinho marcava e desmarcava, e toque duplo no depósito avulso gravava duas vezes.
+- O voltar do celular reabria “Nova meta” e deixava criar a mesma meta duas vezes.
+- A planilha exportada não trazia os depósitos avulsos, e os centavos saíam num formato que o Excel lia errado.
+- Os totais arredondavam os centavos dos depósitos avulsos.
+- Quem foi removido de uma meta podia voltar pelo mesmo link de convite.
+- Ao entrar por convite logo depois de confirmar o e-mail, a entrada era recusada.
+- Avisos de entrada recusada agora dizem o motivo (uso único já usado, cancelado, vencido, meta cheia).
+- E-mails: se o envio falhar, o app mostra o motivo; todos os avisos dizem o remetente e lembram de olhar o spam.
+- Visual: cartões que saíam da tela no celular, números cortados no resumo, botões pequenos demais para o dedo, foco do teclado, contraste.
+- Textos sem a palavra “Firebase” para quem usa o app, ponto de milhar nos números e pontuação.
+
 ## 3.7 (23/12/2026)
 
 Esta versão junta tudo o que estava planejado da 3.3 à 3.7.

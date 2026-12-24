@@ -1,12 +1,13 @@
 // Guarda o app e a biblioteca do Firebase no aparelho, para abrir mesmo sem internet.
 // Com internet, o app sempre busca a versão mais nova primeiro.
-const CACHE = 'goals-3.7';
+const CACHE = 'goals-3.8';
 const SDK_BASE = 'https://www.gstatic.com/firebasejs/13.2.0/';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './privacidade.html'];
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './privacidade.html', './termos.html'];
 const SDK = ['firebase-app.js', 'firebase-auth.js', 'firebase-firestore.js'].map((f) => SDK_BASE + f);
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting()));
+  // cache: 'reload' busca no servidor, e não no cache do navegador (que pode ter a versão anterior).
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 // Guarda a biblioteca do Firebase sem travar a instalação, com tempo-limite.
@@ -19,7 +20,8 @@ function saveSdk() {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      // Apaga só as cópias antigas do Goals (o endereço pode ser dividido com outros sites).
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k.indexOf('goals-') === 0).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
       .then(saveSdk)
   );

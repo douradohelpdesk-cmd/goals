@@ -94,6 +94,30 @@ service cloud.firestore {
             && a[a.keys().removeAll(d.keys())[0]].get('by', '') == eu());
     }
 
+    // ---------- Quadradinhos marcados (marks) por quem marca ----------
+    // Quem marca (e não é o dono) desmarca à vontade, como no app, mas marca um quadradinho por gravação,
+    // em nome próprio e no formato {t, by} ou {t, by, v}. Isso impede marcar em nome de outra pessoa e encher a meta
+    // com dados enormes (o que travaria a meta para todos). Exceção: o quadro antigo "2027", em que o app
+    // pode mandar várias marcações guardadas no aparelho de uma vez.
+    function marcasDeQuemMarca(metaId, antes, depois) {
+      let a = antes.get('marks', {});
+      let d = depois.get('marks', {});
+      let dif = d.diff(a);
+      let novas = d.keys().removeAll(a.keys());
+      return metaId == '2027'
+        || (dif.addedKeys().size() == 0 && dif.changedKeys().size() == 0)
+        || (dif.addedKeys().size() == 1 && dif.changedKeys().size() == 0
+            && novas[0].matches('^[1-9][0-9]{0,3}$')
+            && int(novas[0]) <= depois.values.size()
+            && d[novas[0]] is map
+            && d[novas[0]].keys().hasOnly(['t', 'by', 'v'])
+            && d[novas[0]].t is number
+            && d[novas[0]].by == eu()
+            // v (opcional): valor do quadradinho quando foi marcado. Se a meta foi ajustada enquanto a pessoa
+            // estava sem internet, a posição passou a ter outro valor e a marcação antiga é recusada.
+            && (!('v' in d[novas[0]]) || d[novas[0]].v == depois.values[int(novas[0]) - 1]));
+    }
+
     // ---------- Convite válido para entrar numa meta (item 5) ----------
 
     function conviteValido(codigo, metaId, dono) {
@@ -109,13 +133,14 @@ service cloud.firestore {
     // ---------- Caminhos de alteração de uma meta ----------
 
     // Item 3: quem participa e pode marcar (não é “só acompanha”).
-    function alteracaoDeQuemMarca() {
+    function alteracaoDeQuemMarca(metaId) {
       return eu() in resource.data.members
         && resource.data.get('roles', {}).get(eu(), '') != 'view'
         && !('deletedAt' in resource.data)
         && mudou().hasOnly(['name', 'marks', 'extras', 'updatedAt', 'v'])
         && metaValida(request.resource.data)
-        && extrasDeQuemMarca(resource.data, request.resource.data);
+        && extrasDeQuemMarca(resource.data, request.resource.data)
+        && marcasDeQuemMarca(metaId, resource.data, request.resource.data);
     }
 
     // Item 4: quem criou a meta.
@@ -132,7 +157,9 @@ service cloud.firestore {
         // papéis e cotas só para quem está na meta; quem é dono nunca é “só acompanha”
         && papeis.addedKeys().union(papeis.changedKeys()).hasOnly(novo.members)
         && cotas.addedKeys().union(cotas.changedKeys()).hasOnly(novo.members)
-        && !(novo.owner in novo.get('roles', {}));
+        && !(novo.owner in novo.get('roles', {}))
+        // só os e-mails antigos ligam fromV2 (veja a criação da meta)
+        && (novo.get('fromV2', false) != true || resource.data.get('fromV2', false) == true || daVersaoAnterior());
     }
 
     // Item 5: entrar na meta com um convite válido dela, com e-mail confirmado.
@@ -160,6 +187,8 @@ service cloud.firestore {
         && novo.members is list
         && resource.data.members.toSet().hasAll(novo.members)
         && resource.data.members.toSet().difference(novo.members.toSet()).hasOnly([eu()])
+        // precisa sair de fato: quem fica não pode limpar o próprio “só acompanha” nem a própria cota
+        && !(eu() in novo.members)
         && papeis.addedKeys().size() == 0 && papeis.changedKeys().size() == 0 && papeis.removedKeys().hasOnly([eu()])
         && cotas.addedKeys().size() == 0 && cotas.changedKeys().size() == 0 && cotas.removedKeys().hasOnly([eu()]);
     }
@@ -181,6 +210,8 @@ service cloud.firestore {
 
       // Item 2: quem cria é o dono e o único participante; sem papéis, cotas e lixeira.
       allow create: if logado()
+        // id no formato que o app usa (o app ignora metas com outro id)
+        && metaId.matches('^[a-z0-9]{1,40}$')
         && request.resource.data.owner == eu()
         && request.resource.data.members == [eu()]
         && request.resource.data.keys().hasAll(['v', 'name', 'goal', 'start', 'end', 'freq', 'values', 'marks', 'createdAt', 'owner', 'members'])
@@ -188,11 +219,15 @@ service cloud.firestore {
         && !('quotas' in request.resource.data)
         && !('deletedAt' in request.resource.data)
         && !('lastInvite' in request.resource.data)
+        // metas da 2.0 (fromV2, e o quadro antigo "2027") só são criadas pelos dois e-mails antigos;
+        // assim ninguém prepara uma meta para a pessoa antiga cair nela ao trazer os dados
+        && (request.resource.data.get('fromV2', false) != true || daVersaoAnterior())
+        && (metaId != '2027' || daVersaoAnterior())
         && metaValida(request.resource.data);
 
       allow update: if logado() && (
         alteracaoDoDono()
-        || alteracaoDeQuemMarca()
+        || alteracaoDeQuemMarca(metaId)
         || entradaPorConvite(metaId)
         || saida()
         || entradaDaVersaoAnterior()

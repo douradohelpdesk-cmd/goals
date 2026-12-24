@@ -133,7 +133,7 @@ async function waitDoc(path, test, label) {
   });
   await step('histórico com filtro por pessoa (Ana vê o avulso do Beto)', async () => {
     await pa.click('#projects .pcard:has-text("Casa nova")');
-    await pa.waitForFunction(() => document.getElementById('total').textContent.includes('96'));
+    await pa.waitForFunction(() => document.getElementById('total').textContent.includes('95,75'));
     await pa.click('#f3-history-btn');
     assert.ok(await pa.isVisible('#f3-h-filter'));
     assert.strictEqual(await pa.$$eval('#f3-h-list li', l => l.length), 3);

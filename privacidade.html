@@ -119,6 +119,11 @@ dd { margin: 0; color: var(--muted); font-size: 15px; }
   .page { padding-left: 24px; padding-right: 24px; }
   h1 { font-size: 32px; }
 }
+/* Alvos de toque de pelo menos 44 px nos links soltos (índice, topo e rodapé). */
+.toc li { margin: 0; }
+.toc a { display: inline-block; padding: 10px 0; line-height: 1.5; }
+.brand, .back { min-height: 44px; }
+.foot a { display: inline-block; padding: 12px 4px; }
 @media print {
   body { background: #fff; color: #000; }
   .back, .skip, .toc { display: none; }

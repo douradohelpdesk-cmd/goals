@@ -10,7 +10,7 @@
 ## Arquivos
 
 - `index.html`: o app inteiro em um arquivo (HTML, CSS e JavaScript inline). A interface é montada em JavaScript (`app.innerHTML = ...`) e os elementos são buscados pelo id em `els`, com os ids convertidos para camelCase.
-- `sw.js`: service worker. Busca a página na internet primeiro, conferindo sempre se há versão nova (`cache: 'no-cache'` nas navegações), e usa a cópia guardada sem internet. O nome do cache segue a versão (`goals-3.7`) e **muda a cada versão**.
+- `sw.js`: service worker. Busca a página na internet primeiro, conferindo sempre se há versão nova (`cache: 'no-cache'` nas navegações), e usa a cópia guardada sem internet. O nome do cache segue a versão (`goals-3.8`) e **muda a cada versão**.
 - `manifest.webmanifest` e ícones: instalação como app.
 - `privacidade.html`: política de privacidade e termos de uso (página independente). Contato: Everton Dourado, dourado.helpdesk@gmail.com.
 - `tests/`: testes automáticos (Playwright e `@firebase/rules-unit-testing`). Veja `tests/README-GERAL.md`. No computador do Everton, `npm run teste` roda os testes das regras no emulador oficial (Java e Firebase CLI já instalados).
@@ -27,7 +27,7 @@ A cada versão, atualize: `APP_VERSION` no `index.html` (aparece no fim do paine
 - Projeto `desafio-2027`. SDK web 13.2.0, carregado de `https://www.gstatic.com/firebasejs/13.2.0/` por `loadSdk()`. Sem o Firebase, o app funciona no modo “só neste aparelho” (`mode === 'local'`).
 - **Authentication:** e-mail e senha, com cadastro aberto pelo app, confirmação de e-mail e redefinição de senha.
 - **Firestore:**
-  - `metas/{id}`: `v`, `name`, `goal`, `start` e `end` (AAAA-MM-DD), `freq` (`daily`, `weekdays`, `weekly`, `monthly` ou `seq`), `payDay` (1 a 28, só nas mensais), `values` (lista dos quadradinhos), `marks` (`{posição: {t, by}}`), `extras` (depósitos avulsos `{id: {v, t, by, note}}`), `owner`, `members` (lista de uids), `roles` (`{uid: 'view'}` para quem só acompanha), `quotas` (`{uid: valor}`), `archivedAt`, `deletedAt` (lixeira), `fromV2`, `lastInvite`, `createdAt` e `updatedAt`.
+  - `metas/{id}`: `v`, `name`, `goal`, `start` e `end` (AAAA-MM-DD), `freq` (`daily`, `weekdays`, `weekly`, `monthly` ou `seq`), `payDay` (1 a 28, só nas mensais), `values` (lista dos quadradinhos), `marks` (`{posição: {t, by, v}}`; `v` é o valor do quadradinho quando foi marcado, opcional por compatibilidade com a 3.2), `extras` (depósitos avulsos `{id: {v, t, by, note}}`), `owner`, `members` (lista de uids), `roles` (`{uid: 'view'}` para quem só acompanha), `quotas` (`{uid: valor}`), `archivedAt`, `deletedAt` (lixeira), `fromV2`, `lastInvite`, `createdAt` e `updatedAt`.
   - `usuarios/{uid}`: `name`, `updatedAt` e `welcomeDone`.
   - `convites/{código}`: `metaId`, `owner`, `metaName`, `ownerName`, `createdAt`, `expiresAt` (milissegundos, até 7 dias) e `oneUse`.
   - `desafios/*`: dados da versão 2.0, liberados só para os dois e-mails antigos. Devem ser removidos quando os dois tiverem migrado.
@@ -47,6 +47,8 @@ A cada versão, atualize: `APP_VERSION` no `index.html` (aparece no fim do paine
 - **Indicador de conexão:** `setStatus` grava `data-sync` (`ok`, `bad`, `muted` ou `local`) no elemento `#app`, e o CSS pinta o nome “Goals” do topo de verde, vermelho, cinza ou neutro.
 - **Recursos da 3.7:** ficam no fim do `<style>` e do script `app-main`, em quatro áreas marcadas com comentários `FRENTE 1` (segurança: convite com e-mail confirmado, App Check), `FRENTE 2` (excluir conta, boas-vindas, modelos, acessibilidade), `FRENTE 3` (ajustar meta, avulso, histórico, concluída, arquivadas, lixeira, agenda; funções com prefixo `f3`) e `FRENTE 4` (contribuição, papéis, cotas, convites, passar a meta; funções com prefixo `g`). Os ganchos fora dessas áreas têm comentários `// FRENTE N`.
 - **Quem pode marcar:** `canMark(p)`. Total com avulsos: `extrasTotal(p)` e `stats(p).total`.
+- **Atualização automática:** entre os marcadores `ATUALIZAÇÃO AUTOMÁTICA` no fim do script. Cada versão muda o `CACHE` do `sw.js`; o service worker novo assume na hora e o app recarrega sozinho num momento seguro (`busyNow` decide), no máximo uma vez a cada 2 minutos, ou mostra a barra “Atualizar”. Em modo de teste, o service worker só liga com `?sw=1`.
+- **Gravação recusada:** `onWriteError`, `gWriteDenied` e `markWrite` mostram um aviso e mantêm o app funcionando quando só uma gravação foi recusada (papel mudou, saiu da meta, meta na lixeira, meta ajustada). O bloqueio geral (`denied`) só acontece quando a própria leitura das metas é recusada.
 - **Cópia de segurança:** `buildDocument` gera um HTML com as metas. No modo conectado, restaurar adiciona as metas como novas e não apaga nada.
 
 ## Visual
@@ -58,7 +60,7 @@ A cada versão, atualize: `APP_VERSION` no `index.html` (aparece no fim do paine
 ## Como trabalhar
 
 - Teste tudo antes de entregar e diga o que foi testado e o que não foi possível testar.
-- Para testar com o Firebase de verdade, use o Firebase Emulator Suite. Em qualquer endereço localhost o app se liga sozinho ao emulador (portas 9099 e 8080) e mostra a faixa “Modo de teste”: `npm run emulador` e abrir http://localhost:5000 (veja `COMO-TESTAR.md`). Sem acesso aos servidores do Google, abra com `?emu=1&auth=<porta>&fs=<porta>`: o app usa o projeto `demo-goals` e carrega o SDK de `/__sdk/`.
+- Para testar com o Firebase de verdade, use o Firebase Emulator Suite. Em qualquer endereço localhost o app se liga sozinho ao emulador (portas 9099 e 8080) e mostra a faixa “Modo de teste”: `npm run emulador` e abrir http://localhost:5000 (veja `COMO-TESTAR.md`). Sem acesso aos servidores do Google, abra com `?emu=1&auth=<porta>&fs=<porta>` (e `&proj=demo-<nome>` para separar os dados de cada teste): o app carrega o SDK de `/__sdk/`. As contas de login ficam sempre no projeto `demo-goals` do Auth Emulator. Os testes `tests/qa-*.test.js` (da 3.8) supõem os emuladores em 8080 e 9099 e o site nas portas 5611 a 5620.
 - Mudanças nas regras do Firestore precisam ser publicadas no console **antes** do app novo, e as regras novas devem continuar aceitando a versão anterior do app.
 - Mantenha o app funcionando sem internet e no modo “só neste aparelho”.
 - Ao terminar uma versão, mostre ao Everton o passo a passo para publicar: regras (se mudaram), commit “Versão X.Y” e push no GitHub Desktop, e conferência de “Goals X.Y” nos Ajustes.

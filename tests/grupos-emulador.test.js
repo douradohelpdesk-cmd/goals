@@ -179,7 +179,7 @@ async function acceptInvite(p, link) {
     await section('Remover e sair (limpando papel e cota)', async () => {
       await caio.page.click('.p-remove[data-uid="' + B.uid + '"]');
       await caio.page.click('#remove-yes');
-      check(await waitToast(caio, /saiu de/), 'Caio remove Beto (com roles e quotas limpos): ' + (await toast(caio)));
+      check(await waitToast(caio, /removeu Beto|saiu de/), 'Caio remove Beto (com roles e quotas limpos): ' + (await toast(caio)));
       await openMeta(ana, metaId);
       await ana.page.click('#leave-btn');
       await ana.page.click('#leave-yes');

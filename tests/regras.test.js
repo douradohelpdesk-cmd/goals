@@ -107,7 +107,10 @@ describe('2. Criar meta', () => {
   test('app 3.2: cria meta diária e mensal (payDay), e meta trazida da 2.0', async () => {
     await assertSucceeds(setDoc(doc(davi(), 'metas/nova1'), meta32({ owner: 'davi', members: ['davi'] })));
     await assertSucceeds(setDoc(doc(davi(), 'metas/nova2'), meta32({ owner: 'davi', members: ['davi'], freq: 'monthly', payDay: 5 })));
-    await assertSucceeds(setDoc(doc(davi(), 'metas/nova3'), meta32({ owner: 'davi', members: ['davi'], fromV2: true, createdAt: 1, marks: { '2': { t: 5, by: 'davi' } } })));
+    // meta trazida da 2.0: só os e-mails antigos criam (QA 9)
+    const antigo = env.authenticatedContext('davi', { email: 'seu-email@exemplo.com' }).firestore();
+    await assertSucceeds(setDoc(doc(antigo, 'metas/nova3'), meta32({ owner: 'davi', members: ['davi'], fromV2: true, createdAt: 1, marks: { '2': { t: 5, by: 'davi' } } })));
+    await assertFails(setDoc(doc(davi(), 'metas/nova4'), meta32({ owner: 'davi', members: ['davi'], fromV2: true, createdAt: 1 })));
   });
   test('4.0: cria com depósitos avulsos e arquivada (cópia restaurada)', async () => {
     await assertSucceeds(setDoc(doc(davi(), 'metas/nova4'), meta32({ owner: 'davi', members: ['davi'], extras: { a1: { v: 10, t: 1, by: 'davi', note: '' } }, archivedAt: 9 })));
@@ -127,12 +130,14 @@ describe('2. Criar meta', () => {
 
 // ---------------------------------------------------------------------------
 describe('3. Quem pode marcar', () => {
-  test('app 3.2: marca, desmarca (de outra pessoa), renomeia e envia várias marcações', async () => {
+  test('app 3.2: marca, desmarca (de outra pessoa) e renomeia; várias marcações só no quadro 2027 (QA 9)', async () => {
     const db = bia();
     await assertSucceeds(updateDoc(doc(db, 'metas/m1'), new FieldPath('marks', '2'), { t: Date.now(), by: 'bia' }, 'updatedAt', serverTimestamp()));
     await assertSucceeds(updateDoc(doc(db, 'metas/m1'), new FieldPath('marks', '1'), deleteField(), 'updatedAt', serverTimestamp()));
     await assertSucceeds(updateDoc(doc(db, 'metas/m1'), 'name', 'Viagem 2027', 'updatedAt', serverTimestamp()));
-    await assertSucceeds(updateDoc(doc(db, 'metas/m1'), new FieldPath('marks', '3'), { t: 1, by: 'bia' }, new FieldPath('marks', '4'), { t: 2, by: 'bia' }, 'updatedAt', serverTimestamp()));
+    await assertFails(updateDoc(doc(db, 'metas/m1'), new FieldPath('marks', '3'), { t: 1, by: 'bia' }, new FieldPath('marks', '4'), { t: 2, by: 'bia' }, 'updatedAt', serverTimestamp()));
+    await semRegras(async (s) => { await setDoc(doc(s, 'metas/2027'), metaSalva({ fromV2: true })); });
+    await assertSucceeds(updateDoc(doc(db, 'metas/2027'), new FieldPath('marks', '3'), { t: 1, by: 'bia' }, new FieldPath('marks', '4'), { t: 2, by: 'bia' }, 'updatedAt', serverTimestamp()));
   });
   test('depósito avulso: lança o próprio e apaga o próprio', async () => {
     const db = bia();

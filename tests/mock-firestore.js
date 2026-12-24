@@ -74,3 +74,11 @@ export async function getDoc(ref) { return snapDoc(ref.path); }
 export async function getDocsFromServer() { return { docs: [] }; }
 export async function getDocs() { return { docs: [], size: 0, empty: true }; }
 export function writeBatch() { const ops = []; return { update() { return this; }, delete() { return this; }, set() { return this; }, commit: async () => {} }; }
+// Transação simples (sem concorrência): lê do armazenamento e aplica as gravações no fim, registradas como 'update'.
+export async function runTransaction(db, fn) {
+  const ops = [];
+  const tx = { get: async ref => snapDoc(ref.path), update(ref, ...a) { ops.push([ref, a]); return tx; } };
+  const out = await fn(tx);
+  for (const [ref, a] of ops) await updateDoc(ref, ...a);
+  return out;
+}

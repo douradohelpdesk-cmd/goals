@@ -254,7 +254,8 @@ async function testOwner(browser, dark) {
   await page.click('.p-remove[data-uid="beto"]');
   await page.click('#remove-yes');
   w = await writes(page);
-  check(w.length === 1 && w[0].data.members === 'arrayRemove(beto)' && w[0].data['roles.beto'] === 'delete' && w[0].data['quotas.beto'] === 'delete', 'remover tira members, roles e quotas: ' + JSON.stringify(w));
+  // 3.8: depois de remover, os convites desta meta são cancelados (só consulta e apagar convites vêm depois)
+  check(w.length >= 1 && w[0].data.members === 'arrayRemove(beto)' && w[0].data['roles.beto'] === 'delete' && w[0].data['quotas.beto'] === 'delete' && w.slice(1).every((x) => x.op === 'query' || (x.op === 'delete' && /^convites\//.test(x.path))), 'remover tira members, roles e quotas (e cancela os convites da meta): ' + JSON.stringify(w));
   // servidor confirma
   const after = baseMeta({ members: ['ana', 'caio'], quotas: { ana: 333.34, caio: 333.33 } });
   await snap(page, { m1: after });

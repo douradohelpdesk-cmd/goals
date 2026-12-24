@@ -23,6 +23,7 @@ O app está completo quando todos estes pontos forem verdade:
 | 3.1 | Convite por link, tela de entrada nova, logo indicando a conexão |
 | 3.2 | Frequência “Todo mês” com dia do depósito |
 | 3.7 | Tudo da 3.3 à 3.7 numa versão só: regras novas, convite só com e-mail confirmado, excluir conta, privacidade e termos, ajustar a meta, depósito avulso, histórico, metas concluídas e arquivadas, lixeira, lembrete na agenda, contribuição de cada pessoa, papéis, cotas, gerenciar convites, passar a meta, boas-vindas, modelos prontos e acessibilidade |
+| 3.8 | Atualização automática e cerca de 60 correções encontradas por dez agentes de teste com o Firebase Emulator oficial |
 
 ## Próximas versões
 
